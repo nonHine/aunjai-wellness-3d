@@ -5999,7 +5999,7 @@ window.__ensureSculta3D = async function() {{
         if (fpsAccum >= 0.5) {{
           lastFps = Math.round(fpsFrames / fpsAccum);
           const dc = renderer.info.render.calls;
-          if (fpsBadge) fpsBadge.textContent = `${{lastFps}} FPS · ${{dc}} draws`;
+          if (fpsBadge) fpsBadge.textContent = IS_MOBILE_3D ? `${{lastFps}} FPS` : `${{lastFps}} FPS · ${{dc}} draws`;
           window.__aunjai3DStats = {{ fps: lastFps, calls: dc, triangles: renderer.info.render.triangles, ultraMode, currentLayer, currentMood }};
           fpsFrames = 0; fpsAccum = 0;
         }}

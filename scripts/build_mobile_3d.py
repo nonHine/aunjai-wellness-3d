@@ -165,30 +165,30 @@ html, body {{
   pointer-events: auto;
 }}
 .brand-pill {{
-  display: inline-flex; align-items: center; gap: 7px; min-width: 0;
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex-shrink: 1; overflow: hidden;
   background: rgba(11,31,26,0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border: 1.5px solid rgba(217,167,106,0.52); border-radius: 999px;
-  padding: 5px 11px 5px 7px; box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  padding: 4px 9px 4px 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.35);
 }}
 .brand-title {{
-  font-family: var(--font-display); font-size: 14px; font-weight: 800; color: #FFFFFF;
+  font-family: var(--font-display); font-size: 13.5px; font-weight: 800; color: #FFFFFF;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }}
 #sculta-fps-badge {{
-  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: #9EE0BE;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: #9EE0BE;
   background: rgba(158,224,190,0.12); border: 1px solid rgba(158,224,190,0.35);
-  border-radius: 999px; padding: 2px 7px; white-space: nowrap; flex-shrink: 0;
+  border-radius: 999px; padding: 2px 6px; white-space: nowrap; flex-shrink: 0;
 }}
 .mood-strip {{
-  display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 3px; flex-shrink: 0;
   background: rgba(11,31,26,0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(217,167,106,0.4); border-radius: 999px; padding: 3px;
 }}
 .m-pill {{
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  min-height: 34px; padding: 5px 9px; border-radius: 999px; border: 1px solid transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  min-height: 32px; padding: 4px 8px; border-radius: 999px; border: 1px solid transparent;
   background: transparent; color: #E5DFD3; font-family: var(--font-body);
-  font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+  font-size: 11.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
   transition: background var(--dur-quick) ease, color var(--dur-quick) ease, transform var(--dur-micro) ease;
 }}
 .m-pill:active {{ transform: scale(0.95); }}
@@ -303,12 +303,17 @@ html, body {{
   background: var(--clay-gold); color: var(--forest-deep); border-color: var(--clay-gold); font-weight: 800;
 }}
 #zone-grid-16 {{
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
-  overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+  overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 0 2px 4px 0;
+  scrollbar-width: thin; scrollbar-color: rgba(217,167,106,0.45) transparent;
 }}
+#zone-grid-16::-webkit-scrollbar {{ width: 4px; height: 0; }}
+#zone-grid-16::-webkit-scrollbar-track {{ background: transparent; }}
+#zone-grid-16::-webkit-scrollbar-thumb {{ background: rgba(217,167,106,0.45); border-radius: 999px; }}
 .m-zone-btn {{
-  display: flex; align-items: center; gap: 8px; text-align: left;
-  min-height: 52px; padding: 8px 9px; border-radius: 9px;
+  display: flex; align-items: center; gap: 7px; text-align: left; min-width: 0; overflow: hidden;
+  min-height: 50px; padding: 7px 8px; border-radius: 9px;
   background: rgba(255,255,255,0.07); border: 1.2px solid rgba(217,167,106,0.26);
   color: #FAF7F2; font-family: var(--font-body); cursor: pointer;
   transition: background var(--dur-quick) ease, border-color var(--dur-quick) ease, transform var(--dur-micro) ease;
@@ -472,11 +477,13 @@ window.__MOBILE_3D_APP = true;
     setSheetExpanded(false);
   }});
 
-  // Fade gesture hint once user touches canvas
+  function hideHint() {{ if (hint) hint.classList.add('faded'); }}
+  setTimeout(hideHint, 4200);
   const canvas = document.getElementById('sculta-3d-canvas');
   ['pointerdown', 'wheel', 'touchstart'].forEach(evt => {{
-    canvas.addEventListener(evt, () => {{ if (hint) hint.classList.add('faded'); }}, {{ once: true, passive: true }});
+    canvas.addEventListener(evt, hideHint, {{ once: true, passive: true }});
   }});
+  toggleBtn.addEventListener('click', hideHint, {{ once: true }});
 
   window.__on3DZoneApplied = function(zoneKey, cfg) {{
     const idx = ZONE_KEYS.indexOf(zoneKey);
