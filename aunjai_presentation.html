@@ -3177,7 +3177,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
         <div id="qr-svg-box" class="qr-svg-frame" aria-label="QR Code สำหรับมือถือ"></div>
         <div id="qr-meta-pill" style="font-family:var(--font-mono);font-size:13px;font-weight:800;color:var(--forest);background:var(--travertine);border:1.5px solid var(--clay-gold);border-radius:999px;padding:5px 14px;text-align:center;">
-          โหมด LAN ห้องเรียน · ภาพรวมอาคาร
+          โหมด GitHub Pages (Public) · ภาพรวมอาคาร
         </div>
       </div>
 
@@ -3186,8 +3186,8 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
         <div>
           <div style="font-size:14px;font-weight:800;color:var(--forest);margin-bottom:6px;">1. เลือกแหล่งลิงก์สำหรับสแกน</div>
           <div style="display:flex;gap:8px;">
-            <button type="button" class="qr-mode-btn" id="qr-tab-public" data-qr-mode="public">GitHub Pages (Public 4G/5G)</button>
-            <button type="button" class="qr-mode-btn active" id="qr-tab-lan" data-qr-mode="lan">LAN ห้องเรียน (Wi-Fi เดียวกัน)</button>
+            <button type="button" class="qr-mode-btn active" id="qr-tab-public" data-qr-mode="public">GitHub Pages (Public 4G/5G)</button>
+            <button type="button" class="qr-mode-btn" id="qr-tab-lan" data-qr-mode="lan">LAN ห้องเรียน (Wi-Fi เดียวกัน)</button>
           </div>
         </div>
 
@@ -3942,7 +3942,7 @@ const qrMetaPill = document.getElementById('qr-meta-pill');
 const qrOpenLink = document.getElementById('qr-open-link');
 const qrStatusMsg = document.getElementById('qr-status-msg');
 const QR_DEFAULT_LAN = 'http://10.63.55.219:8765/aunjai_mobile_3d.html';
-const QR_FALLBACK_PUBLIC = 'https://USERNAME.github.io/aunjai-wellness-3d/aunjai_mobile_3d.html';
+const QR_FALLBACK_PUBLIC = 'https://nonhine.github.io/aunjai-wellness-3d/aunjai_mobile_3d.html';
 const isHostedPublic = /^https?:$/i.test(window.location.protocol) && !/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(window.location.hostname);
 
 function getSavedPublicBase() {
@@ -3964,7 +3964,7 @@ function getSavedLanBase() {
   return QR_DEFAULT_LAN;
 }
 
-let qrActiveMode = isHostedPublic ? 'public' : 'lan';
+let qrActiveMode = 'public';
 let qrActiveQuery = '';
 const QR_QUERY_LABELS = {
   '': 'ภาพรวมอาคาร (กลางวัน)',

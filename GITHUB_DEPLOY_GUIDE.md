@@ -4,7 +4,16 @@
 
 ---
 
-## วิธีที่ 1: นำขึ้น GitHub Pages (แนะนำ — ทุกคนสแกนได้ด้วย 4G/5G/Wi-Fi)
+## ลิงก์ใช้งานจริงของโครงการ (`nonHine/aunjai-wellness-3d`)
+
+- **GitHub Repository:** `https://github.com/nonHine/aunjai-wellness-3d`
+- **หน้ามือถือ 3 มิติ (สำหรับ QR · ผูกเป็นค่าเริ่มต้นบนสไลด์หน้า 11 แล้ว):** `https://nonhine.github.io/aunjai-wellness-3d/aunjai_mobile_3d.html`
+- **หน้ามือถือ 3 มิติ โหมดไฟกลางคืน:** `https://nonhine.github.io/aunjai-wellness-3d/aunjai_mobile_3d.html?mood=night`
+- **หน้าสไลด์นำเสนอ 15 หน้า (เดสก์ท็อป):** `https://nonhine.github.io/aunjai-wellness-3d/aunjai_presentation.html`
+
+---
+
+## วิธีที่ 1: อัปเดตโค้ดขึ้น GitHub Pages (ทุกคนสแกนได้ด้วย 4G/5G/Wi-Fi)
 
 1. **สร้าง Repository ใหม่บน GitHub**
    - เข้า [https://github.com/new](https://github.com/new)
