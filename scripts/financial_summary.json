@@ -1,6 +1,6 @@
 {
   "meta": {
-    "formula_cells_audited": 385,
+    "formula_cells_audited": 412,
     "audit_status": "PASS",
     "beds": 30,
     "single_beds": 12,
@@ -36,7 +36,17 @@
     "fee": 25000,
     "rev_80pct": 7200000.0,
     "rev_65pct": 5850000.0,
-    "diff": -1350000.0000000005
+    "diff": -1350000.0,
+    "opex_80pct": 6258000.0,
+    "opex_65pct": 5988000.0,
+    "ebitda_80pct": 942000.0,
+    "ebitda_65pct": -138000.0,
+    "net_profit_80pct": -248000.0,
+    "net_profit_65pct": -1328000.0,
+    "roi_80pct": -3.2,
+    "roi_65pct": -17.12,
+    "payback_80pct_yrs": 8.23,
+    "payback_65pct_yrs": null
   },
   "breakeven_y3": {
     "ebitda_occ_pct": 50.15,

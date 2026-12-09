@@ -45,6 +45,14 @@ for sname in ("04_Base_Case_5Yr", "05_Low_Occupancy_Case"):
         if not (isinstance(v, str) and v.startswith("=")):
             errors.append(f"{sname}!D{r} expected formula, got {v!r}")
 
+# Check mandatory formula cells in 06_Prompt_Formula_Demo (Revenue + Cost/ROI/Payback comparison)
+ws6 = wb["06_Prompt_Formula_Demo"]
+for r in (8, 9, 13, 14, 15, 16, 17, 18, 19, 20, 21):
+    for c in (2, 3, 4):
+        v = ws6.cell(r, c).value
+        if not (isinstance(v, str) and v.startswith("=")):
+            errors.append(f"06_Prompt_Formula_Demo!R{r}C{c} expected formula, got {v!r}")
+
 assert not errors, f"Audit failures: {errors}"
 
 # 2. Mirror-evaluate exact workbook logic from 01_Assumptions inputs
@@ -178,6 +186,20 @@ y3_contrib_per_bed = (blended_fee - var_res_mo * ((1.0 + infl) ** 2)) * 12.0
 be_ebitda_occ = (y3_fixed + y3_dc_var - y3_dc_rev) / (total_beds * y3_contrib_per_bed)
 be_ebt_occ = (y3_fixed + depr_yr + y3_dc_var - y3_dc_rev) / (total_beds * y3_contrib_per_bed)
 
+y1_fixed_yr = (staff_total_mo + rent_mo + other_fixed_mo) * 12.0
+demo_rev_80 = 30 * 0.80 * 25000.0 * 12.0
+demo_rev_65 = 30 * 0.65 * 25000.0 * 12.0
+demo_opex_80 = y1_fixed_yr + 30 * 0.80 * var_res_mo * 12.0
+demo_opex_65 = y1_fixed_yr + 30 * 0.65 * var_res_mo * 12.0
+demo_ebitda_80 = demo_rev_80 - demo_opex_80
+demo_ebitda_65 = demo_rev_65 - demo_opex_65
+demo_ebt_80 = demo_ebitda_80 - depr_yr
+demo_ebt_65 = demo_ebitda_65 - depr_yr
+demo_np_80 = demo_ebt_80 - sme_tax(demo_ebt_80, demo_rev_80)
+demo_np_65 = demo_ebt_65 - sme_tax(demo_ebt_65, demo_rev_65)
+demo_ncf_80 = demo_np_80 + depr_yr
+demo_ncf_65 = demo_np_65 + depr_yr
+
 summary = {
     "meta": {
         "formula_cells_audited": formula_count,
@@ -214,9 +236,19 @@ summary = {
     "prompt_demo": {
         "beds": 30,
         "fee": 25000,
-        "rev_80pct": 30 * 0.80 * 25000 * 12,
-        "rev_65pct": 30 * 0.65 * 25000 * 12,
-        "diff": 30 * (0.65 - 0.80) * 25000 * 12,
+        "rev_80pct": demo_rev_80,
+        "rev_65pct": demo_rev_65,
+        "diff": demo_rev_65 - demo_rev_80,
+        "opex_80pct": demo_opex_80,
+        "opex_65pct": demo_opex_65,
+        "ebitda_80pct": demo_ebitda_80,
+        "ebitda_65pct": demo_ebitda_65,
+        "net_profit_80pct": demo_np_80,
+        "net_profit_65pct": demo_np_65,
+        "roi_80pct": round(demo_np_80 / total_capex * 100.0, 2),
+        "roi_65pct": round(demo_np_65 / total_capex * 100.0, 2),
+        "payback_80pct_yrs": round(total_capex / demo_ncf_80, 2) if demo_ncf_80 > 0 else None,
+        "payback_65pct_yrs": round(total_capex / demo_ncf_65, 2) if demo_ncf_65 > 0 else None,
     },
     "breakeven_y3": {
         "ebitda_occ_pct": round(be_ebitda_occ * 100.0, 2),

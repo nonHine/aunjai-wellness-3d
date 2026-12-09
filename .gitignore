@@ -12,3 +12,8 @@ Thumbs.db
 # Unused mockup folders (not needed for live web presentation or mobile 3D)
 slides_mockup/
 visual_mockup/
+
+# Private team study guide, presentation script, Q&A defense bank & local teleprompter (never published publicly)
+04_Master_Summary_Study_Guide.md
+05_Presentation_Script_and_QA.md
+aunjai_presenter_guide.html

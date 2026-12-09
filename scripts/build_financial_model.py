@@ -533,7 +533,55 @@ for r, lbl, b_v, c_v, d_v, fmt in demo_rows:
         cell.number_format = fmt
         cell.border = BORDER_DATA
         if r == 9: cell.fill = TOTAL_FILL
-set_col_widths(ws6, [46, 20, 20, 22])
+
+# Extend Sheet 6: Compare Prompt Demo Revenues (80% vs 65% @ 25,000) directly against Year-1 Project Costs -> ROI & Payback
+ws6["A12"] = "เปรียบเทียบรายได้สาธิต (25,000 บ./เตียง) กับโครงสร้างต้นทุนโครงการปีที่ 1 เพื่อดูผลต่อ ROI และระยะคืนทุน"
+ws6["A12"].font = FONT_BOLD
+ws6.merge_cells("A12:D12")
+ws6["A12"].fill = PatternFill("solid", fgColor="EFECE6")
+for ci in range(1, 5): ws6.cell(12, ci).border = BORDER_DATA
+
+demo_cost_rows = [
+    (13, "ค่าใช้จ่ายดำเนินงานเงินสดปีที่ 1 (Fixed 4.818M + ผันแปรตามเตียงพัก)",
+         "='03_OPEX_Staffing'!$E$12+SUM('03_OPEX_Staffing'!$C$17:$C$21)+B5*B6*'01_Assumptions'!$B$35*12",
+         "='03_OPEX_Staffing'!$E$12+SUM('03_OPEX_Staffing'!$C$17:$C$21)+C5*C6*'01_Assumptions'!$B$35*12",
+         "=C13-B13", FMT_THB),
+    (14, "กระแสเงินสดจากการดำเนินงาน (EBITDA = รายได้ - Cash OPEX)",
+         "=B9-B13", "=C9-C13", "=C14-B14", FMT_THB),
+    (15, "ค่าเสื่อมราคาประจำปี (เส้นตรง 5 ปี จาก 02_CAPEX_and_Depr)",
+         "='02_CAPEX_and_Depr'!$E$10", "='02_CAPEX_and_Depr'!$E$10", "=C15-B15", FMT_THB),
+    (16, "กำไรก่อนภาษี (EBT = EBITDA - ค่าเสื่อม - ดอกเบี้ย 0%)",
+         "=B14-B15", "=C14-C15", "=C16-B16", FMT_THB),
+    (17, "ภาษีเงินได้นิติบุคคล SME (0% / 15% / 20%)",
+         "=IF(B16<=0,0,MAX(0,MIN(B16,3000000)-300000)*0.15+MAX(0,B16-3000000)*0.2)",
+         "=IF(C16<=0,0,MAX(0,MIN(C16,3000000)-300000)*0.15+MAX(0,C16-3000000)*0.2)",
+         "=C17-B17", FMT_THB),
+    (18, "กำไรสุทธิต่อปี (Net Profit)",
+         "=B16-B17", "=C16-C17", "=C18-B18", FMT_THB),
+    (19, "ROI เฉลี่ยต่อปี (= กำไรสุทธิ ÷ เงินลงทุนเริ่มต้น 7.755M)",
+         "=B18/'02_CAPEX_and_Depr'!$B$10", "=C18/'02_CAPEX_and_Depr'!$B$10", "=C19-B19", FMT_PCT2),
+    (20, "กระแสเงินสดรับสุทธิต่อปี (= กำไรสุทธิ + ค่าเสื่อม)",
+         "=B18+B15", "=C18+C15", "=C20-B20", FMT_THB),
+    (21, "ระยะคืนทุนโดยประมาณ (= CAPEX ÷ เงินสดรับสุทธิ/ปี)",
+         "=IF(B20<=0,\"ไม่คืนทุน (เงินสดติดลบ)\",'02_CAPEX_and_Depr'!$B$10/B20)",
+         "=IF(C20<=0,\"ไม่คืนทุน (เงินสดติดลบ)\",'02_CAPEX_and_Depr'!$B$10/C20)",
+         "=IF(OR(B20<=0,C20<=0),\"กรณี 65% เงินสดติดลบ\",C21-B21)", FMT_DEC),
+]
+for r, lbl, b_v, c_v, d_v, fmt in demo_cost_rows:
+    is_hi = r in (14, 18, 19, 21)
+    ws6.cell(r, 1, lbl).font = FONT_BOLD if is_hi else FONT_FORM; ws6.cell(r, 1).border = BORDER_DATA
+    for ci, val in [(2, b_v), (3, c_v), (4, d_v)]:
+        cell = ws6.cell(r, ci, val)
+        cell.font = FONT_BOLD if is_hi else (FONT_LINK if "!" in val else FONT_FORM)
+        cell.number_format = fmt
+        cell.border = BORDER_DATA
+        if r in (19, 21): cell.fill = TOTAL_FILL
+
+ws6["A23"] = "ข้อสรุปเชิงกลยุทธ์จากตารางสาธิต: หากคิดราคาเพียง 25,000 บ./เตียง แม้เข้าพัก 80% ต้องใช้เวลาคืนทุนถึง 8.23 ปี (ROI -3.20%) และหากตกเหลือ 65% เงินสดจะติดลบ -138,000 บ./ปี โครงการจึงวางตำแหน่ง Mid-Upper เฉลี่ย 29,800 บ./เตียง + Day-Care 6 สิทธิ์ ทำให้ Base Case ได้ ROI 15.97% คืนทุนใน 3.41 ปี"
+ws6["A23"].font = FONT_NOTE
+ws6.merge_cells("A23:D24")
+ws6["A23"].alignment = Alignment(wrap_text=True, vertical="center")
+set_col_widths(ws6, [54, 22, 24, 24])
 
 # ==============================================================================
 # SHEET 7: 07_Sensitivity_Optimization

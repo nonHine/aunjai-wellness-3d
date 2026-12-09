@@ -369,7 +369,7 @@ html = f'''<!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
 <title>อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น — Boutique Architectural Deck</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -423,7 +423,7 @@ html, body {{
   user-select: none; -webkit-font-smoothing: antialiased;
 }}
 #stage-root {{
-  position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  position: fixed; inset: 0; overflow: hidden;
 }}
 #deck-scale {{
   position: absolute; left: 50%; top: 50%;
@@ -903,13 +903,8 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   .qr-svg-frame {{ width: 220px; height: 220px; }}
 }}
 @media (hover: none), (pointer: coarse) {{
-  #presenter-hud {{
-    transform: translate(-50%, 0); opacity: 0.90; pointer-events: auto;
-    bottom: max(8px, env(safe-area-inset-bottom));
-    padding: 4px 10px; gap: 4px; max-width: 96vw;
-  }}
-  #hud-slide-title {{ max-width: 130px; font-size: 12px; }}
-  .hud-btn {{ padding: 6px 9px; font-size: 12.5px; }}
+  #presenter-hud {{ display: none !important; }}
+  html, body, #stage-root {{ overscroll-behavior: none; touch-action: manipulation; }}
 }}
 #bmc-modal-card.dark-mode {{
   background: var(--forest); color: var(--travertine);
@@ -2307,7 +2302,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
             <!-- PERIMETER ROADS (1:1 WITH SLIDE 11: West Ave, North Ave, South Ave, Lakeside Rd) -->
             <rect x="12" y="34" width="1004" height="40" rx="4" fill="#3D4245"/>
             <line x1="88" y1="54" x2="940" y2="54" stroke="#FAF7F2" stroke-width="2.5" stroke-dasharray="14,12"/>
-            <text x="255" y="59" font-size="14.5" font-weight="800" fill="#FAF7F2" text-anchor="middle">ถนนด้านเหนือ (North Ave)</text>
+            <text x="255" y="59" font-size="14.5" font-weight="800" fill="#FAF7F2" text-anchor="middle" style="paint-order:stroke;stroke:#3D4245;stroke-width:6px;stroke-linejoin:round;">ถนนด้านเหนือ (North Ave)</text>
             <text x="780" y="59" font-size="14" font-weight="700" fill="#D9A76A" text-anchor="middle">รถส่งอาหาร/ขยะเข้าเฉพาะประตูเหนือ →</text>
 
             <rect x="12" y="628" width="1004" height="40" rx="4" fill="#3D4245"/>
@@ -2341,7 +2336,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
             <!-- COMPOUND FENCE BOUNDARY (220 sq.wah / 880 sq.m. Business Model Footprint) -->
             <rect x="82" y="84" width="864" height="534" rx="8" fill="#FAF7F2" stroke="#14332B" stroke-width="4"/>
             <rect x="82" y="84" width="864" height="34" rx="6" fill="#14332B"/>
-            <text x="514" y="106" font-size="16.5" font-weight="800" fill="#D9A76A" text-anchor="middle">ขอบเขตรั้วปลอดภัยโครงการอุ่นใจ · ที่ดิน 220 ตร.ว. (880 ตร.ม.) · อาคาร 820 ตร.ม. + สวน 250 ตร.ม. + จอดรถ 200 ตร.ม.</text>
+            <text x="514" y="106" font-size="14.8" font-weight="800" fill="#D9A76A" text-anchor="middle">ขอบเขตรั้วปลอดภัย · ที่ดิน 220 ตร.ว. (880 ตร.ม.) = รอยอาคารชั้น 1 (430) + สวน (250) + จอดรถ (200) · รวม 2 ชั้น 820 ตร.ม.</text>
 
             <!-- North Back-of-House Service Gate Opening + Dashed Route -->
             <rect x="470" y="72" width="76" height="22" rx="4" fill="#554E48" stroke="#FAF7F2" stroke-width="1.8"/>
@@ -2863,7 +2858,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
 
       <button type="button" id="btn-jump-3d" style="width:100%;border:none;cursor:pointer;background:var(--terracotta);color:#FFFFFF;padding:14px 16px;border-radius:5px;font-family:var(--font-body);font-size:15.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;">
-        {icon("cube", 18)} เปิดโมเดล 3 มิติ (/sculta) ดูครบ 30 เตียงในหน้า 11 {icon("arrow_right", 16)}
+        {icon("cube", 18)} เปิดโมเดล 3 มิติ ดูครบ 30 เตียงในหน้า 11 {icon("arrow_right", 16)}
       </button>
     </div>
   </div>
@@ -2872,7 +2867,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 <!-- =====================================================================
      SLIDE 11: LIVING 3D KHON KAEN ARCHITECTURAL WORLD (1:1 SYNCED WITH SLIDE 10)
 ====================================================================== -->
-<section class="slide full-bleed" data-slide="11" data-title="โมเดล 3 มิติเมืองขอนแก่นที่มีชีวิต (/sculta)">
+<section class="slide full-bleed" data-slide="11" data-title="โมเดล 3 มิติเมืองขอนแก่นที่มีชีวิต">
   <div id="slide-11-grid">
     <!-- Left Living 3D WebGL Stage -->
     <div id="slide-11-left" class="trav-panel" style="padding:36px 32px 52px 64px;">
@@ -3167,7 +3162,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </div>
   </div>
-  <div class="foot-bar"><span>ใช้หลักคำนวณเดียวกัน 100% ทั้ง 2 กรณี (ผ่านการตรวจ 385 เซลล์สูตรใน KhonKaen_Wellness_Financial_Model.xlsx)</span><span class="pg-mark">13 / 15</span></div>
+  <div class="foot-bar"><span>ใช้หลักคำนวณเดียวกัน 100% ทั้ง 2 กรณี (ผ่านการตรวจ {fin["meta"]["formula_cells_audited"]} เซลล์สูตรใน KhonKaen_Wellness_Financial_Model.xlsx)</span><span class="pg-mark">13 / 15</span></div>
 </section>
 
 <!-- =====================================================================
@@ -3537,13 +3532,30 @@ const progressFill = document.getElementById('deck-progress-fill');
 const hudSlideTitle = document.getElementById('hud-slide-title');
 let currentIdx = 0;
 
+const stageRoot = document.getElementById('stage-root');
+function getStageScale() {{
+  const rect = stageRoot ? stageRoot.getBoundingClientRect() : {{ width: window.innerWidth, height: window.innerHeight }};
+  const vw = Math.min(rect.width || window.innerWidth, window.innerWidth, document.documentElement.clientWidth || window.innerWidth);
+  const vh = Math.min(rect.height || window.innerHeight, window.innerHeight, document.documentElement.clientHeight || window.innerHeight);
+  return Math.min(vw / 1920, vh / 1080);
+}}
 function fitStage() {{
   const el = document.getElementById('deck-scale');
-  const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  if (!el) return;
+  const rect = stageRoot ? stageRoot.getBoundingClientRect() : {{ width: window.innerWidth, height: window.innerHeight }};
+  const scale = getStageScale();
   el.style.transform = `translate(-50%, -50%) scale(${{scale}})`;
+  el.dataset.scale = `${{scale.toFixed(4)}}@${{Math.round(rect.width)}}x${{Math.round(rect.height)}}`;
 }}
 window.addEventListener('resize', fitStage);
+window.addEventListener('load', fitStage);
+window.addEventListener('orientationchange', () => {{ fitStage(); setTimeout(fitStage, 80); setTimeout(fitStage, 260); }});
+if (window.visualViewport) window.visualViewport.addEventListener('resize', fitStage);
+if (typeof ResizeObserver !== 'undefined' && stageRoot) new ResizeObserver(fitStage).observe(stageRoot);
 fitStage();
+requestAnimationFrame(fitStage);
+setTimeout(fitStage, 120);
+setTimeout(fitStage, 500);
 
 /* Non-blocking auto-hide HUD reveal via bottom-edge mousemove */
 let hudHideTimer = null;
@@ -3560,6 +3572,7 @@ hudEl.addEventListener('mouseleave', () => {{
   }}
 }});
 window.addEventListener('mousemove', (e) => {{
+  if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
   const nearBottom = (window.innerHeight - e.clientY) <= 34;
   if (nearBottom) {{
     if (hudHideTimer) clearTimeout(hudHideTimer);
@@ -3997,25 +4010,80 @@ window.addEventListener('keydown', (e) => {{
   else if (e.key.toLowerCase() === 'm') hudEl.classList.toggle('pinned');
 }});
 
-/* Touch Swipe Navigation for Phones & Tablets (Ignores 3D Canvas, Leaflet Map & Open Modals) */
+/* Zero-Button Touch Swipe Navigation for Phones & Tablets
+   - Swipes anywhere (including dark letterbox margins) turn slides cleanly
+   - Swipes inside open Slide 06 BMC Lightbox step through the 9 BMC blocks
+   - On Slide 07 Leaflet Map & Slide 11 3D Canvas, center drags pan/rotate normally
+     while outer 44px left/right edge swipes or header swipes still turn slides */
 (function initDeckTouchSwipe() {{
-  let sx = 0, sy = 0, tracking = false;
+  const deckEl = document.getElementById('deck-scale');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let sx = 0, sy = 0, tracking = false, swipeTarget = 'deck', movedHoriz = false;
+
+  function applySwipeOffset(px) {{
+    if (reducedMotion || !deckEl || swipeTarget !== 'deck') return;
+    const scale = getStageScale();
+    if (px === 0) {{
+      deckEl.style.transition = 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1)';
+      deckEl.style.transform = `translate(-50%, -50%) scale(${{scale}})`;
+      setTimeout(() => {{ if (deckEl) deckEl.style.transition = ''; }}, 190);
+    }} else {{
+      deckEl.style.transition = 'none';
+      deckEl.style.transform = `translate(calc(-50% + ${{px}}px), -50%) scale(${{scale}})`;
+    }}
+  }}
+
   window.addEventListener('touchstart', (e) => {{
-    if (e.touches.length !== 1) {{ tracking = false; return; }}
-    if (bmcModal.classList.contains('open') || whatifModal.classList.contains('open') || qrModal.classList.contains('open') || drawer.classList.contains('open')) {{ tracking = false; return; }}
+    if (e.touches.length !== 1) {{ tracking = false; applySwipeOffset(0); return; }}
+    if (whatifModal.classList.contains('open') || qrModal.classList.contains('open') || drawer.classList.contains('open')) {{
+      tracking = false; return;
+    }}
+    const touch = e.touches[0];
     const tEl = e.target;
-    if (tEl && (tEl.closest('#sculta-3d-wrap') || tEl.closest('#kk-leaflet-map') || tEl.closest('input'))) {{ tracking = false; return; }}
-    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+    if (tEl && tEl.closest('input, textarea, select')) {{ tracking = false; return; }}
+    if (bmcModal.classList.contains('open')) {{
+      swipeTarget = 'bmc';
+      sx = touch.clientX; sy = touch.clientY; tracking = true; movedHoriz = false;
+      return;
+    }}
+    const inInteractiveStage = tEl && (tEl.closest('#sculta-3d-wrap') || tEl.closest('#kk-leaflet-map'));
+    const nearEdge = touch.clientX <= 44 || touch.clientX >= (window.innerWidth - 44);
+    if (inInteractiveStage && !nearEdge) {{ tracking = false; return; }}
+    swipeTarget = 'deck';
+    sx = touch.clientX; sy = touch.clientY; tracking = true; movedHoriz = false;
   }}, {{ passive: true }});
+
+  window.addEventListener('touchmove', (e) => {{
+    if (!tracking || e.touches.length !== 1 || swipeTarget !== 'deck') return;
+    const dx = e.touches[0].clientX - sx;
+    const dy = e.touches[0].clientY - sy;
+    if (!movedHoriz && Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.2) movedHoriz = true;
+    if (movedHoriz) {{
+      const damped = Math.max(-64, Math.min(64, dx * 0.28));
+      applySwipeOffset(damped);
+    }}
+  }}, {{ passive: true }});
+
   window.addEventListener('touchend', (e) => {{
     if (!tracking || !e.changedTouches.length) return;
     tracking = false;
     const dx = e.changedTouches[0].clientX - sx;
     const dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) >= 54 && Math.abs(dx) > Math.abs(dy) * 1.35) {{
-      if (dx < 0) goToSlide(currentIdx + 1);
-      else goToSlide(currentIdx - 1);
+    applySwipeOffset(0);
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.25) {{
+      if (swipeTarget === 'bmc') {{
+        openBmcModalByIndex(bmcCurIdx + (dx < 0 ? 1 : -1));
+      }} else {{
+        if (dx < 0) goToSlide(currentIdx + 1);
+        else goToSlide(currentIdx - 1);
+      }}
     }}
+  }}, {{ passive: true }});
+
+  window.addEventListener('touchcancel', () => {{
+    if (!tracking) return;
+    tracking = false;
+    applySwipeOffset(0);
   }}, {{ passive: true }});
 }})();
 
@@ -5536,7 +5604,7 @@ window.__ensureSculta3D = async function() {{
         setLayerState(mode);
         if (mode === 'exterior') {{
           flyCamera([-52, 30, 48], [0, 3.2, 0]);
-          if (statusEl) statusEl.textContent = 'ภาพรวมวิลล่า 1:1 ตรงแปลนหน้า 10 · 19 NPCs สมจริง ลิฟต์กระจก ศาลา น้ำพุ & บึงแก่นนคร';
+          if (statusEl) statusEl.textContent = 'ภาพรวมวิลล่า 1:1 ตรงแปลนหน้า 10 · 34 NPCs ทำงานจริง · 6 กลุ่มสัตว์บำบัด · โรงจอดรถ UD & ไม้กั้นอัตโนมัติ';
         }} else if (mode === 'f2') {{
           flyCamera([-20, 42, 26], [0.0, 4.4, 0.2]);
           if (statusEl) statusEl.textContent = 'เปิดหลังคาชั้น 2 (ไร้กันสาดลอย): 14 ห้อง (20 เตียง+ห้องน้ำ UD) U3 Care Desk + U4 มุมหนังสือ + U5 ลิฟต์';
