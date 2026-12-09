@@ -4262,7 +4262,7 @@ window.__ensureSculta3D = async function() {{
     let ultraMode = !IS_MOBILE_3D;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, ultraMode ? 1.5 : 1.25));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = IS_MOBILE_3D ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.96;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -6253,6 +6253,9 @@ window.__ensureSculta3D = async function() {{
     if (statusEl) statusEl.textContent = 'แสดงภาพ Sculta 3D Isometric (โหมดสำรอง)';
   }}
 }};
+if (!IS_MOBILE_3D && typeof slides !== 'undefined' && slides[currentIdx]?.dataset.slide === '11') {{
+  window.__ensureSculta3D();
+}}
 /* === AUNJAI_3D_MODULE_END === */
 </script>
 </body>
