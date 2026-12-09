@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0B1F1A"/>
+<title>อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น — 3D Interactive Explorer</title>
+<script>
+(function () {
+  var qs = window.location.search || '';
+  if (qs.indexOf('menu=1') === -1) {
+    window.location.replace('./aunjai_mobile_3d.html' + qs);
+  }
+})();
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    background: radial-gradient(circle at 50% 25%, #183E34 0%, #0B1F1A 82%);
+    color: #F3EFE6; font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .card {
+    width: min(440px, 100%); background: rgba(14, 38, 32, 0.92);
+    border: 1.5px solid #D9A76A; border-radius: 16px; padding: 28px 24px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.55); text-align: center;
+  }
+  h1 { font-size: 22px; font-weight: 800; color: #FFFFFF; margin-top: 12px; }
+  p { font-size: 14px; color: #D8D1C4; margin-top: 6px; line-height: 1.5; }
+  .btns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+  a.btn {
+    display: block; text-decoration: none; padding: 14px 16px; border-radius: 10px;
+    font-size: 15px; font-weight: 800; transition: transform 120ms ease;
+  }
+  a.btn:active { transform: scale(0.98); }
+  a.primary { background: linear-gradient(135deg, #D9A76A, #C28A48); color: #0B1F1A; }
+  a.secondary { background: rgba(255,255,255,0.08); color: #FAF7F2; border: 1.5px solid rgba(217,167,106,0.5); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" stroke="#D9A76A" stroke-width="2.4" fill="#0B1F1A"/>
+      <path d="M16 32L32 17L48 32" stroke="#F3EFE6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M21 30V45H43V30" stroke="#D9A76A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="36" r="5" fill="#C2593A"/>
+    </svg>
+    <h1>อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น</h1>
+    <p>กำลังเปิดโมเดลอาคาร 3 มิติสำหรับมือถือ (30 เตียง · 16 Focus Zones · ไฟกลางคืน 8 โซน)</p>
+    <div class="btns">
+      <a class="btn primary" href="./aunjai_mobile_3d.html">เปิดอาคาร 3 มิติ (โหมดมือถือ / แท็บเล็ต)</a>
+      <a class="btn secondary" href="./aunjai_presentation.html">เปิดสไลด์นำเสนอ 15 หน้า (โหมดคอมพิวเตอร์)</a>
+    </div>
+  </main>
+</body>
+</html>

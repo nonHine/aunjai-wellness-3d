@@ -1,0 +1,14 @@
+# Heavy Blender sources & temporary build artifacts (keep deployed GLB + HTML lightweight)
+*.blend
+*.blend1
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Unused mockup folders (not needed for live web presentation or mobile 3D)
+slides_mockup/
+visual_mockup/
