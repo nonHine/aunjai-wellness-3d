@@ -8,6 +8,7 @@ MAP_META_PATH = ROOT / "assets" / "maps" / "map_coords.json"
 ROADS_PATH = ROOT / "assets" / "maps" / "khon_kaen_roads.json"
 GLB_PATH = ROOT / "assets" / "3d" / "aunjai_building.glb"
 QR_JS_PATH = ROOT / "scripts" / "qr_encoder.js"
+LIVING_WORLD_JS_PATH = ROOT / "scripts" / "living_world_3d.js"
 OUT_HTML = ROOT / "aunjai_presentation.html"
 
 fin = json.loads(FIN_PATH.read_text(encoding="utf-8"))
@@ -15,6 +16,7 @@ map_meta = json.loads(MAP_META_PATH.read_text(encoding="utf-8"))
 roads_meta = json.loads(ROADS_PATH.read_text(encoding="utf-8"))
 glb_b64 = base64.b64encode(GLB_PATH.read_bytes()).decode("ascii")
 qr_encoder_js = QR_JS_PATH.read_text(encoding="utf-8")
+living_world_js = LIVING_WORLD_JS_PATH.read_text(encoding="utf-8")
 
 capex = fin["capex"]
 opex = fin["opex_y1"]
@@ -828,7 +830,9 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   transition: transform var(--duration-fast) var(--ease-out-expo);
 }}
 #qr-modal-card {{
-  width: 920px; border-top-color: var(--forest);
+  width: 980px; max-width: 94vw; max-height: 92dvh; overflow-y: auto;
+  border-top: 7px solid var(--forest); padding: 26px 32px;
+  background: linear-gradient(180deg, #FCF9F4 0%, #F6F1E7 100%);
 }}
 .qr-btn-gold {{
   background: linear-gradient(135deg, #D9A76A, #C28A48) !important;
@@ -839,33 +843,74 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 .qr-btn-gold:hover {{
   filter: brightness(1.08);
 }}
+.qr-pass-grid {{
+  display: grid; grid-template-columns: 332px minmax(0, 1fr); gap: 30px;
+  margin-top: 18px; align-items: center;
+}}
+.qr-pass-left {{
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  background: var(--travertine); border: 1.5px solid var(--hairline);
+  border-radius: 12px; padding: 18px 16px 14px 16px;
+}}
+.qr-viewfinder {{
+  position: relative; padding: 10px;
+}}
+.qr-viewfinder::before, .qr-viewfinder::after {{
+  content: ''; position: absolute; width: 22px; height: 22px;
+  border-color: var(--clay-gold); border-style: solid; pointer-events: none;
+}}
+.qr-viewfinder::before {{ top: 0; left: 0; border-width: 3px 0 0 3px; border-top-left-radius: 6px; }}
+.qr-viewfinder::after {{ bottom: 0; right: 0; border-width: 0 3px 3px 0; border-bottom-right-radius: 6px; }}
 .qr-svg-frame {{
-  width: 316px; height: 316px; padding: 12px; background: #FFFFFF;
-  border: 2.5px solid var(--forest); border-radius: 10px;
-  box-shadow: 0 14px 36px rgba(20,51,43,0.14);
+  width: 276px; height: 276px; padding: 10px; background: #FFFFFF;
+  border: 2px solid var(--forest); border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(20,51,43,0.12);
   display: flex; align-items: center; justify-content: center;
 }}
 .qr-svg-frame svg {{ width: 100%; height: 100%; display: block; }}
+#qr-meta-pill {{
+  font-family: var(--font-mono); font-size: 12.2px; font-weight: 800; color: var(--forest);
+  background: #FFFFFF; border: 1.5px solid var(--clay-gold); border-radius: 999px;
+  padding: 5px 14px; text-align: center; white-space: nowrap; max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis;
+}}
+.qr-mode-row {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }}
 .qr-mode-btn {{
-  flex: 1; padding: 9px 14px; border-radius: 6px; border: 1.5px solid var(--hairline);
-  background: var(--travertine); color: var(--forest); font-family: var(--font-body);
-  font-size: 14.5px; font-weight: 800; cursor: pointer;
+  padding: 10px 12px; border-radius: 7px; border: 1.5px solid var(--hairline);
+  background: #FFFFFF; color: var(--forest); font-family: var(--font-body);
+  font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap;
   transition: background var(--duration-quick) ease, color var(--duration-quick) ease, border-color var(--duration-quick) ease;
 }}
 .qr-mode-btn.active {{ background: var(--forest); color: var(--clay-gold); border-color: var(--forest); }}
+.qr-chip-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }}
 .qr-chip-btn {{
-  padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--hairline);
-  background: var(--travertine); color: var(--forest); font-family: var(--font-body);
-  font-size: 13.5px; font-weight: 700; cursor: pointer;
+  padding: 8px 12px; border-radius: 7px; border: 1.5px solid var(--hairline);
+  background: #FFFFFF; color: var(--forest); font-family: var(--font-body);
+  font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; text-align: center;
   transition: background var(--duration-quick) ease, color var(--duration-quick) ease, border-color var(--duration-quick) ease;
 }}
 .qr-chip-btn.active {{ background: var(--terracotta); color: #FFFFFF; border-color: var(--terracotta); }}
 #qr-url-input {{
-  flex: 1; min-width: 0; padding: 10px 12px; border-radius: 6px;
+  flex: 1; min-width: 0; padding: 10px 11px; border-radius: 7px;
   border: 1.5px solid var(--hairline); background: #FFFFFF; color: var(--ink);
-  font-family: var(--font-mono); font-size: 13.5px; font-weight: 600;
+  font-family: var(--font-mono); font-size: 11.2px; font-weight: 600;
 }}
 #qr-url-input:focus {{ outline: none; border-color: var(--forest); box-shadow: 0 0 0 3px rgba(20,51,43,0.14); }}
+@media (max-width: 880px) {{
+  #qr-modal {{ padding: 14px; }}
+  #qr-modal-card {{ padding: 18px 18px; }}
+  .qr-pass-grid {{ grid-template-columns: 1fr; gap: 16px; }}
+  .qr-svg-frame {{ width: 220px; height: 220px; }}
+}}
+@media (hover: none), (pointer: coarse) {{
+  #presenter-hud {{
+    transform: translate(-50%, 0); opacity: 0.90; pointer-events: auto;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    padding: 4px 10px; gap: 4px; max-width: 96vw;
+  }}
+  #hud-slide-title {{ max-width: 130px; font-size: 12px; }}
+  .hud-btn {{ padding: 6px 9px; font-size: 12.5px; }}
+}}
 #bmc-modal-card.dark-mode {{
   background: var(--forest); color: var(--travertine);
 }}
@@ -2252,10 +2297,10 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
               <rect x="642" y="0" width="384" height="22" rx="11" fill="#14332B"/>
               <text x="834" y="15" font-size="13.5" font-weight="800" fill="#D9A76A" text-anchor="middle">คลิกที่โซนใดก็ได้บนผัง → เปิดกล้อง 3 มิติจุดนั้นในหน้า 11 ทันที</text>
               <!-- N-E-S-W Compass -->
-              <g transform="translate(1092, 11)">
+              <g transform="translate(1058, 11)">
                 <circle cx="0" cy="0" r="14" fill="#14332B" stroke="#D9A76A" stroke-width="2"/>
                 <polygon points="0,-10 4,2 0,-1 -4,2" fill="#D9A76A"/>
-                <text x="20" y="5" font-size="14" font-weight="800" fill="#14332B">N (เหนือ)</text>
+                <text x="19" y="5" font-size="13.5" font-weight="800" fill="#14332B">N (เหนือ)</text>
               </g>
             </g>
 
@@ -2304,39 +2349,50 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
             <line x1="508" y1="94" x2="508" y2="146" stroke="#554E48" stroke-width="4.5" stroke-dasharray="6,4"/>
             <polygon points="499,138 508,154 517,138" fill="#554E48"/>
 
-            <!-- ZONE A: WEST ENTRANCE, MONUMENT SIGN (N), DROP-OFF, GUARD HOUSE (S) & 6 PARKING -->
-            <g class="svg-jump-zone" data-jump-3d="zone_a" data-zone-tip="โซน A: ซุ้มประตู, ป้อม รปภ. 24 ชม. &amp; ป้ายโครงการอุ่นใจ">
+            <!-- ZONE A: WEST ENTRANCE, NORTH/SOUTH COVERED PARKING (6 BAYS + BLUE UD), BARRIER GATE & GUARD HOUSE -->
+            <g class="svg-jump-zone" data-jump-3d="zone_a" data-zone-tip="โซน A: โรงจอดรถมีหลังคา 6 ช่อง (UD สีฟ้า + รถตู้ศูนย์ + EV) · ไม้กั้นอัตโนมัติ &amp; ป้อม รปภ.">
               <rect x="94" y="128" width="218" height="478" rx="7" fill="#FBF3E4" stroke="#D9A76A" stroke-width="2.2"/>
-              <text x="203" y="152" font-size="17" font-weight="800" fill="#855B24" text-anchor="middle">โซน A: ทางเข้า &amp; จอดรถ</text>
-              <text x="203" y="172" font-size="13.5" font-weight="700" fill="#554E48" text-anchor="middle">200 ตร.ม. · จอด 6 คัน + รปภ.</text>
+              <text x="203" y="150" font-size="16.5" font-weight="800" fill="#855B24" text-anchor="middle">โซน A: ทางเข้า &amp; โรงจอดรถ</text>
+              <text x="203" y="168" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">หลังคา 2 ฝั่ง 6 คัน · ไม้กั้น + รปภ.</text>
 
-              <!-- Monument Sign Wall (North of West Gate: 1:1 with Blender y=+7.4) -->
-              <rect x="98" y="184" width="102" height="58" rx="5" fill="#14332B" stroke="#D9A76A" stroke-width="2"/>
-              <text x="149" y="209" font-size="13.5" font-weight="800" fill="#D9A76A" text-anchor="middle">ป้ายโครงการ</text>
-              <text x="149" y="229" font-size="12" font-weight="700" fill="#FAF7F2" text-anchor="middle">อุ่นใจ (ทิศเหนือ)</text>
-              <rect x="210" y="184" width="92" height="58" rx="5" fill="#E8DEC8" stroke="#855B24" stroke-width="1.4"/>
-              <text x="256" y="209" font-size="13" font-weight="700" fill="#554E48" text-anchor="middle">รถจอด 1–2</text>
-              <text x="256" y="228" font-size="11.5" font-weight="600" fill="#554E48" text-anchor="middle">(ญาติ/แขก)</text>
+              <!-- North Covered Parking (3 Bays: Shuttle, Staff, EV) + Monument Sign -->
+              <rect x="102" y="176" width="200" height="58" rx="5" fill="#E3DAC6" stroke="#73492B" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <text x="202" y="196" font-size="12.5" font-weight="800" fill="#14332B" text-anchor="middle">โรงจอดเหนือ (3 ช่อง · เสาหลังเดี่ยว)</text>
+              <text x="202" y="216" font-size="11.5" font-weight="700" fill="#554E48" text-anchor="middle">รถตู้ศูนย์อุ่นใจ · พนักงาน · ชาร์จ EV</text>
+              <rect x="102" y="240" width="98" height="32" rx="4" fill="#14332B" stroke="#D9A76A" stroke-width="1.6"/>
+              <text x="151" y="261" font-size="11.8" font-weight="800" fill="#D9A76A" text-anchor="middle">ป้ายโครงการอุ่นใจ</text>
+              <rect x="206" y="240" width="96" height="32" rx="4" fill="#FAF7F2" stroke="#855B24" stroke-width="1.2"/>
+              <text x="254" y="260" font-size="11.5" font-weight="700" fill="#554E48" text-anchor="middle">ช่องรถออก ↑</text>
 
-              <!-- West Main Gate Arch + Covered Drop-off + UD Ramp 1:12 -->
-              <rect x="70" y="286" width="24" height="122" rx="4" fill="#73492B" stroke="#D9A76A" stroke-width="2"/>
-              <text x="82" y="347" font-size="11.5" font-weight="800" fill="#FAF7F2" text-anchor="middle" transform="rotate(-90 82 347)">ซุ้มประตูหลัก</text>
-              <rect x="104" y="286" width="198" height="122" rx="7" fill="#14332B" stroke="#D9A76A" stroke-width="2.2"/>
-              <text x="203" y="318" font-size="16.5" font-weight="800" fill="#D9A76A" text-anchor="middle">จุด Drop-off มีหลังคา</text>
-              <text x="203" y="340" font-size="13.5" fill="#FAF7F2" text-anchor="middle">รถตู้ / รถพยาบาลเทียบรับ-ส่ง</text>
-              <rect x="122" y="356" width="162" height="34" rx="5" fill="#C2593A"/>
-              <text x="203" y="378" font-size="14.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">ทางลาด UD 1:12 →</text>
+              <!-- West Main Gate Arch + Animated Barrier Gate + Covered Drop-off + UD Ramp 1:12 -->
+              <rect x="70" y="282" width="24" height="122" rx="4" fill="#73492B" stroke="#D9A76A" stroke-width="2"/>
+              <text x="82" y="343" font-size="11.5" font-weight="800" fill="#FAF7F2" text-anchor="middle" transform="rotate(-90 82 343)">ซุ้มประตูหลัก</text>
+              <!-- Barrier Arm Visual Indicator -->
+              <line x1="99" y1="364" x2="99" y2="412" stroke="#C83228" stroke-width="5" stroke-dasharray="6,4"/>
+              <circle cx="99" cy="414" r="5" fill="#E2B33C" stroke="#14332B" stroke-width="1.4"/>
+              <rect x="110" y="282" width="192" height="122" rx="7" fill="#14332B" stroke="#D9A76A" stroke-width="2.2"/>
+              <text x="206" y="314" font-size="16" font-weight="800" fill="#D9A76A" text-anchor="middle">จุด Drop-off มีหลังคา</text>
+              <text x="206" y="336" font-size="13" fill="#FAF7F2" text-anchor="middle">ไม้กั้นอัตโนมัติ · รถตู้/รถพยาบาล</text>
+              <rect x="126" y="352" width="160" height="34" rx="5" fill="#C2593A"/>
+              <text x="206" y="374" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">ทางลาด UD 1:12 →</text>
 
-              <!-- Guard House (South of West Gate: 1:1 with Blender y=-6.8) + Parking Bays 3-6 -->
-              <rect x="102" y="428" width="94" height="82" rx="5" fill="#3A6B57" stroke="#14332B" stroke-width="2"/>
-              <text x="149" y="462" font-size="14.5" font-weight="800" fill="#FAF7F2" text-anchor="middle">ป้อม รปภ.</text>
-              <text x="149" y="484" font-size="12.5" font-weight="700" fill="#D9A76A" text-anchor="middle">24 ชม. (ใต้ประตู)</text>
-              <g fill="#E8DEC8" stroke="#855B24" stroke-width="1.4">
-                <rect x="206" y="428" width="96" height="36" rx="4"/><text x="254" y="451" font-size="13" font-weight="700" fill="#554E48" text-anchor="middle" stroke="none">รถจอด 3–4</text>
-                <rect x="206" y="472" width="96" height="36" rx="4"/><text x="254" y="495" font-size="13" font-weight="700" fill="#554E48" text-anchor="middle" stroke="none">รถจอด 5</text>
-                <rect x="102" y="522" width="200" height="38" rx="4" fill="#F9EAE5" stroke="#C2593A"/><text x="202" y="546" font-size="13.5" font-weight="800" fill="#9A3F25" text-anchor="middle" stroke="none">ช่องจอดรถเข็น UD (กว้าง 3.5 ม.)</text>
-              </g>
-              <text x="203" y="588" font-size="13.5" font-weight="800" fill="#9A3F25" text-anchor="middle">ทางเข้าระดับเดียว ไร้ธรณีประตู</text>
+              <!-- Guard House (South of Gate) + South Covered Parking (Blue UD Bay + Dynamic Visitor Bay + SUV) -->
+              <rect x="102" y="418" width="96" height="58" rx="5" fill="#3A6B57" stroke="#14332B" stroke-width="2"/>
+              <text x="150" y="444" font-size="13.5" font-weight="800" fill="#FAF7F2" text-anchor="middle">ป้อม รปภ. 24 ชม.</text>
+              <text x="150" y="463" font-size="11.5" font-weight="700" fill="#D9A76A" text-anchor="middle">คุมไม้กั้นรับรถ</text>
+              <rect x="206" y="418" width="96" height="58" rx="5" fill="#FAF7F2" stroke="#855B24" stroke-width="1.4"/>
+              <text x="254" y="442" font-size="12" font-weight="800" fill="#14332B" text-anchor="middle">เลนรถเข้า →</text>
+              <text x="254" y="461" font-size="11" font-weight="600" fill="#554E48" text-anchor="middle">ถอยเข้า-ออกซอง</text>
+
+              <rect x="102" y="486" width="200" height="86" rx="5" fill="#E3DAC6" stroke="#73492B" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <text x="202" y="505" font-size="12" font-weight="800" fill="#14332B" text-anchor="middle">โรงจอดใต้ (3 ช่อง + ยางห้ามล้อ)</text>
+              <rect x="108" y="514" width="110" height="50" rx="4" fill="#FAF7F2" stroke="#855B24" stroke-width="1.3"/>
+              <text x="163" y="536" font-size="12" font-weight="800" fill="#554E48" text-anchor="middle">S3 SUV · S2 ญาติ</text>
+              <text x="163" y="553" font-size="10.8" font-weight="600" fill="#554E48" text-anchor="middle">(เข้า-ถอยออกจริง)</text>
+              <rect x="224" y="514" width="72" height="50" rx="4" fill="#1B5E8A" stroke="#E2B33C" stroke-width="2"/>
+              <text x="260" y="536" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">S1 UD</text>
+              <text x="260" y="553" font-size="10.5" font-weight="700" fill="#F6E0B5" text-anchor="middle">รถเข็น 3.8ม.</text>
+              <text x="203" y="594" font-size="13" font-weight="800" fill="#9A3F25" text-anchor="middle">ทางเข้าระดับเดียว ไร้ธรณีประตู</text>
             </g>
 
             <!-- ZONE B: MAIN 2-STORY VILLA (1:1 SCHEMATIC ZONING MATCHING TAB 2 & TAB 3!) -->
@@ -2822,7 +2878,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
     <div id="slide-11-left" class="trav-panel" style="padding:36px 32px 52px 64px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;">
         <div style="min-width:0;">
-          <div class="mag-kicker">{icon("cube", 18)} LIVING 3D KHON KAEN WORLD (1:1 SYNCED · 30 BEDS · 19 NPCS)</div>
+          <div class="mag-kicker">{icon("cube", 18)} LIVING 3D KHON KAEN WORLD · 34 NPCS · 6 FAUNA · UD PARKING</div>
           <h2 class="mag-title" style="font-size:23.5px;white-space:nowrap;">โมเดล 3 มิติเมืองขอนแก่น (ตรงหน้า 10 · 1:1)</h2>
         </div>
         <div class="tab-bar" style="flex-wrap:nowrap;gap:4px;padding:4px;flex-shrink:0;">
@@ -2860,7 +2916,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
         </div>
       </div>
 
-      <div class="foot-bar" style="margin-top:8px;"><span>โมเดล Blender PBR Watertight (aunjai_building.glb · 39 โหนด + ไฟกลางคืน 8 โซน) ตรงผังหน้า 10 1:1 · สแกน QR ดู 3 มิติบนมือถือได้</span><span class="pg-mark">11 / 15</span></div>
+      <div class="foot-bar" style="margin-top:8px;"><span>โมเดล Blender PBR (40 โหนด + โรงจอดรถ UD + ไฟกลางคืน 8 โซน) · 34 NPCs ทำงานจริง &amp; 6 กลุ่มสัตว์บำบัด · สแกน QR ดูบนมือถือได้</span><span class="pg-mark">11 / 15</span></div>
     </div>
 
     <!-- Right Deep Forest Interactive Zone Focus Panel (COMPLETE 16 SYNCED ZONES · 4 TABS · ZERO SCROLL) -->
@@ -3379,39 +3435,42 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   </div>
 </div>
 
-<!-- Slide 11 Mobile 3D QR Code Modal (100% Offline ISO 18004 SVG Encoder · Dual Mode GitHub Pages / LAN) -->
+<!-- Slide 11 Mobile 3D QR Code Modal (Boutique Architectural Exhibit Pass · 100% Offline ISO 18004) -->
 <div id="qr-modal" role="dialog" aria-label="สแกน QR Code เข้าชมอาคาร 3 มิติบนมือถือ">
   <div id="qr-modal-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--hairline);padding-bottom:12px;gap:12px;">
-      <div>
-        <div style="font-family:var(--font-mono);font-size:13px;font-weight:800;color:var(--terracotta);letter-spacing:0.06em;">{icon("smartphone", 15)} MOBILE 3D EXPLORER · 16 FOCUS ZONES · 100% OFFLINE QR ENGINE</div>
-        <div style="font-family:var(--font-display);font-size:27px;font-weight:800;color:var(--forest);margin-top:2px;">สแกน QR Code เพื่อเข้าชมอาคาร 3 มิติบนมือถือ</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--hairline);padding-bottom:14px;gap:12px;">
+      <div style="min-width:0;">
+        <div style="font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--terracotta);letter-spacing:0.08em;">{icon("smartphone", 14)} AUNJAI SPATIAL PASS · 16 FOCUS ZONES · 34 NPCS · OFFLINE QR ENGINE</div>
+        <div style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--forest);margin-top:2px;line-height:1.2;">สแกน QR Code เข้าชมอาคาร 3 มิติบนมือถือและแท็บเล็ต</div>
       </div>
-      <button type="button" id="qr-modal-close" style="background:var(--terracotta);color:#FFFFFF;border:none;border-radius:5px;padding:8px 18px;font-size:16px;font-weight:800;cursor:pointer;flex-shrink:0;">ปิด (Esc)</button>
+      <button type="button" id="qr-modal-close" style="background:var(--terracotta);color:#FFFFFF;border:none;border-radius:6px;padding:8px 16px;font-size:15px;font-weight:800;cursor:pointer;flex-shrink:0;">ปิด (Esc)</button>
     </div>
 
-    <div style="display:grid;grid-template-columns:340px 1fr;gap:28px;margin-top:18px;align-items:center;">
-      <!-- Left: High-Contrast ISO 18004 SVG QR Code -->
-      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-        <div id="qr-svg-box" class="qr-svg-frame" aria-label="QR Code สำหรับมือถือ"></div>
-        <div id="qr-meta-pill" style="font-family:var(--font-mono);font-size:13px;font-weight:800;color:var(--forest);background:var(--travertine);border:1.5px solid var(--clay-gold);border-radius:999px;padding:5px 14px;text-align:center;">
-          โหมด GitHub Pages (Public) · ภาพรวมอาคาร
+    <div class="qr-pass-grid">
+      <!-- Left: Framed Architectural Exhibit QR Pass -->
+      <div class="qr-pass-left">
+        <div class="qr-viewfinder">
+          <div id="qr-svg-box" class="qr-svg-frame" aria-label="QR Code สำหรับมือถือ"></div>
+        </div>
+        <div id="qr-meta-pill">GitHub Pages · ภาพรวมอาคาร</div>
+        <div style="font-size:12.5px;color:var(--muted);text-align:center;line-height:1.4;">
+          รองรับกล้อง iPhone / Android ทุกเครื่อง · ใช้ได้ทั้ง 4G/5G และ Wi-Fi
         </div>
       </div>
 
-      <!-- Right: Dual Mode Switcher, Deep-Link Presets, Live URL & Student Guide -->
-      <div style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Right: Clean 3-Step Controls (Zero Wrapping, Wide URL Input) -->
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0;">
         <div>
-          <div style="font-size:14px;font-weight:800;color:var(--forest);margin-bottom:6px;">1. เลือกแหล่งลิงก์สำหรับสแกน</div>
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="qr-mode-btn active" id="qr-tab-public" data-qr-mode="public">GitHub Pages (Public 4G/5G)</button>
-            <button type="button" class="qr-mode-btn" id="qr-tab-lan" data-qr-mode="lan">LAN ห้องเรียน (Wi-Fi เดียวกัน)</button>
+          <div style="font-size:13.5px;font-weight:800;color:var(--forest);margin-bottom:6px;">1. เลือกแหล่งลิงก์สำหรับสแกน</div>
+          <div class="qr-mode-row">
+            <button type="button" class="qr-mode-btn active" id="qr-tab-public" data-qr-mode="public">GitHub Pages · 4G/5G</button>
+            <button type="button" class="qr-mode-btn" id="qr-tab-lan" data-qr-mode="lan">LAN ห้องเรียน · Wi-Fi</button>
           </div>
         </div>
 
         <div>
-          <div style="font-size:14px;font-weight:800;color:var(--forest);margin-bottom:6px;">2. เลือกมุมเริ่มต้นเมื่อสแกนเปิดมือถือ (Deep-Link)</div>
-          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <div style="font-size:13.5px;font-weight:800;color:var(--forest);margin-bottom:6px;">2. มุมมองเริ่มต้นเมื่อสแกนเปิด (Deep-Link)</div>
+          <div class="qr-chip-grid">
             <button type="button" class="qr-chip-btn active" data-qr-query="">ภาพรวมอาคาร (กลางวัน)</button>
             <button type="button" class="qr-chip-btn" data-qr-query="mood=night">เปิดไฟกลางคืน</button>
             <button type="button" class="qr-chip-btn" data-qr-query="view=f1&amp;mood=night">ผ่าดูชั้น 1 + ไฟกลางคืน</button>
@@ -3420,22 +3479,20 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
         </div>
 
         <div>
-          <div style="font-size:14px;font-weight:800;color:var(--forest);margin-bottom:6px;">3. ลิงก์ปลายทาง (แก้ไขหรือวาง URL GitHub Pages ได้ทันที · บันทึกอัตโนมัติ)</div>
+          <div style="font-size:13.5px;font-weight:800;color:var(--forest);margin-bottom:6px;">3. ลิงก์ปลายทาง (บันทึกอัตโนมัติในเบราว์เซอร์)</div>
           <div style="display:flex;gap:8px;align-items:center;">
             <input type="text" id="qr-url-input" spellcheck="false" autocomplete="off" aria-label="URL ปลายทางสำหรับ QR Code"/>
-            <button type="button" id="qr-btn-apply" style="background:var(--forest);color:var(--clay-gold);border:none;border-radius:6px;padding:10px 14px;font-family:var(--font-body);font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;">อัปเดต QR</button>
+            <button type="button" id="qr-btn-apply" style="background:var(--forest);color:var(--clay-gold);border:none;border-radius:7px;padding:10px 14px;font-family:var(--font-body);font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;">อัปเดต QR</button>
           </div>
-          <div style="display:flex;gap:8px;margin-top:8px;align-items:center;">
-            <button type="button" id="qr-btn-copy" style="display:inline-flex;align-items:center;gap:6px;background:var(--travertine);color:var(--forest);border:1.5px solid var(--forest);border-radius:6px;padding:7px 14px;font-family:var(--font-body);font-size:13.5px;font-weight:800;cursor:pointer;">{icon("copy", 14)} คัดลอกลิงก์</button>
-            <a id="qr-open-link" href="./aunjai_mobile_3d.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--terracotta);color:#FFFFFF;text-decoration:none;border-radius:6px;padding:7px 14px;font-size:13.5px;font-weight:800;">เปิดหน้ามือถือทดลองดู →</a>
-            <span id="qr-status-msg" style="font-size:13px;font-weight:700;color:var(--sage);"></span>
+          <div style="display:flex;gap:8px;margin-top:9px;align-items:center;flex-wrap:wrap;">
+            <button type="button" id="qr-btn-copy" style="display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;color:var(--forest);border:1.5px solid var(--forest);border-radius:7px;padding:7px 14px;font-family:var(--font-body);font-size:13.5px;font-weight:800;cursor:pointer;">{icon("copy", 14)} คัดลอกลิงก์</button>
+            <a id="qr-open-link" href="./aunjai_mobile_3d.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--terracotta);color:#FFFFFF;text-decoration:none;border-radius:7px;padding:7px 14px;font-size:13.5px;font-weight:800;">เปิดหน้ามือถือ 3D →</a>
+            <span id="qr-status-msg" style="font-size:13px;font-weight:700;color:var(--moss);"></span>
           </div>
         </div>
 
-        <div style="background:var(--travertine);border:1.5px solid var(--hairline);border-left:4px solid var(--clay-gold);border-radius:6px;padding:11px 14px;font-size:14px;line-height:1.5;color:var(--ink);">
-          <b style="color:var(--forest);">วิธีใช้งานสำหรับนักศึกษาและกรรมการ:</b><br/>
-          • สแกน QR ด้วยกล้องมือถือ → หมุนอิสระด้วย <b>1 นิ้ว</b> · ซูม/แพนด้วย <b>2 นิ้ว</b><br/>
-          • แตะแถบ <b>Focus Zones (16 จุด)</b> ด้านล่างเพื่อโฟกัสห้องพัก สวน ศาลา น้ำพุ ลิฟต์ และเปิดไฟกลางคืนได้ทันที
+        <div style="background:var(--travertine);border:1px solid var(--hairline);border-left:4px solid var(--clay-gold);border-radius:7px;padding:10px 14px;font-size:13.5px;line-height:1.48;color:var(--ink);">
+          <b style="color:var(--forest);">คู่มือสำรวจบนมือถือ / แท็บเล็ต:</b> สแกน QR → <b>1 นิ้วหมุน 360°</b> · <b>2 นิ้วซูม/แพน</b> · แตะ <b>Focus Zones (16 จุด)</b> เพื่อชมห้องพัก โรงจอดรถ UD เชฟครัว คลาส Wellness และฝูงสัตว์บำบัด
         </div>
       </div>
     </div>
@@ -3834,7 +3891,7 @@ function renderQrFromUrl(fullUrl) {{
   const cleanUrl = (fullUrl || '').trim() || QR_DEFAULT_LAN;
   qrUrlInput.value = cleanUrl;
   if (qrOpenLink) qrOpenLink.href = cleanUrl;
-  const modeLbl = qrActiveMode === 'public' ? 'โหมด GitHub Pages (Public)' : 'โหมด LAN ห้องเรียน';
+  const modeLbl = qrActiveMode === 'public' ? 'GitHub Pages' : 'LAN ห้องเรียน';
   const qLbl = QR_QUERY_LABELS[qrActiveQuery] || 'ลิงก์กำหนดเอง';
   if (qrMetaPill) qrMetaPill.textContent = `${{modeLbl}} · ${{qLbl}}`;
   try {{
@@ -3939,6 +3996,28 @@ window.addEventListener('keydown', (e) => {{
   else if (e.key.toLowerCase() === 'f') document.getElementById('btn-fullscreen').click();
   else if (e.key.toLowerCase() === 'm') hudEl.classList.toggle('pinned');
 }});
+
+/* Touch Swipe Navigation for Phones & Tablets (Ignores 3D Canvas, Leaflet Map & Open Modals) */
+(function initDeckTouchSwipe() {{
+  let sx = 0, sy = 0, tracking = false;
+  window.addEventListener('touchstart', (e) => {{
+    if (e.touches.length !== 1) {{ tracking = false; return; }}
+    if (bmcModal.classList.contains('open') || whatifModal.classList.contains('open') || qrModal.classList.contains('open') || drawer.classList.contains('open')) {{ tracking = false; return; }}
+    const tEl = e.target;
+    if (tEl && (tEl.closest('#sculta-3d-wrap') || tEl.closest('#kk-leaflet-map') || tEl.closest('input'))) {{ tracking = false; return; }}
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+  }}, {{ passive: true }});
+  window.addEventListener('touchend', (e) => {{
+    if (!tracking || !e.changedTouches.length) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) >= 54 && Math.abs(dx) > Math.abs(dy) * 1.35) {{
+      if (dx < 0) goToSlide(currentIdx + 1);
+      else goToSlide(currentIdx - 1);
+    }}
+  }}, {{ passive: true }});
+}})();
 
 /* -------------------------------------------------------------------------
    SLIDE 07: LIVE LEAFLET ESRI SATELLITE + REAL OSRM KHON KAEN ROADS + ZOOM/PAN
@@ -4225,6 +4304,8 @@ import * as THREE from 'three';
 import {{ OrbitControls }} from 'three/addons/controls/OrbitControls.js';
 import {{ GLTFLoader }} from 'three/addons/loaders/GLTFLoader.js';
 import {{ RoomEnvironment }} from 'three/addons/environments/RoomEnvironment.js';
+
+{living_world_js}
 
 const IS_MOBILE_3D = !!window.__MOBILE_3D_APP;
 let scultaInit = false;
@@ -4810,7 +4891,7 @@ window.__ensureSculta3D = async function() {{
 
     // ---------------- INSTANCED TREES & ILLUMINATED LAMP POSTS + HALO SPRITES ----------------
     const treeCoords = [
-      [-24.8, -14.2], [-24.8, 14.2], [26.2, -14.2], [26.2, 14.2],
+      [-29.2, -14.6], [-29.2, 14.6], [26.2, -14.2], [26.2, 14.2],
       [29.2, -13.0], [29.2, 13.0],
       [40.2, -32], [40.2, -12], [40.2, 12], [40.2, 32],
       [-43.5, -14], [-43.5, 4], [-43.5, 16], [4, -32.5], [18, -32.5], [4, 32.5], [18, 32.5]
@@ -4893,398 +4974,16 @@ window.__ensureSculta3D = async function() {{
     }}
     scene.add(cloudInst);
 
-    // ---------------- NON-CLIPPING WAYPOINT STATE-MACHINE ENGINE ----------------
-    function buildWaypointLoop(nodes, speed) {{
-      const segs = [];
-      let totalT = 0;
-      for (let i = 0; i < nodes.length; i++) {{
-        const a = nodes[i];
-        const b = nodes[(i + 1) % nodes.length];
-        const dwell = a[3] || 0;
-        if (dwell > 0) {{
-          segs.push({{ kind: 'dwell', t0: totalT, t1: totalT + dwell, p: a, nextP: b }});
-          totalT += dwell;
-        }}
-        const dist = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-        const moveT = Math.max(dist / speed, 0.05);
-        segs.push({{ kind: 'move', t0: totalT, t1: totalT + moveT, a, b }});
-        totalT += moveT;
-      }}
-      return {{ segs, totalT }};
-    }}
-
-    function sampleWaypointLoop(loop, tSec) {{
-      let tm = tSec % loop.totalT;
-      if (tm < 0) tm += loop.totalT;
-      for (const s of loop.segs) {{
-        if (tm >= s.t0 && tm <= s.t1) {{
-          if (s.kind === 'dwell') {{
-            const yaw = Math.atan2(s.nextP[0] - s.p[0], s.nextP[2] - s.p[2]);
-            return {{ x: s.p[0], y: s.p[1], z: s.p[2], yaw, moving: false }};
-          }}
-          const alpha = (tm - s.t0) / (s.t1 - s.t0);
-          return {{
-            x: s.a[0] + (s.b[0] - s.a[0]) * alpha,
-            y: s.a[1] + (s.b[1] - s.a[1]) * alpha,
-            z: s.a[2] + (s.b[2] - s.a[2]) * alpha,
-            yaw: Math.atan2(s.b[0] - s.a[0], s.b[2] - s.a[2]),
-            moving: true
-          }};
-        }}
-      }}
-      return {{ x: 0, y: 0, z: 0, yaw: 0, moving: false }};
-    }}
-
-    // ---------------- UPGRADED VEHICLES ON 100% CONNECTED ROAD NETWORK ----------------
+    // ---------------- FULL LIVING WORLD: 34 WORKING NPCS + DYNAMIC PARKING/BARRIER + 6 FAUNA GROUPS ----------------
     const carHeadMat = new THREE.MeshStandardMaterial({{ color: 0xfff8dc, emissive: 0xffdf8e, emissiveIntensity: 0.3 }});
     const carTailMat = new THREE.MeshStandardMaterial({{ color: 0xaa2222, emissive: 0xff3322, emissiveIntensity: 0.35 }});
     const carHeadHalos = [];
     const carHeadHaloSprites = [];
-    const wheelGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.24, 10);
-    const wheelMat = new THREE.MeshStandardMaterial({{ color: 0x1b1d1e, roughness: 0.9 }});
-    const glassCabMat = new THREE.MeshStandardMaterial({{ color: 0xcfe2e8, roughness: 0.15, metalness: 0.15 }});
-
-    function createCar(bodyColor, isVan = false) {{
-      const cg = new THREE.Group();
-      const len = isVan ? 4.4 : 3.7;
-      const body = new THREE.Mesh(
-        new THREE.BoxGeometry(1.78, isVan ? 1.24 : 0.72, len),
-        new THREE.MeshStandardMaterial({{ color: bodyColor, roughness: 0.35, metalness: 0.28 }})
-      );
-      body.position.y = isVan ? 0.90 : 0.64; body.castShadow = true; cg.add(body);
-      if (!isVan) {{
-        const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.50, 0.62, 1.90), glassCabMat);
-        cabin.position.set(0, 1.22, -0.12); cabin.castShadow = true; cg.add(cabin);
-      }} else {{
-        const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.81, 0.22, len + 0.02), new THREE.MeshStandardMaterial({{ color: 0xc2593a }}));
-        stripe.position.y = 0.85; cg.add(stripe);
-      }}
-      [[-0.86, -1.12], [0.86, -1.12], [-0.86, 1.12], [0.86, 1.12]].forEach(([wx, wz]) => {{
-        const wh = new THREE.Mesh(wheelGeo, wheelMat);
-        wh.rotation.z = Math.PI / 2; wh.position.set(wx, 0.35, wz); cg.add(wh);
-      }});
-      [-0.56, 0.56].forEach(hx => {{
-        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.08), carHeadMat);
-        hl.position.set(hx, 0.68, len / 2 + 0.03); cg.add(hl);
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.15, 0.08), carTailMat);
-        tl.position.set(hx, 0.68, -len / 2 - 0.03); cg.add(tl);
-      }});
-      const hHaloMat = new THREE.SpriteMaterial({{
-        map: glowTex, color: 0xffe49e, transparent: true, opacity: 0.0,
-        blending: THREE.AdditiveBlending, depthWrite: false
-      }});
-      const hHalo = new THREE.Sprite(hHaloMat);
-      hHalo.position.set(0, 0.68, len / 2 + 0.35);
-      hHalo.scale.set(3.2, 1.8, 1);
-      hHalo.visible = false;
-      cg.add(hHalo);
-      carHeadHalos.push(hHaloMat);
-      carHeadHaloSprites.push(hHalo);
-
-      scene.add(cg);
-      return cg;
-    }}
-
-    // Car A: White Family Van -> West Ave -> Enters Gate -> Pauses at Portico Drop-off -> Exits South/Lakeside/North Road Loop!
-    const vanLoop = buildWaypointLoop([
-      [-34.3, 0.0, -27.5, 0],
-      [-34.3, 0.0,  -1.8, 0],
-      [-27.6, 0.04, -1.8, 0],
-      [-20.4, 0.08, -1.8, 3.6],
-      [-20.4, 0.08,  5.2, 0],
-      [-24.2, 0.08,  5.2, 0],
-      [-27.6, 0.04,  1.8, 0],
-      [-34.3, 0.0,   1.8, 0],
-      [-34.3, 0.0,  23.7, 0],
-      [ 33.0, 0.0,  23.7, 0],
-      [ 33.0, 0.0, -27.5, 0]
-    ], 6.0);
-
-    // Car B: Visitor Sedan -> Loops around Lakeside Road -> Enters West Gate -> Parks at Courtyard Bay -> Exits cleanly!
-    const visitorCarLoop = buildWaypointLoop([
-      [-38.7, 0.0,  27.5, 0],
-      [-38.7, 0.0,   1.6, 0],
-      [-27.6, 0.04,  1.6, 0],
-      [-21.2, 0.08,  9.5, 4.2],
-      [-24.2, 0.08,  2.2, 0],
-      [-27.6, 0.04, -1.4, 0],
-      [-38.7, 0.0,  -1.4, 0],
-      [-38.7, 0.0, -23.7, 0],
-      [ 36.0, 0.0, -23.7, 0],
-      [ 36.0, 0.0,  27.5, 0]
-    ], 5.6);
-
-    const trafficLoop1 = buildWaypointLoop([
-      [-38.7, 0.0, -27.5, 0], [-38.7, 0.0, 27.5, 0], [36.0, 0.0, 27.5, 0], [36.0, 0.0, -27.5, 0]
-    ], 6.8);
-    const trafficLoop2 = buildWaypointLoop([
-      [ 33.0, 0.0,  23.7, 0], [-34.3, 0.0, 23.7, 0], [-34.3, 0.0, -23.7, 0], [33.0, 0.0, -23.7, 0]
-    ], 6.4);
-
-    const wpVehicles = [
-      {{ mesh: createCar(0xfaf7f2, true),  loop: vanLoop, offset: 0 }},
-      {{ mesh: createCar(0x2d5e52, false), loop: visitorCarLoop, offset: 7.0 }},
-      {{ mesh: createCar(0xc2593a, false), loop: trafficLoop1, offset: 3.5 }},
-      {{ mesh: createCar(0xd9a76a, false), loop: trafficLoop2, offset: 9.0 }},
-    ];
-
-    // ---------------- UPGRADED 19 ARTICULATED ZERO-CLIPPING NPCS (SHARED GEOMETRIES & MATERIALS) ----------------
-    const npcMatCache = new Map();
-    function getNpcMat(hex, rough = 0.78, metal = 0.0) {{
-      const k = `${{hex}}_${{rough}}_${{metal}}`;
-      if (!npcMatCache.has(k)) npcMatCache.set(k, new THREE.MeshStandardMaterial({{ color: hex, roughness: rough, metalness: metal }}));
-      return npcMatCache.get(k);
-    }}
-    const skinMat = getNpcMat(0xf0c9a8, 0.70, 0.0);
-    const collarMat = getNpcMat(0xfaf7f2, 0.65, 0.0);
-    const hairSilverMat = getNpcMat(0xd6d4cf, 0.85, 0.0);
-    const hairWhiteMat = getNpcMat(0xf0eee9, 0.85, 0.0);
-    const hairDarkMat = getNpcMat(0x28231f, 0.82, 0.0);
-    const chromeNpcMat = getNpcMat(0xd4d8dc, 0.22, 0.88);
-    const wcDarkMat = getNpcMat(0x222928, 0.78, 0.15);
-
-    const headGeo = new THREE.SphereGeometry(0.19, 10, 8);
-    const hairCapGeo = new THREE.SphereGeometry(0.20, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.62);
-    const bunGeo = new THREE.SphereGeometry(0.085, 8, 6);
-    const torsoGeo = new THREE.CylinderGeometry(0.18, 0.22, 0.58, 10);
-    const collarGeo = new THREE.CylinderGeometry(0.195, 0.19, 0.11, 10);
-    const armGeo = new THREE.CylinderGeometry(0.052, 0.048, 0.50, 7);
-    const legGeo = new THREE.CylinderGeometry(0.068, 0.062, 0.66, 7);
-    const thighGeo = new THREE.CylinderGeometry(0.072, 0.066, 0.42, 7);
-    const shinGeo = new THREE.CylinderGeometry(0.062, 0.056, 0.44, 7);
-    const wcWheelGeo = new THREE.TorusGeometry(0.27, 0.032, 6, 14);
-    const wcCasterGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.04, 8);
-    const wcSeatGeo = new THREE.BoxGeometry(0.56, 0.07, 0.50);
-    const wcBackGeo = new THREE.BoxGeometry(0.54, 0.48, 0.06);
-    const wcArmGeo = new THREE.BoxGeometry(0.05, 0.05, 0.44);
-    const wcHandleGeo = new THREE.CylinderGeometry(0.02, 0.02, 0.30, 6);
-    const walkerLegGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.82, 6);
-    const walkerBarGeo = new THREE.CylinderGeometry(0.020, 0.020, 0.54, 6);
-    const walkerSideGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.34, 6);
-
-    function createPerson({{ shirt, pants, hair = 'silver', bun = false, isStaff = false, pose = 'stand', prop = 'none', castSh = false }}) {{
-      const pg = new THREE.Group();
-      const shirtMat = getNpcMat(shirt, 0.78, 0.0);
-      const pantsMat = getNpcMat(pants, 0.85, 0.0);
-      const hairMat = hair === 'white' ? hairWhiteMat : (hair === 'dark' ? hairDarkMat : hairSilverMat);
-      const seated = (pose === 'seat');
-      const yOff = seated ? -0.26 : 0.0;
-
-      // Head + Hair + Optional Senior Hair Bun
-      const headGrp = new THREE.Group();
-      headGrp.position.set(0, 1.50 + yOff, 0);
-      const head = new THREE.Mesh(headGeo, skinMat);
-      headGrp.add(head);
-      const hCap = new THREE.Mesh(hairCapGeo, hairMat);
-      hCap.position.set(0, 0.02, -0.02);
-      hCap.rotation.x = -0.22;
-      headGrp.add(hCap);
-      if (bun) {{
-        const hBun = new THREE.Mesh(bunGeo, hairMat);
-        hBun.position.set(0, 0.07, -0.20);
-        headGrp.add(hBun);
-      }}
-      pg.add(headGrp);
-
-      // Torso + Optional Crisp Staff Collar
-      const torso = new THREE.Mesh(torsoGeo, shirtMat);
-      torso.position.set(0, 1.04 + yOff, 0);
-      if (castSh) torso.castShadow = true;
-      pg.add(torso);
-      if (isStaff) {{
-        const collar = new THREE.Mesh(collarGeo, collarMat);
-        collar.position.set(0, 1.28 + yOff, 0);
-        pg.add(collar);
-      }}
-
-      // Articulated Shoulder-Pivoted Left & Right Arms
-      const armL = new THREE.Group(); armL.position.set(-0.24, 1.27 + yOff, 0);
-      const armLMesh = new THREE.Mesh(armGeo, shirtMat); armLMesh.position.y = -0.22; armL.add(armLMesh);
-      pg.add(armL);
-      const armR = new THREE.Group(); armR.position.set( 0.24, 1.27 + yOff, 0);
-      const armRMesh = new THREE.Mesh(armGeo, shirtMat); armRMesh.position.y = -0.22; armR.add(armRMesh);
-      pg.add(armR);
-
-      let legL = null, legR = null;
-      if (seated) {{
-        armL.rotation.x = -0.62; armR.rotation.x = -0.62;
-        [-0.10, 0.10].forEach(lx => {{
-          const th = new THREE.Mesh(thighGeo, pantsMat);
-          th.rotation.x = Math.PI / 2;
-          th.position.set(lx, 0.48, 0.18);
-          pg.add(th);
-          const sh = new THREE.Mesh(shinGeo, pantsMat);
-          sh.position.set(lx, 0.24, 0.36);
-          pg.add(sh);
-        }});
-      }} else {{
-        legL = new THREE.Group(); legL.position.set(-0.10, 0.70, 0);
-        const legLMesh = new THREE.Mesh(legGeo, pantsMat); legLMesh.position.y = -0.33; legL.add(legLMesh);
-        pg.add(legL);
-        legR = new THREE.Group(); legR.position.set( 0.10, 0.70, 0);
-        const legRMesh = new THREE.Mesh(legGeo, pantsMat); legRMesh.position.y = -0.33; legR.add(legRMesh);
-        pg.add(legR);
-      }}
-
-      // Optional Mobility Props: Universal Design Wheelchair or Senior Aluminum Walker!
-      if (prop === 'wheelchair') {{
-        const wc = new THREE.Group();
-        const seat = new THREE.Mesh(wcSeatGeo, wcDarkMat); seat.position.set(0, 0.44, 0.04); wc.add(seat);
-        const back = new THREE.Mesh(wcBackGeo, wcDarkMat); back.position.set(0, 0.72, -0.22); wc.add(back);
-        [-0.31, 0.31].forEach(wx => {{
-          const bw = new THREE.Mesh(wcWheelGeo, chromeNpcMat);
-          bw.rotation.y = Math.PI / 2; bw.position.set(wx, 0.28, -0.06); wc.add(bw);
-          const fw = new THREE.Mesh(wcCasterGeo, wcDarkMat);
-          fw.rotation.z = Math.PI / 2; fw.position.set(wx * 0.85, 0.08, 0.32); wc.add(fw);
-          const ar = new THREE.Mesh(wcArmGeo, chromeNpcMat);
-          ar.position.set(wx * 0.92, 0.64, 0.04); wc.add(ar);
-          const hd = new THREE.Mesh(wcHandleGeo, chromeNpcMat);
-          hd.rotation.x = Math.PI / 2; hd.position.set(wx * 0.74, 0.96, -0.34); wc.add(hd);
-        }});
-        pg.add(wc);
-      }} else if (prop === 'walker') {{
-        armL.rotation.x = -0.68; armR.rotation.x = -0.68;
-        const wk = new THREE.Group();
-        [[-0.26, 0.26], [0.26, 0.26], [-0.26, 0.56], [0.26, 0.56]].forEach(([wx, wz]) => {{
-          const wl = new THREE.Mesh(walkerLegGeo, chromeNpcMat); wl.position.set(wx, 0.41, wz); wk.add(wl);
-        }});
-        const fBar = new THREE.Mesh(walkerBarGeo, chromeNpcMat);
-        fBar.rotation.z = Math.PI / 2; fBar.position.set(0, 0.80, 0.56); wk.add(fBar);
-        [-0.26, 0.26].forEach(wx => {{
-          const sBar = new THREE.Mesh(walkerSideGeo, chromeNpcMat);
-          sBar.rotation.x = Math.PI / 2; sBar.position.set(wx, 0.81, 0.41); wk.add(sBar);
-        }});
-        pg.add(wk);
-      }}
-
-      pg.userData = {{ legL, legR, armL, armR, headGrp, prop, seated }};
-      scene.add(pg);
-      return pg;
-    }}
-
-    // 1. STATIONED STAFF (4 NPCs — exact non-clipping station coordinates!)
-    const staffReception = createPerson({{ shirt: 0x14332b, pants: 0x1c1917, hair: 'dark', isStaff: true }});
-    staffReception.position.set(-8.15, 0.35, -2.40); staffReception.rotation.y = -Math.PI / 2;
-
-    const staffSmartDesk = createPerson({{ shirt: 0x3a6b57, pants: 0x1c1917, hair: 'dark', isStaff: true }});
-    staffSmartDesk.position.set(-4.70, 0.35, -0.65); staffSmartDesk.rotation.y = 0;
-
-    const staffGuard = createPerson({{ shirt: 0x24473d, pants: 0x1c1917, hair: 'dark', isStaff: true, castSh: true }});
-    staffGuard.position.set(-25.70, 0.18, 6.80); staffGuard.rotation.y = -Math.PI / 2;
-
-    const staffF2Desk = createPerson({{ shirt: 0x14332b, pants: 0x1c1917, hair: 'dark', isStaff: true }});
-    staffF2Desk.position.set(-12.05, 4.20, 0.0); staffF2Desk.rotation.y = Math.PI / 2;
-
-    // 2. SEATED SENIORS & VISITORS (6 NPCs — Sala NE x2, Wellness Dining G2 x3, Lobby Sofa G1 x1!)
-    const seatedNPCs = [];
-    // NE Thai Teak Sala: 2 Seniors chatting over tea in plain view of open South-West Sala frontage!
-    const salaSenior1 = createPerson({{ shirt: 0xd9a76a, pants: 0x453e38, hair: 'white', bun: true, pose: 'seat', castSh: true }});
-    salaSenior1.position.set(20.95, 0.44, -7.90); salaSenior1.rotation.y = 0.25;
-    seatedNPCs.push({{ mesh: salaSenior1, baseYaw: 0.25, speed: 0.9 }});
-
-    const salaSenior2 = createPerson({{ shirt: 0x6b8e78, pants: 0x2d3533, hair: 'silver', pose: 'seat', castSh: true }});
-    salaSenior2.position.set(22.30, 0.44, -6.35); salaSenior2.rotation.y = -Math.PI / 2 - 0.22;
-    seatedNPCs.push({{ mesh: salaSenior2, baseYaw: -Math.PI / 2 - 0.22, speed: 1.1 }});
-
-    // G2 Wellness & Dining Hall: 3 Seniors seated cleanly on chairs at the 4 round tables!
-    const wellSenior1 = createPerson({{ shirt: 0xc2593a, pants: 0x3b3632, hair: 'silver', bun: true, pose: 'seat' }});
-    wellSenior1.position.set(5.99, 0.36, -5.99); wellSenior1.rotation.y = 3 * Math.PI / 4;
-    seatedNPCs.push({{ mesh: wellSenior1, baseYaw: 3 * Math.PI / 4, speed: 0.85 }});
-
-    const wellSenior2 = createPerson({{ shirt: 0x3d6e80, pants: 0x2b3033, hair: 'white', pose: 'seat' }});
-    wellSenior2.position.set(7.61, 0.36, -7.61); wellSenior2.rotation.y = -Math.PI / 4;
-    seatedNPCs.push({{ mesh: wellSenior2, baseYaw: -Math.PI / 4, speed: 1.0 }});
-
-    const wellSenior3 = createPerson({{ shirt: 0xb8844c, pants: 0x3d3832, hair: 'silver', bun: true, pose: 'seat' }});
-    wellSenior3.position.set(10.39, 0.36, -2.21); wellSenior3.rotation.y = Math.PI / 4;
-    seatedNPCs.push({{ mesh: wellSenior3, baseYaw: Math.PI / 4, speed: 0.95 }});
-
-    // G1 Reception Lobby: Seated Senior/Relative relaxing on plush L-Sofa
-    const lobbyGuest = createPerson({{ shirt: 0x5c7a6b, pants: 0x2f3436, hair: 'dark', pose: 'seat' }});
-    lobbyGuest.position.set(-11.65, 0.48, 0.30); lobbyGuest.rotation.y = Math.PI / 2;
-    seatedNPCs.push({{ mesh: lobbyGuest, baseYaw: Math.PI / 2, speed: 0.75 }});
-
-    // 3. G4 REHAB STUDIO PAIR (2 NPCs: Senior walking inside Parallel Bars + Physical Therapist!)
-    const rehabPT = createPerson({{ shirt: 0x2c6e63, pants: 0x1c1917, hair: 'dark', isStaff: true }});
-    rehabPT.position.set(-9.50, 0.35, -7.35); rehabPT.rotation.y = Math.PI;
-
-    const rehabSenior = createPerson({{ shirt: 0xd89660, pants: 0x363a3e, hair: 'white', pose: 'stand' }});
-    rehabSenior.userData.armL.rotation.z = 0.42;
-    rehabSenior.userData.armR.rotation.z = -0.42;
-
-    // 4. SYNCHRONIZED 2-STORY ELEVATOR PAIR (2 NPCs: Wheelchair Senior + Pushing Caregiver!)
-    const elevPairGrp = new THREE.Group();
-    const elevSenior = createPerson({{ shirt: 0xd9a76a, pants: 0x3f3a34, hair: 'silver', bun: true, pose: 'seat', prop: 'wheelchair' }});
-    const elevCaregiver = createPerson({{ shirt: 0x3a6b57, pants: 0x1c1917, hair: 'dark', isStaff: true, pose: 'stand' }});
-    scene.remove(elevSenior); scene.remove(elevCaregiver);
-    elevSenior.position.set(0, 0, 0.22);
-    elevCaregiver.position.set(0, 0, -0.46);
-    elevCaregiver.userData.armL.rotation.x = -0.76;
-    elevCaregiver.userData.armR.rotation.x = -0.76;
-    elevPairGrp.add(elevSenior);
-    elevPairGrp.add(elevCaregiver);
-    scene.add(elevPairGrp);
-
-    // 5. ZERO-CLIPPING WALKING AGENTS (5 NPCs: Walker Senior, Fountain Stroller, Wellness Server, Lobby Visitor, Lakeside Jogger)
-    const agentSpecs = [
-      // Garden North Loop Senior with Aluminum Walker (strictly avoids Rear Ramp rails!)
-      {{
-        mesh: createPerson({{ shirt: 0xc2593a, pants: 0x2f3735, hair: 'white', prop: 'walker', castSh: true }}),
-        loop: buildWaypointLoop([
-          [25.2, 0.11, -13.2, 2.2], [17.2, 0.11, -13.2, 1.4],
-          [17.2, 0.11,  -2.2, 1.8], [25.2, 0.11,  -2.2, 1.2]
-        ], 0.72),
-        offset: 0.0
-      }},
-      // Garden South Loop Senior strolling around SE Octagonal Lotus Fountain!
-      {{
-        mesh: createPerson({{ shirt: 0x8a6d9c, pants: 0x34383b, hair: 'silver', bun: true, castSh: true }}),
-        loop: buildWaypointLoop([
-          [17.2, 0.11,  2.4, 1.8], [25.2, 0.11,  2.4, 2.0],
-          [25.2, 0.11, 13.2, 1.8], [17.2, 0.11, 13.2, 1.5]
-        ], 0.92),
-        offset: 5.0
-      }},
-      // Wellness Caregiver Server: G7 Pass-Through -> G2 Tables -> East Glass Door (z=-0.2) -> Rear UD Ramp -> Center Garden!
-      {{
-        mesh: createPerson({{ shirt: 0x3a6b57, pants: 0x1c1917, hair: 'dark', isStaff: true, castSh: true }}),
-        loop: buildWaypointLoop([
-          [ 4.4, 0.35, -7.7, 1.8], [ 8.9, 0.35, -6.8, 1.4], [ 8.9, 0.35, -1.4, 1.2],
-          [13.6, 0.35, -0.2, 0.0], [16.6, 0.35, -0.2, 0.0], [19.8, 0.11, -0.2, 0.0],
-          [21.2, 0.11, -0.2, 2.2], [19.8, 0.11, -0.2, 0.0], [16.6, 0.35, -0.2, 0.0],
-          [13.6, 0.35, -0.2, 0.0], [ 8.9, 0.35, -1.4, 0.0], [ 8.9, 0.35, -6.8, 0.0]
-        ], 1.32),
-        offset: 2.0
-      }},
-      // Arriving Visitor/Senior: Drop-off -> Front UD Ramp -> Veranda -> West Door -> Lobby Counter -> Smart Desk (Zero Sofa Clip!)
-      {{
-        mesh: createPerson({{ shirt: 0x4b7485, pants: 0x2c3034, hair: 'silver', castSh: true }}),
-        loop: buildWaypointLoop([
-          [-20.2, 0.08,  3.8, 1.6], [-16.6, 0.35,  3.8, 0.0], [-15.0, 0.35,  3.8, 0.0],
-          [-15.0, 0.35, -1.6, 0.0], [-10.0, 0.35, -2.4, 2.6], [ -6.9, 0.35, -2.4, 0.0],
-          [ -6.9, 0.35,  2.55, 1.8],[ -6.9, 0.35, -2.4, 0.0], [-10.0, 0.35, -2.4, 0.0],
-          [-15.0, 0.35, -1.6, 0.0], [-15.0, 0.35,  3.8, 0.0], [-16.6, 0.35,  3.8, 0.0]
-        ], 1.12),
-        offset: 6.5
-      }},
-      // Rehab Senior practicing inside Parallel Bars (G4: x=-11.0..-8.1, z=-8.6)
-      {{
-        mesh: rehabSenior,
-        loop: buildWaypointLoop([
-          [-11.0, 0.41, -8.6, 1.2], [-8.1, 0.41, -8.6, 1.2]
-        ], 0.52),
-        offset: 0.0,
-        lockArms: true
-      }},
-      // Khon Kaen Resident exercising along Bueng Kaen Nakhon Waterfront Promenade!
-      {{
-        mesh: createPerson({{ shirt: 0xe07a5f, pants: 0x263238, hair: 'dark', castSh: true }}),
-        loop: buildWaypointLoop([
-          [42.2, 0.06, -28.0, 0.6], [42.2, 0.06, 28.0, 0.6]
-        ], 1.65),
-        offset: 0.0
-      }}
-    ];
+    const livingWorld = createAunjaiLivingWorld({{
+      THREE, scene, glowTex, dummy, carHeadMat, carTailMat, carHeadHalos, carHeadHaloSprites
+    }});
+    const {{ elevPairGrp, elevCaregiver, staffF2Desk }} = livingWorld;
+    window.__aunjaiLivingStats = livingWorld.stats;
 
     // ---------------- DYNAMIC ELEVATOR LED FLOOR DISPLAYS (F1 & F2) ----------------
     const liftLedCanvas = document.createElement('canvas');
@@ -5508,39 +5207,7 @@ window.__ensureSculta3D = async function() {{
       btnPins.addEventListener('click', () => setPinsVisible(!zonePinsGroup.visible));
     }}
 
-    // ---------------- SAFE GARDEN DOG & HIGH-ALTITUDE FLAPPING BIRDS ----------------
-    const dogGrp = new THREE.Group();
-    const dogFur = new THREE.MeshStandardMaterial({{ color: 0xd69f58, roughness: 0.85 }});
-    const dogBody = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.78), dogFur);
-    dogBody.position.y = 0.42; dogBody.castShadow = true; dogGrp.add(dogBody);
-    const dogHead = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.28, 0.34), dogFur);
-    dogHead.position.set(0, 0.62, 0.44); dogGrp.add(dogHead);
-    const dogTail = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.28, 0.09), dogFur);
-    dogTail.position.set(0, 0.58, -0.44); dogTail.rotation.x = -0.5; dogGrp.add(dogTail);
-    [[-0.14, 0.24], [0.14, 0.24], [-0.14, -0.24], [0.14, -0.24]].forEach(([dx, dz]) => {{
-      const dl = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.34, 0.09), dogFur);
-      dl.position.set(dx, 0.17, dz); dogGrp.add(dl);
-    }});
-    scene.add(dogGrp);
-    const dogLoop = buildWaypointLoop([
-      [18.2, 0.08, -1.2, 0.6], [24.2, 0.08, -1.2, 0], [24.2, 0.08, 1.2, 0.8], [18.2, 0.08, 1.2, 0]
-    ], 1.75);
-
-    const birds = [];
-    const birdMat = new THREE.MeshStandardMaterial({{ color: 0xfffcf5, roughness: 0.6, side: THREE.DoubleSide }});
-    const birdBodyGeo = new THREE.ConeGeometry(0.14, 0.6, 6);
-    const birdWingGeo = new THREE.BoxGeometry(0.75, 0.04, 0.24);
-    for (let i = 0; i < 6; i++) {{
-      const bg = new THREE.Group();
-      const bBody = new THREE.Mesh(birdBodyGeo, birdMat);
-      bBody.rotation.x = Math.PI / 2; bg.add(bBody);
-      const wingL = new THREE.Mesh(birdWingGeo, birdMat);
-      wingL.position.x = -0.38; bg.add(wingL);
-      const wingR = new THREE.Mesh(birdWingGeo, birdMat);
-      wingR.position.x = 0.38; bg.add(wingR);
-      scene.add(bg);
-      birds.push({{ grp: bg, wingL, wingR, r: 19 + i * 4.2, y: 18.5 + (i % 3) * 3.0, angle: i * 1.05, speed: 0.38 + i * 0.04 }});
-    }}
+    // (6 Sculpted Fauna Groups: 2 Dogs, 2 Cats, 8 Koi, 5 Ducks, 10 Butterflies, Soaring & Perched Birds managed by livingWorld!)
 
     // ---------------- 3 ATMOSPHERE MODES (DAY / SUNSET GOLDEN HOUR / NIGHT) + QUALITY TOGGLE ----------------
     const btnDay = document.getElementById('btn-3d-day');
@@ -5740,11 +5407,11 @@ window.__ensureSculta3D = async function() {{
       const shadowSilhouettes = [
         'roof', 'f1_walls', 'f2_walls', 'f1_partitions', 'f2_partitions',
         'f1_front_canopy', 'f1_teak_cols', 'f1_stairs',
-        'garden_sala', 'fountain_pond', 'ext_gate_upgrade', 'lift_shaft'
+        'garden_sala', 'fountain_pond', 'ext_gate_upgrade', 'ext_parking', 'lift_shaft'
       ];
       const edgeInclude = [
         'roof', 'f1_walls', 'f2_walls', 'f1_partitions', 'f2_partitions',
-        'garden_sala', 'fountain_pond', 'f1_stairs'
+        'garden_sala', 'fountain_pond', 'f1_stairs', 'ext_parking'
       ];
       const dynamicNodes = ['lift_cab_moving', 'lift_door_', 'f1_walls', 'f2_walls', 'f1_partitions', 'f2_partitions'];
       root.traverse((obj) => {{
@@ -5830,6 +5497,7 @@ window.__ensureSculta3D = async function() {{
         activeLayerMode = mode;
         syncZonePinsForLayer(mode);
         syncInteriorNightLights();
+        livingWorld.setLayer(mode);
         const cutF1 = (mode === 'f1');
         const cutF2 = (mode === 'f2');
         const cutLift = (mode === 'lift_cut');
@@ -5884,22 +5552,22 @@ window.__ensureSculta3D = async function() {{
       window.__applySculta3DView = applyView;
 
       const ZONE_PRESETS = {{
-        zone_a:       {{ cat: 'ext', layer: 'exterior', cam: [-43.0, 12.5, 16.0], look: [-21.5, 2.2,  0.5], title: 'โซน A · ซุ้มประตู, ป้อม รปภ. 24 ชม. & ป้ายโครงการ', label: 'โซน A: ซุ้มทางเข้าหลักทิศตะวันตก ป้อม รปภ. 24 ชม. จุด Drop-off มีหลังคา ช่องจอด UD & ป้ายอุ่นใจ' }},
-        sala:         {{ cat: 'ext', layer: 'garden',   cam: [ 31.5,  8.2,-14.5], look: [ 21.2, 1.8, -6.8], title: 'โซน C-1 · ศาลาไทยโมเดิร์น (NE)',                  label: 'โซน C-1 ศาลาไทย (NE): ทางลาด UD + ราวจับ โคมไฟไม้สัก ชุดน้ำชา & ผู้สูงอายุ 2 ท่านนั่งสนทนา' }},
-        fountain:     {{ cat: 'ext', layer: 'garden',   cam: [ 30.5,  7.6, 13.8], look: [ 21.2, 1.2,  6.2], title: 'โซน C-2 · บ่อน้ำพุบัวแปดเหลี่ยม (SE)',             label: 'โซน C-2 บ่อน้ำพุบัว (SE): ขอบหินแกรนิตนั่งพัก สายน้ำพาราโบลา 2 ชั้น 64 หยดน้ำ & กอบัวลอย' }},
-        pier_lake:    {{ cat: 'ext', layer: 'garden',   cam: [ 62.0, 14.5, 18.0], look: [ 44.0, 1.4,  0.0], title: 'ท่าน้ำไม้ & ทางเดินริมบึงแก่นนคร (East)',           label: 'ฝั่งตะวันออก: ท่าน้ำไม้ยื่นลงบึงแก่นนคร ทางเดินออกกำลังกายริมน้ำ ผิวน้ำ GLSL สะท้อนแสงแดด' }},
-        g1_lobby:     {{ cat: 'f1',  layer: 'f1',       cam: [-21.8, 12.2,  9.8], look: [-11.2, 1.1,  0.8], title: 'G1 โถงต้อนรับ & ทางลาด UD 1:12',                   label: 'G1 โถงต้อนรับ 30 ตร.ม.: โซฟารับรองญาติ เคาน์เตอร์ต้อนรับ & ทางลาดไร้ธรณีเชื่อมจุด Drop-off' }},
-        g3_desk:      {{ cat: 'f1',  layer: 'f1',       cam: [-10.5, 11.2,  9.2], look: [ -4.9, 1.1,  0.4], title: 'G3 Smart Command Desk 24 ชม.',                    label: 'G3 Smart Command Desk กลางอาคาร: พยาบาลวิชาชีพ จอชีพจรคู่ แท็บเล็ต ≤5 น. & รถเข็นยา' }},
-        g4_rehab:     {{ cat: 'f1',  layer: 'f1',       cam: [-16.2, 11.4,-17.2], look: [ -9.6, 1.1, -8.8], title: 'G4 ห้องกายภาพบำบัด (20 ตร.ม.)',                    label: 'G4 ห้องกายภาพ: ผู้สูงอายุฝึกเดินบาร์คู่จริงคู่กับนักกายภาพ จักรยานปั่น & กระจกเต็มผนัง' }},
-        g7_service:   {{ cat: 'f1',  layer: 'f1',       cam: [ -2.8, 12.6,-20.8], look: [ -0.3, 1.1, -9.8], title: 'G7 โซนหลังบ้าน 48 ตร.ม. & ประตูเหนือ',             label: 'G7 ครัว-ซักรีด-คัดแยกขยะ 3 สี: แยกประตูบริการทิศเหนือเด็ดขาด ไม่ตัดผ่านทางเดินผู้สูงอายุ' }},
+        zone_a:       {{ cat: 'ext', layer: 'exterior', cam: [-44.5, 13.5, 18.0], look: [-21.0, 2.0,  1.2], title: 'โซน A · โรงจอดรถ UD, ไม้กั้นอัตโนมัติ & ป้อม รปภ.', label: 'โซน A: โรงจอดรถมีหลังคา 2 ฝั่ง (ช่อง UD สีฟ้า + รถตู้ศูนย์ + EV) · ไม้กั้นยกเปิดอัตโนมัติ · รปภ. วันทยหัตถ์ & รถญาติเข้า-ถอยออกซอง S2 จริง' }},
+        sala:         {{ cat: 'ext', layer: 'garden',   cam: [ 31.5,  8.2,-14.5], look: [ 21.2, 1.8, -6.8], title: 'โซน C-1 · ศาลาไทยโมเดิร์น (NE)',                  label: 'โซน C-1 ศาลาไทย (NE): ทางลาด UD + ชุดน้ำชา · ผู้สูงอายุสนทนา + คอร์กี้กระดิกหาง + แมวส้มบนม้านั่ง + นกสวนเกาะหลังคา' }},
+        fountain:     {{ cat: 'ext', layer: 'garden',   cam: [ 29.8,  7.2, 13.2], look: [ 21.2, 1.1,  6.2], title: 'โซน C-2 · บ่อน้ำพุบัว & ฝูงปลาคาร์ป 8 ตัว',       label: 'โซน C-2 บ่อน้ำพุบัวแปดเหลี่ยม (SE): ฝูงปลาคาร์ป 8 ตัวว่ายวนใต้สายน้ำพาราโบลา + แมววิเชียรมาศและผู้สูงอายุนั่งชมปลา + ผีเสื้อ 10 ตัว' }},
+        pier_lake:    {{ cat: 'ext', layer: 'garden',   cam: [ 62.0, 14.2, 17.5], look: [ 47.0, 1.0,  0.0], title: 'ท่าน้ำไม้, ฝูงเป็ด 5 ตัว & บึงแก่นนคร',             label: 'ฝั่งตะวันออก: ท่าน้ำไม้ยื่นลงบึงแก่นนคร ฝูงแม่เป็ดและลูกเป็ด 5 ตัวว่ายน้ำพร้อมวงคลื่น & ทางเดินออกกำลังกายริมบึง' }},
+        g1_lobby:     {{ cat: 'f1',  layer: 'f1',       cam: [-21.8, 12.2,  9.8], look: [-11.2, 1.1,  0.8], title: 'G1 โถงต้อนรับ & เช็กอินครอบครัว',                   label: 'G1 โถงต้อนรับ 30 ตร.ม.: พนักงานต้อนรับโบกมือเช็กอินญาติที่ลงจากรถซอง S2 + แขกสนทนาที่โซฟา เชื่อมทางลาด UD 1:12' }},
+        g3_desk:      {{ cat: 'f1',  layer: 'f1',       cam: [-10.5, 11.2,  9.2], look: [ -4.9, 1.1,  0.4], title: 'G3 Smart Command Desk 24 ชม.',                    label: 'G3 Smart Command Desk กลางอาคาร: พยาบาลและผู้ดูแลรับส่งเวรพร้อมแท็บเล็ตเรืองแสง ≤5 น. & จอชีพจรคู่' }},
+        g4_rehab:     {{ cat: 'f1',  layer: 'f1',       cam: [-16.2, 11.4,-17.2], look: [ -9.6, 1.1, -8.8], title: 'G4 ห้องกายภาพบำบัด (20 ตร.ม.)',                    label: 'G4 ห้องกายภาพ: นักกายภาพกำกับผู้สูงอายุฝึกเดินบาร์คู่ + ผู้สูงอายุปั่นจักรยานกายภาพแบบเอนหลัง & กระจกเต็มผนัง' }},
+        g7_service:   {{ cat: 'f1',  layer: 'f1',       cam: [ -2.8, 13.4,-22.5], look: [ -0.3, 1.1, -11.2],title: 'G7 เชฟครัว-ซักรีด & รถส่งวัตถุดิบเหนือ',            label: 'G7 หลังบ้าน 48 ตร.ม.: เชฟหมวกขาวทำครัวส่งผ่านช่องเสิร์ฟ G7→G2 + แม่บ้านเดินออกประตูเหนือรับลังจากรถส่งของ (แยกขาด)' }},
         g8_wc:        {{ cat: 'f1',  layer: 'f1',       cam: [ -5.8, 10.6,-10.8], look: [  0.5, 1.0, -3.7], title: 'G8-WC ห้องน้ำส่วนกลาง UD 2 ห้อง',                  label: 'G8-WC หลังลิฟต์กลาง: ห้องน้ำ UD 2 ห้อง พื้นกันลื่น R10/R11 ราวจับคู่ & ระยะกลับรถเข็น' }},
-        g2_wellness:  {{ cat: 'f1',  layer: 'f1',       cam: [ 20.5, 16.5,-13.5], look: [  9.4, 1.2, -4.4], title: 'G2 โถง Wellness & อาหาร 100 ตร.ม.',               label: 'G2 โถงกิจกรรม & อาหาร: 4 โต๊ะกลมมีผู้สูงอายุนั่งคุย ผู้ดูแลเสิร์ฟอาหาร & บุฟเฟต์กาแฟรับวิวสวน' }},
-        room_closeup: {{ cat: 'f1',  layer: 'f1',       cam: [ -7.2, 10.0, 14.5], look: [ -8.0, 0.9,  8.2], title: 'G5-2 ห้องนอนตัวอย่าง (Close-Up · 20 ตร.ม.)',       label: 'G5-2 ห้องนอนตัวอย่าง: เตียงไม้สัก ทีวี แอร์ ตู้เย็น เก้าอี้นวม & ห้องน้ำ UD ในตัวครบชุด' }},
-        f1_rooms:     {{ cat: 'f1',  layer: 'f1',       cam: [-12.0, 26.0, 28.0], look: [  0.0, 1.0,  8.0], title: 'ห้องพักชั้น 1 · 7 ห้องแถวใต้ (10 เตียง)',           label: 'ห้องพักชั้น 1 แถวทิศใต้: เดี่ยว 4 + คู่ 3 (10 เตียง) พร้อมห้องน้ำ UD ทุกห้อง ผ่าตัดคลีน' }},
-        lift_focus:   {{ cat: 'f2',  layer: 'lift_cut', cam: [ -7.6, 10.4, 13.6], look: [  0.8, 3.1,  0.2], title: 'G8/U5 ลิฟต์กระจก 2 ชั้น & บันได U-Turn',           label: 'G8/U5 แกนกลาง X-Ray: ประตูลิฟต์สเตนเลสเลื่อนเปิด-ปิดจริง + LED บอกชั้น + รถเข็นขึ้นลง F1↔F2' }},
-        u3_f2_desk:   {{ cat: 'f2',  layer: 'f2',       cam: [-21.5, 14.2,  7.8], look: [-11.4, 4.7,  0.0], title: 'U3 Care Desk ชั้น 2 & ห้องผ้าสะอาด',               label: 'U3 ฝั่งตะวันตกชั้น 2 (18 ตร.ม.): เคาน์เตอร์พยาบาล จอติดตาม 2 จอ & ห้องผ้าสะอาด คุมครบ 14 ห้อง' }},
-        u4_f2_lounge: {{ cat: 'f2',  layer: 'f2',       cam: [ 21.5, 14.2,  7.8], look: [ 10.8, 4.7,  0.0], title: 'U4 มุมหนังสือ ฝึกสมอง & ชงชา (ชั้น 2)',            label: 'U4 ฝั่งตะวันออกชั้น 2 (18 ตร.ม.): เก้าอี้อ่านหนังสือ 4 ตัว ชั้นหนังสือ มุมชงชา รับวิวสวนและบึง' }},
-        f2_rooms:     {{ cat: 'f2',  layer: 'f2',       cam: [-16.0, 36.0, 24.0], look: [  0.0, 4.4,  0.0], title: 'ห้องพักชั้น 2 · 14 ห้อง (20 เตียง)',               label: 'ชั้น 2 (390 ตร.ม.): เดี่ยว 8 + คู่ 6 (20 เตียง) ปีกเหนือ-ใต้ ครบ U3 Care Desk + U4 มุมหนังสือ' }}
+        g2_wellness:  {{ cat: 'f1',  layer: 'f1',       cam: [ 20.5, 16.5,-13.5], look: [  9.4, 1.2, -4.4], title: 'G2 คลาส Wellness & ห้องอาหาร 100 ตร.ม.',           label: 'G2 โถงกิจกรรม: ครูนำคลาสยืดเหยียดพร้อมผู้สูงอายุ 4 ท่านยกแขนพร้อมจังหวะ + พนักงานถือถาดเสิร์ฟจากครัวไปศาลาสวน' }},
+        room_closeup: {{ cat: 'f1',  layer: 'f1',       cam: [ -6.8,  9.8, 15.2], look: [ -7.4, 1.0, 10.0], title: 'G5-2 ห้องนอนตัวอย่าง & พยาบาลเยี่ยมห้อง',          label: 'G5-2 Close-Up: พยาบาลถือ Smart Tablet ตรวจสัญญาณชีพคู่ผู้สูงอายุที่นั่งอ่านหนังสือ พร้อมเตียง ทีวี แอร์ & ห้องน้ำ UD' }},
+        f1_rooms:     {{ cat: 'f1',  layer: 'f1',       cam: [-12.0, 26.0, 28.0], look: [  0.0, 1.0,  8.0], title: 'ห้องพักชั้น 1 · 7 ห้องแถวใต้ (10 เตียง)',           label: 'ห้องพักชั้น 1 แถวทิศใต้: เดี่ยว 4 + คู่ 3 (10 เตียง) มีผู้พักอาศัยและพยาบาลเยี่ยมตรวจครบ + ห้องน้ำ UD ทุกห้อง' }},
+        lift_focus:   {{ cat: 'f2',  layer: 'lift_cut', cam: [ -7.6, 10.4, 13.6], look: [  0.8, 3.1,  0.2], title: 'G8/U5 ลิฟต์กระจก 2 ชั้น & บันได U-Turn',           label: 'G8/U5 แกนกลาง X-Ray: ประตูลิฟต์สเตนเลสเลื่อนเปิด-ปิดจริง + LED บอกชั้น + รถเข็นและผู้ดูแลขึ้นลง F1↔F2' }},
+        u3_f2_desk:   {{ cat: 'f2',  layer: 'f2',       cam: [-21.5, 14.2,  7.8], look: [-11.4, 4.7,  0.0], title: 'U3 Care Desk ชั้น 2 & ห้องผ้าสะอาด',               label: 'U3 ฝั่งตะวันตกชั้น 2 (18 ตร.ม.): พยาบาลประจำจอคู่ + ผู้ดูแลถือแท็บเล็ตเดินตรวจเยี่ยมรอบโถงชั้น 2' }},
+        u4_f2_lounge: {{ cat: 'f2',  layer: 'f2',       cam: [ 21.5, 14.2,  7.8], look: [ 10.8, 4.7,  0.0], title: 'U4 มุมหนังสือ ฝึกสมอง & ชงชา (ชั้น 2)',            label: 'U4 ฝั่งตะวันออกชั้น 2 (18 ตร.ม.): ผู้สูงอายุ 2 ท่านนั่งอ่านหนังสือ-จิบชารอบโคมไฟอุ่น พร้อมวิวสวนและบึง' }},
+        f2_rooms:     {{ cat: 'f2',  layer: 'f2',       cam: [-16.0, 36.0, 24.0], look: [  0.0, 4.4,  0.0], title: 'ห้องพักชั้น 2 · 14 ห้อง (20 เตียง)',               label: 'ชั้น 2 (390 ตร.ม.): เดี่ยว 8 + คู่ 6 (20 เตียง) มีพยาบาลเยี่ยมตรวจห้อง U1-2 + ผู้สูงอายุเดินออกกำลังกายตามราวจับ' }}
       }};
       const ZONE_ALIASES = {{
         wellness: 'g2_wellness', desk: 'g3_desk', sala_fountain: 'sala',
@@ -6026,38 +5694,8 @@ window.__ensureSculta3D = async function() {{
         }});
         cloudInst.instanceMatrix.needsUpdate = true;
 
-        wpVehicles.forEach(v => {{
-          const s = sampleWaypointLoop(v.loop, t + v.offset);
-          v.mesh.position.set(s.x, s.y, s.z);
-          v.mesh.rotation.y = s.yaw;
-        }});
-
-        // Walking & Articulated NPCs (Arm + Leg Opposite Swing, Zero Clipping!)
-        agentSpecs.forEach((a, idx) => {{
-          const s = sampleWaypointLoop(a.loop, t + a.offset);
-          const bob = s.moving ? Math.abs(Math.sin(t * 5.2 + idx)) * 0.04 : 0;
-          a.mesh.position.set(s.x, s.y + bob, s.z);
-          a.mesh.rotation.y = s.yaw;
-          const swing = s.moving ? Math.sin(t * 5.2 + idx) * 0.42 : 0;
-          if (a.mesh.userData.legL) {{
-            a.mesh.userData.legL.rotation.x = swing;
-            a.mesh.userData.legR.rotation.x = -swing;
-          }}
-          if (!a.lockArms && a.mesh.userData.prop !== 'walker') {{
-            a.mesh.userData.armL.rotation.x = -swing * 0.75;
-            a.mesh.userData.armR.rotation.x =  swing * 0.75;
-          }}
-        }});
-
-        // Subtle Lifelike Idle Animation on Seated Seniors & Stationed Staff
-        seatedNPCs.forEach((sn, i) => {{
-          sn.mesh.userData.headGrp.rotation.y = Math.sin(t * sn.speed + i * 1.7) * 0.22;
-          sn.mesh.userData.headGrp.rotation.x = Math.sin(t * sn.speed * 0.6 + i) * 0.06;
-        }});
-        staffReception.rotation.y = -Math.PI / 2 + Math.sin(t * 1.1) * 0.18;
-        staffSmartDesk.rotation.y = Math.sin(t * 0.9 + 1.0) * 0.22;
-        staffGuard.rotation.y = -Math.PI / 2 + Math.sin(t * 0.7) * 0.25;
-        rehabPT.rotation.y = Math.PI + (rehabSenior.position.x + 9.5) * 0.25;
+        // Update Full Living World: 34 Working NPCs + Parking/Barrier Gate + Delivery Truck + 6 Fauna Groups!
+        livingWorld.update(t, dt);
 
         // ---------------- 24-SECOND SYNCHRONIZED ELEVATOR + SLIDING DOORS + LED + WHEELCHAIR PAIR ----------------
         let ly = 0.0, dF1 = 0.0, dF2 = 0.0;
@@ -6210,22 +5848,6 @@ window.__ensureSculta3D = async function() {{
         const r2s = 0.6 + (((t * 0.65) + 0.5) % 1.0) * 3.1;
         ripple2.scale.set(r2s, r2s, 1);
         rippleMat2.opacity = 0.58 * (1.0 - (((t * 0.65) + 0.5) % 1.0));
-
-        const ds = sampleWaypointLoop(dogLoop, t);
-        dogGrp.position.set(ds.x, ds.y + (ds.moving ? Math.abs(Math.sin(t * 9.5)) * 0.08 : 0), ds.z);
-        dogGrp.rotation.y = ds.yaw;
-        dogTail.rotation.z = Math.sin(t * 12) * 0.35;
-
-        birds.forEach((b, idx) => {{
-          b.angle += b.speed * dt;
-          const bx = 2 + Math.cos(b.angle) * b.r;
-          const bz = Math.sin(b.angle) * (b.r * 0.82);
-          b.grp.position.set(bx, b.y + Math.sin(t * 1.8 + idx) * 0.8, bz);
-          b.grp.rotation.y = Math.atan2(-Math.sin(b.angle), Math.cos(b.angle));
-          const flap = Math.sin(t * 9.5 + idx * 1.4) * 0.52;
-          b.wingL.rotation.z = flap;
-          b.wingR.rotation.z = -flap;
-        }});
 
         controls.update();
         renderer.render(scene, camera);

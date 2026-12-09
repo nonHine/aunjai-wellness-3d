@@ -23,28 +23,29 @@ SVG_ICONS = {
     "chevron_right": '<polyline points="9 18 15 12 9 6"/>',
     "chevron_up": '<polyline points="18 15 12 9 6 15"/>',
     "compass": '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+    "slides": '<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/>',
 }
 
 def ico(name: str, size: int = 15) -> str:
     return f'<svg class="svg-ico" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{SVG_ICONS[name]}</svg>'
 
 ZONE_ITEMS = [
-    ("zone_a",       "ext", "#D9A76A", "โซน A · ประตู & รปภ.",       "ซุ้มทางเข้า ป้อม รปภ. ป้ายอุ่นใจ"),
-    ("sala",         "ext", "#B87846", "โซน C-1 · ศาลาไทย NE",        "ทางลาด UD ชุดน้ำชา 2 ผู้สูงวัย"),
-    ("fountain",     "ext", "#4BB2C2", "โซน C-2 · น้ำพุบัว SE",       "บ่อแปดเหลี่ยม สายน้ำ 2 ชั้น"),
-    ("pier_lake",    "ext", "#3A949E", "ท่าน้ำไม้ & บึงแก่นนคร",       "ทางเดินริมน้ำ ท่าน้ำชมวิว"),
-    ("g1_lobby",     "f1",  "#5DA385", "G1 โถงต้อนรับ & ทางลาด",     "โซฟาแขก ทางลาด UD 1:12"),
-    ("g3_desk",      "f1",  "#C2593A", "G3 Smart Desk 24 ชม.",       "จอชีพจรคู่ รถเข็นยา กลางโถง"),
+    ("zone_a",       "ext", "#D9A76A", "โซน A · โรงจอด UD & ไม้กั้น",  "ช่อง UD สีฟ้า รถตู้ศูนย์ รปภ."),
+    ("sala",         "ext", "#B87846", "โซน C-1 · ศาลาไทย NE",        "ชุดน้ำชา คอร์กี้ แมวส้ม นกสวน"),
+    ("fountain",     "ext", "#4BB2C2", "โซน C-2 · บ่อน้ำพุ & ปลาคาร์ป", "ปลาคาร์ป 8 ตัว แมววิเชียรมาศ"),
+    ("pier_lake",    "ext", "#3A949E", "ท่าน้ำไม้ & เป็ดบึงแก่นนคร",    "เป็ดแม่-ลูก 5 ตัว ทางเดินริมน้ำ"),
+    ("g1_lobby",     "f1",  "#5DA385", "G1 โถงต้อนรับ & เช็กอิน",      "พนักงานต้อนรับ ญาติจากซอง S2"),
+    ("g3_desk",      "f1",  "#C2593A", "G3 Smart Desk 24 ชม.",       "พยาบาลรับส่งเวรพร้อมแท็บเล็ต"),
     ("g4_rehab",     "f1",  "#6CC4A1", "G4 ห้องกายภาพบำบัด",         "บาร์คู่ จักรยานปั่น นักกายภาพ"),
-    ("g7_service",   "f1",  "#9A8C78", "G7 ครัว-ซักรีดหลังบ้าน",      "แยกประตูบริการทิศเหนือขาด"),
+    ("g7_service",   "f1",  "#9A8C78", "G7 เชฟครัว & รถส่งของเหนือ",   "เชฟหมวกขาว + แม่บ้านประตูเหนือ"),
     ("g8_wc",        "f1",  "#4FB6A8", "G8-WC ห้องน้ำกลาง UD",        "2 ห้องหลังลิฟต์ กันลื่น R10/R11"),
-    ("g2_wellness",  "f1",  "#3A6B57", "G2 โถง Wellness 100 ตร.ม.",   "4 โต๊ะอาหาร บุฟเฟต์กาแฟ"),
-    ("room_closeup", "f1",  "#E2A96B", "G5-2 ห้องนอน Close-Up",      "เตียง ทีวี แอร์ ตู้เย็น ห้องน้ำ UD"),
+    ("g2_wellness",  "f1",  "#3A6B57", "G2 คลาส Wellness & อาหาร",    "ครูนำยืดเหยียด + ผู้สูงอายุ 4 ท่าน"),
+    ("room_closeup", "f1",  "#E2A96B", "G5-2 ห้องนอน & พยาบาลเยี่ยม",  "พยาบาลตรวจแท็บเล็ต + ห้องน้ำ UD"),
     ("f1_rooms",     "f1",  "#D9A76A", "ห้องพักชั้น 1 · 10 เตียง",     "7 ห้องแถวใต้ เดี่ยว 4 + คู่ 3"),
     ("lift_focus",   "f2",  "#E6B86E", "G8/U5 ลิฟต์กระจก 2 ชั้น",     "ประตูเปิด-ปิดจริง + LED + รถเข็น"),
-    ("u3_f2_desk",   "f2",  "#C2593A", "U3 Care Desk ชั้น 2",         "เคาน์เตอร์ + ห้องผ้าสะอาด 18 ตร.ม."),
-    ("u4_f2_lounge", "f2",  "#4C8B72", "U4 มุมหนังสือ & ชงชา",         "ฝั่งตะวันออก วิวสวน & บึง"),
-    ("f2_rooms",     "f2",  "#82B89B", "ห้องพักชั้น 2 · 20 เตียง",     "14 ห้อง ปีกเหนือ-ใต้ (เดี่ยว 8 คู่ 6)"),
+    ("u3_f2_desk",   "f2",  "#C2593A", "U3 Care Desk ชั้น 2",         "พยาบาลจอคู่ + ผู้ดูแลเดินตรวจ"),
+    ("u4_f2_lounge", "f2",  "#4C8B72", "U4 มุมหนังสือ & ชงชา",         "ผู้สูงอายุ 2 ท่านอ่านหนังสือชมบึง"),
+    ("f2_rooms",     "f2",  "#82B89B", "ห้องพักชั้น 2 · 20 เตียง",     "14 ห้อง + พยาบาลเยี่ยม U1-2"),
 ]
 
 
@@ -73,7 +74,7 @@ def build_mobile_3d() -> Path:
 <meta name="theme-color" content="#0B1F1A"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<title>อุ่นใจ เวลเนส 3D — Mobile Interactive Explorer</title>
+<title>อุ่นใจ เวลเนส 3D — Multi-Device Architectural Explorer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Noto+Serif+Thai:wght@700;800&display=swap" rel="stylesheet"/>
@@ -91,10 +92,12 @@ def build_mobile_3d() -> Path:
   --cream: #FAF7F2;
   --forest: #14332B;
   --forest-deep: #0B1F1A;
+  --glass-bg: rgba(11, 31, 26, 0.88);
+  --glass-solid: rgba(11, 31, 26, 0.94);
   --moss: #3A6B57;
   --terracotta: #C2593A;
   --clay-gold: #D9A76A;
-  --ink: #1C1917;
+  --gold-line: rgba(217, 167, 106, 0.44);
   --font-display: 'Noto Serif Thai', Georgia, serif;
   --font-body: 'IBM Plex Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -105,11 +108,21 @@ def build_mobile_3d() -> Path:
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }}
+:is(.brand-pill, .m-pill, .m-chip, .step-btn, #btn-sheet-toggle, .zone-cat-btn, .m-zone-btn):focus {{ outline: none; }}
+:is(.brand-pill, .m-pill, .m-chip, .step-btn, #btn-sheet-toggle, .zone-cat-btn, .m-zone-btn):focus-visible {{
+  outline: 2px solid var(--clay-gold); outline-offset: 2px;
+}}
+.hint-mouse {{ display: none; }}
+@media (hover: hover) and (pointer: fine) {{
+  .hint-touch {{ display: none; }}
+  .hint-mouse {{ display: inline; }}
+}}
 html, body {{
   width: 100%; height: 100%; height: 100dvh; overflow: hidden;
   background: var(--forest-deep); color: var(--travertine);
   font-family: var(--font-body);
   overscroll-behavior: none;
+  text-rendering: optimizeLegibility;
 }}
 .svg-ico {{ flex-shrink: 0; vertical-align: -0.14em; }}
 
@@ -127,7 +140,7 @@ html, body {{
   display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
 }}
 
-/* Splash Progress Loading Overlay */
+/* Splash Progress Loading Screen */
 #mobile-splash {{
   position: fixed; inset: 0; z-index: 900;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
@@ -135,9 +148,7 @@ html, body {{
   background: radial-gradient(circle at 50% 35%, #183E34 0%, #0B1F1A 82%);
   transition: opacity var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
 }}
-#mobile-splash.hidden {{
-  opacity: 0; visibility: hidden; pointer-events: none;
-}}
+#mobile-splash.hidden {{ opacity: 0; visibility: hidden; pointer-events: none; }}
 .splash-bar {{
   width: min(260px, 72vw); height: 6px; border-radius: 999px; overflow: hidden;
   background: rgba(217,167,106,0.2); border: 1px solid rgba(217,167,106,0.35);
@@ -152,43 +163,48 @@ html, body {{
   100% {{ transform: translateX(48%); }}
 }}
 
-/* Top Floating Glass HUD (Safe-Area Aware) */
+/* ============================================================================
+   1. BASELINE: PHONE PORTRAIT (< 768px, portrait)
+   Two-Row Glass Top HUD (Full "อุ่นใจ 3D" never clipped!) + Bottom Thumb Sheet
+============================================================================= */
 #top-hud {{
   position: fixed; top: 0; left: 0; right: 0; z-index: 40;
-  padding: max(10px, env(safe-area-inset-top)) 10px 8px 10px;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
   display: flex; flex-direction: column; gap: 7px;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(8,22,19,0.82) 0%, rgba(8,22,19,0.42) 72%, rgba(8,22,19,0) 100%);
+  background: linear-gradient(180deg, rgba(8,22,19,0.76) 0%, rgba(8,22,19,0.34) 76%, rgba(8,22,19,0) 100%);
 }}
-.hud-row {{
+.hud-bar-inner {{
+  display: flex; flex-direction: column; gap: 7px; width: 100%;
+}}
+.hud-row-primary {{
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
   pointer-events: auto;
 }}
 .brand-pill {{
-  display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex-shrink: 1; overflow: hidden;
-  background: rgba(11,31,26,0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(217,167,106,0.52); border-radius: 999px;
-  padding: 4px 9px 4px 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0;
+  background: var(--glass-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--gold-line); border-radius: 999px;
+  padding: 5px 12px 5px 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.32);
+  text-decoration: none;
 }}
 .brand-title {{
-  font-family: var(--font-display); font-size: 13.5px; font-weight: 800; color: #FFFFFF;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: var(--font-display); font-size: 14px; font-weight: 800; color: #FFFFFF;
+  white-space: nowrap; letter-spacing: 0.01em;
 }}
-#sculta-fps-badge {{
-  font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: #9EE0BE;
-  background: rgba(158,224,190,0.12); border: 1px solid rgba(158,224,190,0.35);
-  border-radius: 999px; padding: 2px 6px; white-space: nowrap; flex-shrink: 0;
-}}
+.brand-desktop-sub {{ display: none; font-size: 12px; color: var(--clay-gold); font-weight: 600; }}
+
 .mood-strip {{
-  display: flex; align-items: center; gap: 3px; flex-shrink: 0;
-  background: rgba(11,31,26,0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(217,167,106,0.4); border-radius: 999px; padding: 3px;
+  display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;
+  background: var(--glass-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1.2px solid var(--gold-line); border-radius: 999px; padding: 3px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.28);
 }}
 .m-pill {{
-  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-  min-height: 32px; padding: 4px 8px; border-radius: 999px; border: 1px solid transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 32px; padding: 4px 9px; border-radius: 999px; border: 1px solid transparent;
   background: transparent; color: #E5DFD3; font-family: var(--font-body);
-  font-size: 11.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+  font-size: 11.8px; font-weight: 700; white-space: nowrap; cursor: pointer;
   transition: background var(--dur-quick) ease, color var(--dur-quick) ease, transform var(--dur-micro) ease;
 }}
 .m-pill:active {{ transform: scale(0.95); }}
@@ -196,83 +212,95 @@ html, body {{
   background: var(--clay-gold); color: var(--forest-deep); border-color: #F2CE96; font-weight: 800;
 }}
 
-.scroll-bar {{
+.hud-row-controls {{
   display: flex; align-items: center; gap: 6px; overflow-x: auto; overflow-y: hidden;
-  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; pointer-events: auto;
   padding: 1px 0;
 }}
-.scroll-bar::-webkit-scrollbar {{ display: none; }}
+.hud-row-controls::-webkit-scrollbar {{ display: none; }}
+.layer-group, .util-group {{
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+}}
 .m-chip {{
   display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
-  min-height: 36px; padding: 6px 11px; border-radius: 999px;
-  background: rgba(11,31,26,0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border: 1.2px solid rgba(217,167,106,0.38); color: #F3EFE6;
-  font-family: var(--font-body); font-size: 12.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+  min-height: 35px; padding: 5px 11px; border-radius: 999px;
+  background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1.2px solid rgba(217,167,106,0.36); color: #F3EFE6;
+  font-family: var(--font-body); font-size: 12.2px; font-weight: 700; white-space: nowrap;
+  cursor: pointer; text-decoration: none;
   transition: background var(--dur-quick) ease, border-color var(--dur-quick) ease, transform var(--dur-micro) ease;
 }}
+.m-chip:hover {{ border-color: var(--clay-gold); background: rgba(20,51,43,0.95); }}
 .m-chip:active {{ transform: scale(0.96); }}
 .m-chip.active {{
   background: var(--terracotta); color: #FFFFFF; border-color: var(--clay-gold);
 }}
-.m-chip.util-active {{
-  background: #235346; color: var(--clay-gold); border-color: var(--clay-gold);
+.m-chip.slides-link {{
+  background: rgba(217, 167, 106, 0.16); color: var(--clay-gold); border-color: var(--clay-gold);
+}}
+#sculta-fps-badge {{
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #9EE0BE;
+  background: rgba(11,31,26,0.82); border: 1px solid rgba(158,224,190,0.38);
+  border-radius: 999px; padding: 5px 9px; white-space: nowrap;
 }}
 
-/* Gesture Hint Pill (Auto-fades after first touch) */
+/* Gesture Hint Pill */
 #gesture-hint {{
-  position: fixed; left: 50%; top: 108px; transform: translateX(-50%); z-index: 30;
-  background: rgba(11,31,26,0.78); backdrop-filter: blur(8px);
-  border: 1px solid rgba(217,167,106,0.42); border-radius: 999px;
-  padding: 5px 13px; font-size: 11.5px; font-weight: 600; color: #F3EFE6;
+  position: fixed; left: 50%; top: 104px; transform: translateX(-50%); z-index: 30;
+  background: rgba(11,31,26,0.80); backdrop-filter: blur(8px);
+  border: 1px solid var(--gold-line); border-radius: 999px;
+  padding: 5px 14px; font-size: 11.5px; font-weight: 600; color: #F3EFE6;
   white-space: nowrap; pointer-events: none;
   transition: opacity 0.4s ease;
 }}
 #gesture-hint.faded {{ opacity: 0; }}
 
-/* Bottom Collapsible Focus Zone Thumb Sheet (Aman / Kinfolk Luxury Glass) */
+/* Bottom Collapsible Focus Zone Thumb Sheet (Phone Portrait Default) */
 #mobile-sheet {{
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-  background: rgba(11, 31, 26, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  background: var(--glass-solid); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   border-top: 2px solid var(--clay-gold);
   border-radius: 18px 18px 0 0;
   padding: 8px 12px max(12px, env(safe-area-inset-bottom)) 12px;
-  box-shadow: 0 -16px 42px rgba(0,0,0,0.58);
+  box-shadow: 0 -16px 42px rgba(0,0,0,0.56);
   display: flex; flex-direction: column; gap: 9px;
   max-height: 76dvh;
-  transition: transform var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-fast) var(--ease-out), width var(--dur-fast) var(--ease-out);
 }}
 .sheet-handle {{
-  width: 42px; height: 4px; border-radius: 999px; background: rgba(217,167,106,0.55);
-  margin: 0 auto 2px auto; cursor: pointer;
+  width: 40px; height: 4px; border-radius: 999px; background: rgba(217,167,106,0.55);
+  margin: 0 auto 1px auto; cursor: pointer;
 }}
 .zone-summary {{
-  display: flex; flex-direction: column; gap: 2px; padding: 0 2px;
+  display: flex; flex-direction: column; gap: 3px; padding: 0 2px;
 }}
 #zone-live-title {{
   font-family: var(--font-display); font-size: 15.5px; font-weight: 800; color: var(--clay-gold);
   line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }}
 #zone-live-desc {{
-  font-size: 12.2px; color: #E5DFD3; line-height: 1.38;
+  font-size: 12.2px; color: #E5DFD3; line-height: 1.44;
+  text-wrap: pretty; word-break: keep-all; overflow-wrap: break-word;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }}
 
-/* Stepper & Expand Bar (44px+ Thumb Targets) */
 .dock-actions {{
-  display: grid; grid-template-columns: 46px 1fr 46px; gap: 8px; align-items: center;
+  display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; align-items: center;
 }}
 .step-btn {{
-  height: 44px; border-radius: 10px; border: 1.5px solid rgba(217,167,106,0.45);
+  height: 44px; border-radius: 10px; border: 1.4px solid var(--gold-line);
   background: rgba(255,255,255,0.08); color: var(--clay-gold);
   display: flex; align-items: center; justify-content: center; cursor: pointer;
   transition: background var(--dur-quick) ease, transform var(--dur-micro) ease;
 }}
-.step-btn:active {{ transform: scale(0.94); background: rgba(217,167,106,0.22); }}
+.step-btn:hover {{ background: rgba(217,167,106,0.20); }}
+.step-btn:active {{ transform: scale(0.94); }}
 #btn-sheet-toggle {{
-  height: 44px; border-radius: 10px; border: 1.5px solid var(--clay-gold);
-  background: linear-gradient(135deg, #1A463B, #113028); color: #FFFFFF;
-  font-family: var(--font-body); font-size: 14px; font-weight: 800;
-  display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+  height: 44px; border-radius: 10px; border: 1.4px solid var(--clay-gold);
+  background: linear-gradient(135deg, #1B483D, #113028); color: #FFFFFF;
+  font-family: var(--font-body); font-size: 13.8px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer;
   transition: background var(--dur-quick) ease, transform var(--dur-micro) ease;
 }}
 #btn-sheet-toggle:active {{ transform: scale(0.97); }}
@@ -280,7 +308,6 @@ html, body {{
 #mobile-sheet.expanded #btn-sheet-toggle {{ background: var(--terracotta); border-color: #F2CE96; }}
 #mobile-sheet.expanded #btn-sheet-toggle .chev-ico {{ transform: rotate(180deg); }}
 
-/* Expandable 16-Zone Drawer */
 #sheet-drawer {{
   display: flex; flex-direction: column; gap: 8px; overflow: hidden;
   max-height: 0; opacity: 0; pointer-events: none;
@@ -291,12 +318,13 @@ html, body {{
   transition: max-height var(--dur-fast) var(--ease-out), opacity var(--dur-fast) ease;
 }}
 #zone-cat-bar {{
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
 }}
 .zone-cat-btn {{
-  min-height: 36px; border-radius: 8px; border: 1px solid rgba(217,167,106,0.32);
+  min-height: 35px; border-radius: 8px; border: 1px solid rgba(217,167,106,0.32);
   background: rgba(255,255,255,0.06); color: #DFD8CA;
-  font-family: var(--font-body); font-size: 12px; font-weight: 700; cursor: pointer;
+  font-family: var(--font-body); font-size: 11.8px; font-weight: 700; cursor: pointer;
+  white-space: nowrap;
   transition: background var(--dur-quick) ease, color var(--dur-quick) ease;
 }}
 .zone-cat-btn.active {{
@@ -314,31 +342,143 @@ html, body {{
 .m-zone-btn {{
   display: flex; align-items: center; gap: 7px; text-align: left; min-width: 0; overflow: hidden;
   min-height: 50px; padding: 7px 8px; border-radius: 9px;
-  background: rgba(255,255,255,0.07); border: 1.2px solid rgba(217,167,106,0.26);
+  background: rgba(255,255,255,0.07); border: 1.2px solid rgba(217,167,106,0.24);
   color: #FAF7F2; font-family: var(--font-body); cursor: pointer;
   transition: background var(--dur-quick) ease, border-color var(--dur-quick) ease, transform var(--dur-micro) ease;
 }}
+.m-zone-btn:hover {{ background: rgba(217,167,106,0.16); border-color: rgba(217,167,106,0.55); }}
 .m-zone-btn:active {{ transform: scale(0.97); }}
 .m-zone-btn.active {{
   background: rgba(194, 89, 58, 0.92); border-color: var(--clay-gold);
   box-shadow: 0 4px 14px rgba(194, 89, 58, 0.35);
 }}
 .m-zone-btn.zone-hidden {{ display: none; }}
-.mz-dot {{ width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.75); }}
+.mz-dot {{ width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.75); }}
 .mz-copy {{ display: flex; flex-direction: column; min-width: 0; gap: 1px; }}
-.mz-code {{ font-size: 12.2px; font-weight: 800; color: #FFFFFF; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
-.mz-sub {{ font-size: 10.6px; color: #D7D0C2; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.mz-code {{ font-size: 12px; font-weight: 800; color: #FFFFFF; line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.mz-sub {{ font-size: 10.5px; color: #D7D0C2; line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 .m-zone-btn.active .mz-sub {{ color: #FFF1E2; }}
 
-/* Tablet / Desktop Wide Screen Adaptation */
-@media (min-width: 768px) {{
-  #top-hud {{ padding: 14px 20px 10px 20px; }}
+/* ============================================================================
+   2. PHONE LANDSCAPE (orientation: landscape & max-height: 520px)
+   Single Ultra-Slim Top Bar (44px) + Compact Right Slide-Over Panel (>84% 3D!)
+============================================================================= */
+@media (orientation: landscape) and (max-height: 520px) {{
+  #top-hud {{
+    padding: 6px max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+    background: linear-gradient(180deg, rgba(8,22,19,0.72) 0%, rgba(8,22,19,0) 100%);
+  }}
+  .hud-bar-inner {{
+    flex-direction: row; align-items: center; gap: 6px;
+  }}
+  .hud-row-primary {{
+    flex-shrink: 0; gap: 6px;
+  }}
+  .brand-pill {{ padding: 3px 9px 3px 5px; }}
+  .brand-title {{ font-size: 12.5px; }}
+  .m-pill {{ min-height: 28px; padding: 3px 7px; font-size: 11px; }}
+  .hud-row-controls {{ flex: 1; min-width: 0; }}
+  .m-chip {{ min-height: 30px; padding: 3px 9px; font-size: 11.2px; }}
+  #sculta-fps-badge {{ padding: 3px 7px; font-size: 10px; }}
+  #gesture-hint {{ top: 48px; font-size: 11px; }}
+
+  .sheet-handle {{ display: none; }}
   #mobile-sheet {{
-    left: auto; right: 16px; bottom: 16px; width: 420px;
-    border-radius: 16px; border: 1.8px solid var(--clay-gold);
-    padding: 12px 14px;
+    left: auto; right: max(10px, env(safe-area-inset-right)); bottom: 8px;
+    width: 268px; max-height: calc(100dvh - 64px);
+    border: 1.5px solid var(--clay-gold); border-radius: 13px;
+    padding: 8px 10px; gap: 6px;
+  }}
+  #mobile-sheet:not(.expanded) .zone-summary {{ display: none; }}
+  #mobile-sheet.expanded {{ width: 320px; top: 56px; bottom: 8px; max-height: none; }}
+  #mobile-sheet.expanded #sheet-drawer {{ flex: 1 1 auto; min-height: 0; max-height: none; }}
+  #mobile-sheet.expanded #zone-grid-16 {{ flex: 1 1 auto; min-height: 0; }}
+  .dock-actions {{ grid-template-columns: 36px 1fr 36px; gap: 6px; }}
+  .step-btn, #btn-sheet-toggle {{ height: 36px; font-size: 12.5px; border-radius: 8px; }}
+  #zone-live-title {{ font-size: 13.5px; }}
+  #zone-live-desc {{ font-size: 11px; -webkit-line-clamp: 1; }}
+  #zone-grid-16 {{ grid-template-columns: 1fr; gap: 5px; }}
+  .m-zone-btn {{ min-height: 40px; padding: 5px 8px; }}
+}}
+
+/* ============================================================================
+   3. TABLET PORTRAIT & LANDSCAPE (768px..1180px, min-height: 521px)
+   Single Unified Glass Bar + Clean Floating Bottom-Right Architectural Card
+============================================================================= */
+@media (min-width: 768px) and (min-height: 521px) {{
+  #top-hud {{
+    padding: 12px 16px;
+    background: linear-gradient(180deg, rgba(8,22,19,0.62) 0%, rgba(8,22,19,0) 100%);
+  }}
+  .hud-bar-inner {{
+    flex-direction: row; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1.4px solid var(--gold-line); border-radius: 14px;
+    padding: 6px 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.34);
+    pointer-events: auto;
+  }}
+  .hud-row-primary {{ display: contents; }}
+  .brand-pill {{
+    background: transparent; border: none; box-shadow: none; padding: 2px 6px 2px 2px;
+    backdrop-filter: none; order: 1;
+  }}
+  .hud-row-controls {{
+    flex: 1 1 auto; min-width: 0; justify-content: flex-start; gap: 5px; order: 2;
+  }}
+  .mood-strip {{
+    background: rgba(255,255,255,0.06); border-color: rgba(217,167,106,0.32);
+    box-shadow: none; backdrop-filter: none; order: 3;
+  }}
+  .m-chip {{
+    background: rgba(255,255,255,0.06); backdrop-filter: none;
+    border-color: rgba(217,167,106,0.26); min-height: 32px; padding: 4px 8px;
+    font-size: 11.4px; gap: 4px;
+  }}
+  .m-pill {{ min-height: 30px; padding: 4px 8px; font-size: 11.4px; }}
+  #sculta-fps-badge {{ padding: 4px 7px; font-size: 10.5px; }}
+  .hide-tablet {{ display: none; }}
+  #gesture-hint {{ top: 72px; }}
+
+  .sheet-handle {{ display: none; }}
+  #mobile-sheet {{
+    left: auto; right: 16px; bottom: 16px; width: 396px;
+    border-radius: 15px; border: 1.6px solid var(--clay-gold);
+    padding: 13px 15px; gap: 10px;
+    box-shadow: 0 20px 54px rgba(0,0,0,0.48);
+  }}
+  #mobile-sheet.expanded #sheet-drawer {{ max-height: 54dvh; }}
+  #zone-live-title {{ font-size: 16px; white-space: normal; overflow: visible; text-overflow: unset; }}
+  #zone-live-desc {{ font-size: 12.6px; -webkit-line-clamp: 2; }}
+}}
+
+/* ============================================================================
+   4. DESKTOP WIDE (>= 1181px & min-height: 521px)
+   Unified Architectural Bar + Right Collapsible 368px Inspector Rail
+============================================================================= */
+@media (min-width: 1181px) and (min-height: 521px) {{
+  #top-hud {{ padding: 14px 20px; }}
+  .hud-bar-inner {{ padding: 7px 14px; border-radius: 15px; gap: 10px; }}
+  .brand-title {{ font-size: 15.5px; }}
+  .brand-desktop-sub {{ display: inline; }}
+  .hide-tablet {{ display: inline; }}
+  .m-chip {{ font-size: 12.6px; padding: 6px 11px; min-height: 34px; gap: 5px; }}
+  .m-pill {{ font-size: 12.2px; padding: 5px 10px; min-height: 32px; }}
+  #sculta-fps-badge {{ padding: 5px 9px; font-size: 11px; }}
+
+  #mobile-sheet {{
+    width: 368px; right: 20px; bottom: 20px;
+  }}
+  #mobile-sheet.expanded {{
+    top: 80px; bottom: 20px; max-height: none;
+  }}
+  #mobile-sheet.expanded #sheet-drawer {{
+    flex: 1 1 auto; min-height: 0; max-height: none;
+  }}
+  #mobile-sheet.expanded #zone-grid-16 {{
+    flex: 1 1 auto; min-height: 0;
   }}
 }}
+
 @media (prefers-reduced-motion: reduce) {{
   *, *::before, *::after {{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }}
 }}
@@ -362,60 +502,66 @@ html, body {{
   </svg>
   <div style="text-align:center;">
     <div style="font-family:var(--font-display);font-size:21px;font-weight:800;color:#FFFFFF;">อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น</div>
-    <div style="font-size:13px;color:var(--clay-gold);margin-top:4px;font-weight:600;">กำลังโหลดอาคาร 3 มิติ (30 เตียง · 16 โซน · ไฟกลางคืน)</div>
+    <div style="font-size:13px;color:var(--clay-gold);margin-top:4px;font-weight:600;">กำลังโหลดอาคาร 3 มิติ (34 NPCs · โรงจอด UD · 6 กลุ่มสัตว์ · ไฟกลางคืน)</div>
   </div>
   <div class="splash-bar"><div class="splash-fill"></div></div>
 </div>
 
-<!-- Top Floating Glass HUD -->
+<!-- Responsive Multi-Device Floating Top HUD -->
 <header id="top-hud">
-  <div class="hud-row">
-    <div class="brand-pill">
-      <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" stroke="#D9A76A" stroke-width="3" fill="#0B1F1A"/>
-        <path d="M16 33L32 18L48 33" stroke="#FAF7F2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="32" cy="37" r="6" fill="#C2593A"/>
-      </svg>
-      <span class="brand-title">อุ่นใจ 3D</span>
-      <span id="sculta-fps-badge">60 FPS</span>
+  <div class="hud-bar-inner">
+    <div class="hud-row-primary">
+      <a class="brand-pill" href="./index.html" title="กลับหน้าหลักโครงการอุ่นใจ">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" stroke="#D9A76A" stroke-width="3" fill="#0B1F1A"/>
+          <path d="M16 33L32 18L48 33" stroke="#FAF7F2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="37" r="6" fill="#C2593A"/>
+        </svg>
+        <span class="brand-title">อุ่นใจ 3D</span>
+        <span class="brand-desktop-sub">· บึงแก่นนคร</span>
+      </a>
+      <div class="mood-strip" role="group" aria-label="เลือกเวลาและแสงไฟ">
+        <button type="button" class="m-pill active" id="btn-3d-day">{ico("sun", 14)} กลางวัน</button>
+        <button type="button" class="m-pill" id="btn-3d-sunset">{ico("sunset", 14)} เย็น</button>
+        <button type="button" class="m-pill" id="btn-3d-night">{ico("moon", 14)} กลางคืน</button>
+      </div>
     </div>
-    <div class="mood-strip" role="group" aria-label="เลือกเวลาและแสงไฟ">
-      <button type="button" class="m-pill active" id="btn-3d-day">{ico("sun", 14)} กลางวัน</button>
-      <button type="button" class="m-pill" id="btn-3d-sunset">{ico("sunset", 14)} เย็น</button>
-      <button type="button" class="m-pill" id="btn-3d-night">{ico("moon", 14)} กลางคืน</button>
-    </div>
-  </div>
 
-  <div class="hud-row">
-    <div class="scroll-bar" role="toolbar" aria-label="เลือกชั้นอาคารและเครื่องมือ">
-      <button type="button" class="m-chip active" data-3d-view="exterior">{ico("building", 14)} ภาพรวม</button>
-      <button type="button" class="m-chip" data-3d-view="f2">{ico("layers", 14)} ชั้น 2 (20 เตียง)</button>
-      <button type="button" class="m-chip" data-3d-view="f1">{ico("heart_pulse", 14)} ชั้น 1 (10 เตียง)</button>
-      <button type="button" class="m-chip" data-3d-view="garden">{ico("trees", 14)} สวน &amp; บึง</button>
-      <button type="button" class="m-chip" id="btn-3d-pins">{ico("map_pin", 14)} ป้าย 3D</button>
-      <button type="button" class="m-chip" id="btn-3d-quality">60fps</button>
-      <button type="button" class="m-chip" id="btn-3d-reset">{ico("refresh", 14)} รีเซ็ต</button>
+    <div class="hud-row-controls" role="toolbar" aria-label="เลือกชั้นอาคารและเครื่องมือ">
+      <div class="layer-group">
+        <button type="button" class="m-chip active" data-3d-view="exterior">{ico("building", 14)} ภาพรวม</button>
+        <button type="button" class="m-chip" data-3d-view="f2">{ico("layers", 14)} ชั้น 2<span class="hide-tablet"> (20 เตียง)</span></button>
+        <button type="button" class="m-chip" data-3d-view="f1">{ico("heart_pulse", 14)} ชั้น 1<span class="hide-tablet"> (10 เตียง)</span></button>
+        <button type="button" class="m-chip" data-3d-view="garden">{ico("trees", 14)} สวน &amp; บึง</button>
+      </div>
+      <div class="util-group">
+        <button type="button" class="m-chip" id="btn-3d-pins">{ico("map_pin", 14)} ป้าย 3D</button>
+        <button type="button" class="m-chip" id="btn-3d-quality">60fps</button>
+        <button type="button" class="m-chip" id="btn-3d-reset">{ico("refresh", 14)} รีเซ็ต</button>
+        <a class="m-chip slides-link" href="./aunjai_presentation.html" title="เปิดสไลด์นำเสนอ 15 หน้า">{ico("slides", 14)} สไลด์<span class="hide-tablet"> 15 หน้า</span></a>
+        <span id="sculta-fps-badge">60 FPS</span>
+      </div>
     </div>
   </div>
 </header>
 
-<div id="gesture-hint">1 นิ้วหมุน 360° · 2 นิ้วซูม/แพน · แตะ Focus Zones ด้านล่าง</div>
+<div id="gesture-hint"><span class="hint-touch">1 นิ้วหมุน 360° · 2 นิ้วซูม/แพน · แตะ Focus Zones เพื่อสำรวจ 16 จุด</span><span class="hint-mouse">ลากซ้ายหมุน 360° · ลากขวาแพน · ลูกกลิ้งซูม · คลิก Focus Zones สำรวจ 16 จุด</span></div>
 <span id="sculta-mode-label" style="display:none;"></span>
 
-<!-- Bottom Collapsible Focus Zone Thumb Sheet -->
+<!-- Adaptive Focus Zone Panel (Bottom Thumb Sheet on Phone Portrait · Right Drawer on Landscape/Desktop) -->
 <section id="mobile-sheet" aria-label="เลือกโซนโฟกัสอาคาร 3 มิติ">
   <div class="sheet-handle" id="sheet-handle" title="แตะเปิด/ปิดรายการ Focus Zones"></div>
   <div class="zone-summary">
     <div id="zone-live-title">ภาพรวมเมืองขอนแก่น &amp; อาคาร 2 ชั้น (30 เตียง)</div>
-    <div id="zone-live-desc">หมุนชมอาคารอุ่นใจ เวลเนส ริมบึงแก่นนคร ครบ 16 โซน พร้อมระบบไฟกลางคืน 8 โซน และลิฟต์เคลื่อนที่จริง</div>
+    <div id="zone-live-desc">โรงจอดรถ UD มีหลังคา · ไม้กั้นอัตโนมัติ · 34 NPCs ทำงานจริง &amp; 6 กลุ่มสัตว์บำบัดริมบึงแก่นนคร</div>
   </div>
 
   <div class="dock-actions">
-    <button type="button" class="step-btn" id="btn-zone-prev" aria-label="โซนก่อนหน้า">{ico("chevron_left", 20)}</button>
+    <button type="button" class="step-btn" id="btn-zone-prev" aria-label="โซนก่อนหน้า">{ico("chevron_left", 19)}</button>
     <button type="button" id="btn-sheet-toggle" aria-expanded="false">
-      {ico("compass", 16)} <span id="sheet-toggle-label">Focus Zones (16 โซน)</span> <span class="chev-ico">{ico("chevron_up", 16)}</span>
+      {ico("compass", 15)} <span id="sheet-toggle-label">Focus Zones (16 โซน)</span> <span class="chev-ico">{ico("chevron_up", 15)}</span>
     </button>
-    <button type="button" class="step-btn" id="btn-zone-next" aria-label="โซนถัดไป">{ico("chevron_right", 20)}</button>
+    <button type="button" class="step-btn" id="btn-zone-next" aria-label="โซนถัดไป">{ico("chevron_right", 19)}</button>
   </div>
 
   <div id="sheet-drawer">
@@ -436,7 +582,7 @@ html, body {{
 <script>
 window.__MOBILE_3D_APP = true;
 
-(function initMobileShell() {{
+(function initResponsiveShell() {{
   const sheet = document.getElementById('mobile-sheet');
   const toggleBtn = document.getElementById('btn-sheet-toggle');
   const toggleLbl = document.getElementById('sheet-toggle-label');
@@ -448,11 +594,13 @@ window.__MOBILE_3D_APP = true;
   const ZONE_KEYS = {repr([z[0] for z in ZONE_ITEMS])};
   let curZoneIdx = -1;
 
+  const isDesktopRail = () => window.matchMedia('(min-width: 1181px) and (min-height: 521px)').matches;
+
   function setSheetExpanded(exp) {{
     sheet.classList.toggle('expanded', exp);
     toggleBtn.setAttribute('aria-expanded', exp ? 'true' : 'false');
     if (exp) {{
-      toggleLbl.textContent = 'ซ่อนรายการโซน';
+      toggleLbl.textContent = isDesktopRail() ? 'ซ่อนแผงโซน (เต็มจอ)' : 'ซ่อนรายการโซน';
     }} else {{
       toggleLbl.textContent = curZoneIdx >= 0
         ? `Focus Zones (${{curZoneIdx + 1}} / ${{ZONE_KEYS.length}})`
@@ -460,8 +608,11 @@ window.__MOBILE_3D_APP = true;
     }}
   }}
 
+  // Open Inspector Rail automatically on Desktop wide screens; stay compact on Phone/Tablet!
+  if (isDesktopRail()) setSheetExpanded(true);
+
   toggleBtn.addEventListener('click', () => setSheetExpanded(!sheet.classList.contains('expanded')));
-  handle.addEventListener('click', () => setSheetExpanded(!sheet.classList.contains('expanded')));
+  if (handle) handle.addEventListener('click', () => setSheetExpanded(!sheet.classList.contains('expanded')));
 
   document.getElementById('btn-zone-prev').addEventListener('click', () => {{
     curZoneIdx = curZoneIdx <= 0 ? ZONE_KEYS.length - 1 : curZoneIdx - 1;
@@ -474,7 +625,7 @@ window.__MOBILE_3D_APP = true;
   document.getElementById('btn-3d-reset').addEventListener('click', () => {{
     curZoneIdx = -1;
     if (window.__applySculta3DView) window.__applySculta3DView('exterior');
-    setSheetExpanded(false);
+    if (!isDesktopRail()) setSheetExpanded(false);
   }});
 
   function hideHint() {{ if (hint) hint.classList.add('faded'); }}
@@ -490,16 +641,18 @@ window.__MOBILE_3D_APP = true;
     if (idx >= 0) curZoneIdx = idx;
     if (liveTitleEl && cfg) liveTitleEl.textContent = cfg.title;
     if (liveDescEl && cfg) liveDescEl.textContent = cfg.label;
-    setSheetExpanded(false);
+    // Auto-collapse on Phone/Tablet to reveal full 3D view; keep docked rail open on Desktop!
+    if (!isDesktopRail()) setSheetExpanded(false);
+    else setSheetExpanded(sheet.classList.contains('expanded'));
   }};
 
   window.__on3DViewApplied = function(mode) {{
     curZoneIdx = -1;
     const vMap = {{
-      exterior: ['ภาพรวมเมืองขอนแก่น & อาคาร 2 ชั้น (30 เตียง)', 'ซุ้มประตู ป้อม รปภ. รถสัญจร รอบบึงแก่นนคร และอาคารสไตล์โมเดิร์นทรอปิคอล'],
-      f2: ['เปิดหลังคาชั้น 2 (14 ห้อง · 20 เตียง)', 'U3 Care Desk + ห้องผ้าสะอาด (ตะวันตก), ลิฟต์กลาง U5 และ U4 มุมหนังสือ-ชงชา (ตะวันออก)'],
-      f1: ['ผ่าดูชั้น 1 (7 ห้อง · 10 เตียง + G7 + G4 + WC)', 'ผ่าตัดคลีนไร้กันสาดลอย เห็นครบทุกห้องนอน โถง Wellness 100 ตร.ม. ครัวหลังบ้าน และกายภาพ'],
-      garden: ['สวนบำบัด 250 ตร.ม. ศาลาไทย น้ำพุบัว & บึงแก่นนคร', 'ทางเดินวนกันลื่น 1.80 ม. ศาลาไทย NE บ่อน้ำพุบัว 2 ชั้น SE ท่าน้ำไม้ และริมบึง']
+      exterior: ['ภาพรวมเมืองขอนแก่น & อาคาร 2 ชั้น (30 เตียง)', 'โรงจอดรถ UD มีหลังคา · ไม้กั้นอัตโนมัติ · 34 NPCs ทำงานจริง & 6 กลุ่มสัตว์บำบัดริมบึงแก่นนคร'],
+      f2: ['เปิดหลังคาชั้น 2 (14 ห้อง · 20 เตียง)', 'U3 Care Desk + ห้องผ้าสะอาด, พยาบาลเดินตรวจ, ลิฟต์กลาง U5 และ U4 มุมอ่านหนังสือ-ชงชา'],
+      f1: ['ผ่าดูชั้น 1 (7 ห้อง · 10 เตียง + G7 + G4 + G2)', 'เชฟทำครัว G7, คลาสยืดเหยียด G2, กายภาพบาร์คู่+จักรยาน G4 และพยาบาลตรวจแท็บเล็ตในห้องนอน'],
+      garden: ['สวนบำบัด 250 ตร.ม. · 6 กลุ่มสัตว์ & บึงแก่นนคร', 'โกลเด้นฯ, คอร์กี้, แมวไทย 2 ตัว, ปลาคาร์ป 8 ตัวในบ่อน้ำพุ, เป็ดแม่-ลูก 5 ตัวริมท่าน้ำ & ผีเสื้อ 10 ตัว']
     }};
     if (vMap[mode] && liveTitleEl && liveDescEl) {{
       liveTitleEl.textContent = vMap[mode][0];
@@ -525,7 +678,7 @@ if (window.__ensureSculta3D) window.__ensureSculta3D();
 </html>
 '''
     OUT_MOBILE.write_text(html, encoding="utf-8")
-    print(f"Generated Standalone Mobile 3D Explorer: {OUT_MOBILE} ({OUT_MOBILE.stat().st_size:,} bytes)")
+    print(f"Generated Multi-Device 3D Explorer: {OUT_MOBILE} ({OUT_MOBILE.stat().st_size:,} bytes)")
     return OUT_MOBILE
 
 

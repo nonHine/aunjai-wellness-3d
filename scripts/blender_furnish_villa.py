@@ -89,6 +89,14 @@ M_BOOK1         = get_mat("pbr_book1",            (0.68, 0.28, 0.18), rough=0.65
 M_BOOK2         = get_mat("pbr_book2",            (0.15, 0.32, 0.26), rough=0.65)
 M_BOOK3         = get_mat("pbr_book3",            (0.78, 0.60, 0.32), rough=0.65)
 M_FOUNTAIN_W    = get_mat("pbr_fountain_water",   (0.26, 0.68, 0.76), rough=0.12, alpha=0.75)
+M_UD_BLUE       = get_mat("pbr_ud_blue",          (0.11, 0.37, 0.56), rough=0.68)
+M_SAFETY_YEL    = get_mat("pbr_safety_yellow",    (0.88, 0.68, 0.16), rough=0.58)
+M_TIRE_DARK     = get_mat("pbr_tire_dark",        (0.10, 0.11, 0.12), rough=0.88)
+M_CAR_SUV       = get_mat("pbr_car_suv",          (0.74, 0.67, 0.56), rough=0.30, metal=0.38)
+M_CAR_SHUTTLE   = get_mat("pbr_car_shuttle",      (0.94, 0.91, 0.85), rough=0.28, metal=0.20)
+M_CAR_SLATE     = get_mat("pbr_car_slate",        (0.22, 0.33, 0.32), rough=0.30, metal=0.42)
+M_CAR_PEARL     = get_mat("pbr_car_pearl",        (0.88, 0.90, 0.91), rough=0.26, metal=0.25)
+M_CAR_GLASS     = get_mat("pbr_car_glass",        (0.20, 0.28, 0.32), rough=0.12, metal=0.25)
 
 # =============================================================================
 # PURE BMESH LOGICAL GROUPS (37 Unit-Scale Nodes — Zero Unapplied Scale!)
@@ -99,6 +107,7 @@ GROUP_NAMES = [
     "garden_sala",
     "fountain_pond",
     "ext_gate_upgrade",
+    "ext_parking",
     "ext_greenery",
     "f1_slab",
     "f1_ramps",
@@ -288,13 +297,129 @@ def build_compound_and_garden():
     # Plinth, Courtyard, Garden Lawn & Stone Walkway
     add_box("site_compound", (0.0, 0.0, -0.12), (56.0, 34.0, 0.24), M_STONE)
     add_box("site_compound", (-20.5, 0.0, 0.04), (14.2, 32.4, 0.08), M_COURTYARD)
-    # Parking bay guide lines on West courtyard (South side)
-    for py in [-12.0, -9.2, -6.4]:
-        add_box("site_compound", (-21.0, py, 0.085), (4.8, 0.10, 0.01), M_LINEN)
     add_box("site_compound", (21.0, 0.0, 0.04), (13.2, 32.4, 0.08), M_LAWN)
 
-    # Dedicated North Back-of-House Service Walkway (connects North Ave -> North Service Gate -> G7 Door at x=-0.3, y=+12.0)
+    # -------------------------------------------------------------------------
+    # UPGRADED 6-BAY COVERED PARKING ARCHITECTURE (South Visitor/UD + North Staff/Shuttle)
+    # -------------------------------------------------------------------------
+    def add_static_parked_vehicle(grp, cx, cy, face_north, body_mat, is_van=False, is_suv=False, has_stripe=False):
+        """Sculpted unit-scale static vehicle parked cleanly nose-in with wheels, sloped cabin & lamps."""
+        dir_y = 1.0 if face_north else -1.0
+        length = 4.35 if is_van else (4.05 if is_suv else 3.85)
+        width = 1.82 if is_van else 1.74
+        body_h = 1.18 if is_van else (0.78 if is_suv else 0.66)
+        body_z = 0.34 + body_h * 0.5
+        # Lower sculpted body + chrome bumpers
+        add_box(grp, (cx, cy, body_z), (width, length, body_h), body_mat)
+        add_box(grp, (cx, cy + dir_y * (length * 0.5 + 0.03), 0.44), (width * 0.94, 0.10, 0.22), M_BRONZE)
+        add_box(grp, (cx, cy - dir_y * (length * 0.5 + 0.03), 0.44), (width * 0.94, 0.10, 0.22), M_BRONZE)
+        if is_van:
+            # High-roof AunJai Wellness Shuttle greenhouse + emerald/gold brand stripe
+            add_box(grp, (cx, cy + dir_y * 0.05, 1.48), (width - 0.10, length - 0.55, 0.58), M_CAR_GLASS)
+            add_box(grp, (cx, cy + dir_y * 0.02, 1.82), (width - 0.14, length - 0.72, 0.12), body_mat)
+            if has_stripe:
+                add_box(grp, (cx, cy, 0.88), (width + 0.03, length - 0.06, 0.18), M_BLANKET_G)
+                add_box(grp, (cx, cy, 1.02), (width + 0.03, length - 0.06, 0.07), M_RUNNER_GOLD)
+        else:
+            cab_l = 2.25 if is_suv else 1.90
+            cab_h = 0.58 if is_suv else 0.52
+            cab_y = cy - dir_y * (0.28 if is_suv else 0.18)
+            cab_z = (0.34 + body_h) + cab_h * 0.5 - 0.03
+            add_box(grp, (cx, cab_y, cab_z), (width - 0.20, cab_l, cab_h), M_CAR_GLASS)
+            add_box(grp, (cx, cab_y, cab_z + cab_h * 0.5), (width - 0.26, cab_l - 0.24, 0.08), body_mat)
+        # 4 Tires + Alloy Hubs
+        for wx in (-width * 0.49, width * 0.49):
+            for wy in (-length * 0.30, length * 0.30):
+                add_cyl(grp, (cx + wx, cy + wy, 0.34), 0.33, 0.22, M_TIRE_DARK, segs=10, rot=(0, math.pi / 2, 0))
+                add_cyl(grp, (cx + wx * 1.04, cy + wy, 0.34), 0.18, 0.18, M_CHROME, segs=8, rot=(0, math.pi / 2, 0))
+        # Headlights (nose) & Taillights (rear)
+        for lx in (-width * 0.32, width * 0.32):
+            add_box(grp, (cx + lx, cy + dir_y * (length * 0.5 + 0.02), 0.72), (0.32, 0.06, 0.15), M_LAMP_GLOW)
+            add_box(grp, (cx + lx, cy - dir_y * (length * 0.5 + 0.02), 0.74), (0.32, 0.06, 0.14), M_EMERGENCY)
+
+    def add_cantilever_canopy(x0, x1, y_back, y_front, face_in_dir):
+        """Cantilevered Timber-Steel Parking Canopy (rear posts along fence only -> zero front turning obstacles!)."""
+        xc = 0.5 * (x0 + x1)
+        span_x = x1 - x0
+        yc = 0.5 * (y_back + y_front)
+        depth_y = abs(y_front - y_back)
+        # 3 Bronze Rear Columns along fence edge + stone plinths
+        for px in (x0 + 0.45, xc, x1 - 0.45):
+            add_box("ext_parking", (px, y_back, 0.22), (0.36, 0.36, 0.28), M_STONE)
+            add_box("ext_parking", (px, y_back, 1.50), (0.18, 0.18, 2.74), M_BRONZE)
+            # Cantilevered roof support rib reaching forward
+            add_box("ext_parking", (px, yc, 2.86), (0.14, depth_y, 0.14), M_BRONZE)
+            # Diagonal knee brace near rear post
+            add_box("ext_parking", (px, y_back + face_in_dir * 0.72, 2.48), (0.12, 1.15, 0.10), M_BRONZE, (face_in_dir * 0.55, 0, 0))
+        # Perimeter Bronze Roof Fascia + Warm Teak Louver Slats
+        add_box("ext_parking", (xc, y_back, 2.94), (span_x, 0.14, 0.16), M_BRONZE)
+        add_box("ext_parking", (xc, y_front, 2.94), (span_x, 0.14, 0.16), M_BRONZE)
+        add_box("ext_parking", (x0, yc, 2.94), (0.14, depth_y, 0.16), M_BRONZE)
+        add_box("ext_parking", (x1, yc, 2.94), (0.14, depth_y, 0.16), M_BRONZE)
+        n_slats = 10
+        for si in range(n_slats):
+            sy_s = y_back + face_in_dir * (0.28 + si * ((depth_y - 0.56) / (n_slats - 1)))
+            add_box("ext_parking", (xc, sy_s, 2.98), (span_x - 0.20, 0.26, 0.06), M_TEAK)
+        # Warm Underside Linear Canopy LED Strip (illuminates parked cars at night!)
+        add_box("ext_parking", (xc, yc, 2.81), (span_x - 1.2, 0.12, 0.04), M_SOFFIT_LIGHT)
+
+    # --- SOUTH VISITOR & UD WHEELCHAIR PARKING WING (Blender y = -15.8..-10.6 -> Three.z = +10.6..+15.8) ---
+    # Stall divider white stripes
+    for sx in (-25.15, -22.20, -18.90, -14.95):
+        add_box("site_compound", (sx, -13.30, 0.086), (0.12, 5.10, 0.012), M_LINEN)
+    # Bay S1 (x=-16.4): Blue UD Wheelchair Accessible Stall + Yellow Hatched Transfer Aisle!
+    add_box("site_compound", (-16.35, -13.30, 0.088), (2.60, 4.95, 0.012), M_UD_BLUE)
+    # Minimalist crisp white Wheelchair Symbol on Blue UD Pavement
+    add_cyl("site_compound", (-16.35, -13.10, 0.096), 0.42, 0.008, M_LINEN, segs=12)
+    add_cyl("site_compound", (-16.35, -13.10, 0.098), 0.27, 0.008, M_UD_BLUE, segs=12)
+    add_box("site_compound", (-16.25, -12.68, 0.097), (0.12, 0.52, 0.008), M_LINEN)
+    add_box("site_compound", (-16.46, -12.88, 0.097), (0.44, 0.12, 0.008), M_LINEN)
+    add_cyl("site_compound", (-16.25, -12.34, 0.097), 0.12, 0.008, M_LINEN, segs=8)
+    # Yellow Hatched Wheelchair Transfer Aisle beside Bay S1 (x=-18.30)
+    for hy in (-15.1, -14.3, -13.5, -12.7, -11.9, -11.1):
+        add_box("site_compound", (-18.28, hy, 0.089), (0.98, 0.22, 0.010), M_SAFETY_YEL, (0, 0, 0.42))
+    # Blue UD Signpost at head of Bay S1
+    add_cyl("ext_parking", (-16.35, -15.80, 1.05), 0.04, 1.95, M_CHROME, segs=8)
+    add_box("ext_parking", (-16.35, -15.76, 1.98), (0.58, 0.06, 0.68), M_UD_BLUE)
+    add_box("ext_parking", (-16.35, -15.72, 1.98), (0.34, 0.03, 0.38), M_LINEN)
+    # Concrete Wheel Stops for South Bays S1, S2 (dynamic open!), S3
+    for wsx in (-16.35, -20.55, -23.70):
+        add_box("ext_parking", (wsx, -15.32, 0.14), (1.75, 0.22, 0.13), M_STONE)
+        add_box("ext_parking", (wsx - 0.42, -15.32, 0.145), (0.28, 0.23, 0.13), M_SAFETY_YEL)
+        add_box("ext_parking", (wsx + 0.42, -15.32, 0.145), (0.28, 0.23, 0.13), M_SAFETY_YEL)
+    # Static Parked Champagne SUV in Bay S3 (Bay S2 left OPEN for live animated Family Car pull-in/reverse-out!)
+    add_static_parked_vehicle("ext_parking", -23.70, -13.05, face_north=False, body_mat=M_CAR_SUV, is_suv=True)
+    add_cantilever_canopy(-25.40, -14.85, y_back=-15.75, y_front=-10.85, face_in_dir=1.0)
+
+    # --- NORTH STAFF & AUNJAI SHUTTLE PARKING WING (Blender y = +10.6..+15.8 -> Three.z = -15.8..-10.6) ---
+    for sx in (-25.15, -22.15, -18.85, -14.95):
+        add_box("site_compound", (sx, 13.30, 0.086), (0.12, 5.10, 0.012), M_LINEN)
+    for wsx in (-16.90, -20.50, -23.65):
+        add_box("ext_parking", (wsx, 15.32, 0.14), (1.75, 0.22, 0.13), M_STONE)
+        add_box("ext_parking", (wsx - 0.42, 15.32, 0.145), (0.28, 0.23, 0.13), M_SAFETY_YEL)
+        add_box("ext_parking", (wsx + 0.42, 15.32, 0.145), (0.28, 0.23, 0.13), M_SAFETY_YEL)
+    # Bay N1: AunJai Wellness Shuttle Van | Bay N2: Staff Slate Sedan | Bay N3: Staff Pearl EV + EV Charger
+    add_static_parked_vehicle("ext_parking", -16.90, 12.95, face_north=True, body_mat=M_CAR_SHUTTLE, is_van=True, has_stripe=True)
+    add_static_parked_vehicle("ext_parking", -20.50, 13.10, face_north=True, body_mat=M_CAR_SLATE)
+    add_static_parked_vehicle("ext_parking", -23.65, 13.10, face_north=True, body_mat=M_CAR_PEARL)
+    # Compact EV Charging Wallbox Pedestal next to Bay N3
+    add_box("ext_parking", (-25.20, 15.10, 0.68), (0.34, 0.28, 1.20), M_BRONZE)
+    add_box("ext_parking", (-25.02, 15.10, 0.92), (0.04, 0.16, 0.34), M_SCREEN)
+    add_cantilever_canopy(-25.40, -14.85, y_back=15.75, y_front=10.85, face_in_dir=-1.0)
+
+    # --- AUTOMATIC BARRIER GATE PEDESTAL BESIDE GUARD HOUSE (Blender (-25.7, -4.45) -> Three.js (-25.7, +4.45)) ---
+    add_box("ext_gate_upgrade", (-25.70, -4.45, 0.58), (0.42, 0.42, 1.00), M_SAFETY_YEL)
+    add_box("ext_gate_upgrade", (-25.70, -4.45, 0.16), (0.52, 0.52, 0.18), M_BRONZE)
+    add_box("ext_gate_upgrade", (-25.70, -4.45, 1.12), (0.46, 0.46, 0.10), M_BRONZE)
+    add_cyl("ext_gate_upgrade", (-25.70, -4.45, 1.24), 0.08, 0.14, M_SCREEN, segs=8)
+    # Opposite Rest Fork for Barrier Arm tip (Center Divider at Blender (-25.7, -0.35) -> Three.js (-25.7, +0.35))
+    add_cyl("ext_gate_upgrade", (-25.70, -0.35, 0.46), 0.055, 0.78, M_BRONZE, segs=8)
+    add_box("ext_gate_upgrade", (-25.70, -0.35, 0.88), (0.14, 0.14, 0.10), M_SAFETY_YEL)
+
+    # Dedicated North Back-of-House Service Walkway + Exterior Service Loading Bay Markings (G7)
     add_box("site_compound", (-0.3, 14.8, 0.08), (2.8, 5.8, 0.08), M_COURTYARD)
+    for hy in (-2.4, -1.35, -0.30, 0.75, 1.80):
+        add_box("site_compound", (hy, 18.10, 0.06), (0.55, 1.80, 0.012), M_SAFETY_YEL, (0, 0, 0.35))
 
     # Garden Stone Loop Path (x=16.4..25.9, y=-14.0..+14.0)
     add_box("site_compound", (21.15, -13.3, 0.095), (9.6, 1.5, 0.04), M_WALKWAY)

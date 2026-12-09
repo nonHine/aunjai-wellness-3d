@@ -4,53 +4,210 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="theme-color" content="#0B1F1A"/>
-<title>อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น — 3D Interactive Explorer</title>
+<title>อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น — Investment Deck &amp; 3D Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Noto+Serif+Thai:wght@700;800&display=swap" rel="stylesheet"/>
 <script>
+// Preserve instant 0ms deep-link redirects when QR or links carry 3D query parameters (?mood=, ?zone=, ?view=, ?pins=)
 (function () {
   var qs = window.location.search || '';
-  if (qs.indexOf('menu=1') === -1) {
+  if (/(mood|zone|view|pins)=/i.test(qs) && qs.indexOf('portal=1') === -1) {
     window.location.replace('./aunjai_mobile_3d.html' + qs);
   }
 })();
 </script>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px;
-    background: radial-gradient(circle at 50% 25%, #183E34 0%, #0B1F1A 82%);
-    color: #F3EFE6; font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-  }
-  .card {
-    width: min(440px, 100%); background: rgba(14, 38, 32, 0.92);
-    border: 1.5px solid #D9A76A; border-radius: 16px; padding: 28px 24px;
-    box-shadow: 0 24px 64px rgba(0,0,0,0.55); text-align: center;
-  }
-  h1 { font-size: 22px; font-weight: 800; color: #FFFFFF; margin-top: 12px; }
-  p { font-size: 14px; color: #D8D1C4; margin-top: 6px; line-height: 1.5; }
-  .btns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
-  a.btn {
-    display: block; text-decoration: none; padding: 14px 16px; border-radius: 10px;
-    font-size: 15px; font-weight: 800; transition: transform 120ms ease;
-  }
-  a.btn:active { transform: scale(0.98); }
-  a.primary { background: linear-gradient(135deg, #D9A76A, #C28A48); color: #0B1F1A; }
-  a.secondary { background: rgba(255,255,255,0.08); color: #FAF7F2; border: 1.5px solid rgba(217,167,106,0.5); }
+:root {
+  --travertine: #F3EFE6;
+  --cream: #FAF7F2;
+  --forest: #14332B;
+  --forest-deep: #0B1F1A;
+  --terracotta: #C2593A;
+  --clay-gold: #D9A76A;
+  --font-display: 'Noto Serif Thai', Georgia, serif;
+  --font-serif-num: 'Cormorant Garamond', 'Noto Serif Thai', serif;
+  --font-body: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100dvh; position: relative; overflow-x: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  background: var(--forest-deep); color: var(--travertine);
+  font-family: var(--font-body);
+}
+.hero-bg {
+  position: fixed; inset: 0; z-index: 0;
+  background: url('./assets/images/hero_residence.png') center center / cover no-repeat;
+  filter: blur(8px) saturate(0.88); transform: scale(1.06);
+  opacity: 0.42;
+}
+.hero-scrim {
+  position: fixed; inset: 0; z-index: 1;
+  background: radial-gradient(circle at 50% 25%, rgba(16,42,35,0.72) 0%, rgba(9,24,20,0.92) 82%);
+}
+.portal-wrap {
+  position: relative; z-index: 2;
+  width: min(920px, 100%);
+  display: flex; flex-direction: column; gap: 22px;
+}
+.portal-head {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+}
+.kicker {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.12em; color: var(--clay-gold); text-transform: uppercase;
+}
+h1 {
+  font-family: var(--font-display); font-size: clamp(26px, 4.4vw, 44px);
+  font-weight: 800; color: #FFFFFF; line-height: 1.18; text-wrap: balance;
+}
+.sub-en {
+  font-family: var(--font-serif-num); font-size: clamp(19px, 2.5vw, 26px);
+  font-style: italic; font-weight: 700; color: var(--clay-gold);
+}
+.lead {
+  max-width: 640px; font-size: clamp(14px, 1.8vw, 16.5px); line-height: 1.55;
+  color: #E5DFD3; text-wrap: pretty; word-break: keep-all;
+}
+
+.cards-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+}
+.portal-card {
+  position: relative; text-decoration: none; color: inherit;
+  background: rgba(14, 38, 32, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(217, 167, 106, 0.45); border-top: 5px solid var(--clay-gold);
+  border-radius: 16px; padding: 24px 24px 22px 24px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.48);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 200ms ease;
+}
+.portal-card.card-3d { border-top-color: var(--terracotta); }
+.portal-card:hover {
+  transform: translateY(-4px); border-color: var(--clay-gold);
+  box-shadow: 0 28px 66px rgba(0, 0, 0, 0.6);
+}
+.card-tag {
+  display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+  color: var(--clay-gold); background: rgba(217,167,106,0.14);
+  border: 1px solid rgba(217,167,106,0.38); border-radius: 999px; padding: 4px 11px;
+}
+.card-title {
+  font-family: var(--font-display); font-size: clamp(20px, 2.3vw, 25px);
+  font-weight: 800; color: #FFFFFF; line-height: 1.25; margin-top: 10px;
+}
+.card-desc {
+  font-size: 14px; color: #DDD6C8; line-height: 1.52; margin-top: 6px;
+  text-wrap: pretty; word-break: keep-all;
+}
+.card-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 16px; border-radius: 10px; font-size: 15px; font-weight: 800;
+  width: 100%;
+}
+.cta-slides { background: linear-gradient(135deg, #D9A76A, #C28A48); color: #0B1F1A; }
+.cta-3d { background: var(--terracotta); color: #FFFFFF; }
+
+.portal-foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  background: rgba(11, 31, 26, 0.82); backdrop-filter: blur(12px);
+  border: 1px solid rgba(217, 167, 106, 0.3); border-radius: 12px;
+  padding: 12px 18px; font-size: 13.5px;
+}
+.foot-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.foot-btn {
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+  padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 700;
+  background: rgba(255,255,255,0.08); color: #FAF7F2;
+  border: 1px solid rgba(217,167,106,0.38);
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.foot-btn:hover { background: rgba(217,167,106,0.22); border-color: var(--clay-gold); }
+
+@media (max-width: 720px) {
+  .cards-grid { grid-template-columns: 1fr; gap: 14px; }
+  .portal-card { padding: 18px 18px; }
+  .portal-foot { flex-direction: column; align-items: stretch; text-align: center; }
+  .foot-links { justify-content: center; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .portal-wrap { gap: 12px; }
+  .portal-head { gap: 4px; }
+  .lead { display: none; }
+  .portal-card { padding: 14px 16px; gap: 10px; }
+}
 </style>
 </head>
 <body>
-  <main class="card">
-    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <circle cx="32" cy="32" r="30" stroke="#D9A76A" stroke-width="2.4" fill="#0B1F1A"/>
-      <path d="M16 32L32 17L48 32" stroke="#F3EFE6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M21 30V45H43V30" stroke="#D9A76A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="32" cy="36" r="5" fill="#C2593A"/>
-    </svg>
-    <h1>อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น</h1>
-    <p>กำลังเปิดโมเดลอาคาร 3 มิติสำหรับมือถือ (30 เตียง · 16 Focus Zones · ไฟกลางคืน 8 โซน)</p>
-    <div class="btns">
-      <a class="btn primary" href="./aunjai_mobile_3d.html">เปิดอาคาร 3 มิติ (โหมดมือถือ / แท็บเล็ต)</a>
-      <a class="btn secondary" href="./aunjai_presentation.html">เปิดสไลด์นำเสนอ 15 หน้า (โหมดคอมพิวเตอร์)</a>
-    </div>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <main class="portal-wrap">
+    <header class="portal-head">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" stroke="#D9A76A" stroke-width="2.4" fill="rgba(11,31,26,0.75)"/>
+        <path d="M16 32L32 17L48 32" stroke="#F3EFE6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 30V45H43V30" stroke="#D9A76A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M32 39.5C32 39.5 26 35.8 26 31.6C26 29.6 27.5 28.2 29.2 28.2C30.5 28.2 31.5 29 32 29.9C32.5 29 33.5 28.2 34.8 28.2C36.5 28.2 38 29.6 38 31.6C38 35.8 32 39.5 32 39.5Z" fill="#C2593A"/>
+      </svg>
+      <div class="kicker">HS 001-004 SMART CITIZEN · INVESTMENT PROPOSAL · 15 ธันวาคม 2569</div>
+      <h1>อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น</h1>
+      <div class="sub-en">AunJai Wellness Residence Khon Kaen</div>
+      <p class="lead">
+        โครงการที่พักผู้สูงอายุเชิงป้องกัน 30 เตียง + 6 Day-Care ริมบึงแก่นนคร (CAPEX 7.755 ลบ. · ROI 15.97% · คืนทุน 3.41 ปี)
+        เลือกเปิดสไลด์นำเสนอ 15 หน้า หรือสำรวจอาคาร 3 มิติที่มีชีวิตได้ทันทีบนทุกอุปกรณ์
+      </p>
+    </header>
+
+    <section class="cards-grid" aria-label="เลือกโหมดการรับชมโครงการ">
+      <a class="portal-card" href="./aunjai_presentation.html">
+        <div>
+          <span class="card-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>
+            15 SLIDES · INVESTMENT DECK
+          </span>
+          <h2 class="card-title">เปิดสไลด์นำเสนอ 15 หน้า</h2>
+          <p class="card-desc">
+            ครบทุกเกณฑ์ประเมิน: BMC 9 ช่องคลิกซูมได้, แผนที่ดาวเทียมขอนแก่นเส้นทาง OSRM จริง, แปลน 2D เชื่อม 3D 1:1, ตัวจำลอง What-If ภาษี SME และ QR มือถือ
+          </p>
+        </div>
+        <span class="card-cta cta-slides">เปิดสไลด์นำเสนอ (รองรับคอม / แท็บเล็ต / ปัดนิ้วมือถือ) →</span>
+      </a>
+
+      <a class="portal-card card-3d" href="./aunjai_mobile_3d.html">
+        <div>
+          <span class="card-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            INTERACTIVE 3D · 16 FOCUS ZONES
+          </span>
+          <h2 class="card-title">สำรวจอาคาร 3 มิติที่มีชีวิต</h2>
+          <p class="card-desc">
+            หมุนชมอาคาร 2 ชั้น 30 เตียง + โรงจอดรถ UD &amp; ไม้กั้นอัตโนมัติ · 34 NPCs ทำงานจริง · 6 กลุ่มสัตว์บำบัด (สุนัข แมว ปลาคาร์ป เป็ด ผีเสื้อ นก) · แสงไฟกลางคืน 8 โซน
+          </p>
+        </div>
+        <span class="card-cta cta-3d">เข้าชมโมเดล 3 มิติ (มือถือ / แท็บเล็ต / คอม) →</span>
+      </a>
+    </section>
+
+    <footer class="portal-foot">
+      <div style="color:#CFC7BA;font-weight:600;">
+        เอกสารประกอบการประเมิน &amp; ทางลัดสำหรับอาจารย์และกรรมการ
+      </div>
+      <div class="foot-links">
+        <a class="foot-btn" href="./deliverables/KhonKaen_Wellness_Financial_Model.xlsx" download>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          ดาวน์โหลด Excel การเงิน (385 สูตร)
+        </a>
+        <a class="foot-btn" href="./aunjai_mobile_3d.html?mood=night">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          เปิดอาคาร 3D โหมดไฟกลางคืน
+        </a>
+      </div>
+    </footer>
   </main>
 </body>
 </html>
