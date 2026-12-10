@@ -404,16 +404,19 @@ html = f'''<!DOCTYPE html>
   --font-serif-num: 'Cormorant Garamond', 'Noto Serif Thai', serif;
   --font-body: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  /* Transitions.dev 5-Dimension Motion Token Scale */
+  /* Choreographed Architectural Luxury Motion Token Scale (Zero ease-in!) */
   --duration-stagger: 40ms;
-  --duration-micro: 80ms;
-  --duration-quick: 150ms;
-  --duration-fast: 250ms;
-  --duration-medium: 350ms;
-  --duration-slow: 400ms;
+  --duration-micro: 90ms;
+  --duration-quick: 170ms;
+  --duration-fast: 260ms;
+  --duration-medium: 420ms;
+  --duration-slow: 560ms;
+  --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring-ui: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-exit-crisp: cubic-bezier(0.4, 0, 1, 1);
+  --ease-exit-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-exit-crisp: cubic-bezier(0.32, 0.72, 0, 1);
 }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 html, body {{
@@ -451,45 +454,60 @@ html, body {{
   transition: width var(--duration-slow) var(--ease-out-expo);
 }}
 
-/* Directional Cinematic Slide Transition */
+/* Architectural Depth Flow Slide Transition (Smooth Glide In + Depth Recession Out · Zero ease-in!) */
 .slide {{
   position: absolute; inset: 0; width: 1920px; height: 1080px;
   background: var(--travertine);
   padding: 40px 68px 54px 68px;
   display: flex; flex-direction: column;
-  opacity: 0; pointer-events: none; visibility: hidden;
-  transform: translate3d(42px, 0, 0) scale(0.992);
+  opacity: 0; pointer-events: none; visibility: hidden; z-index: 1;
+  transform: translate3d(7.5%, 0, 0) scale(0.988);
+  filter: brightness(1);
   transition:
-    opacity var(--duration-slow) var(--ease-out-expo),
-    transform var(--duration-slow) var(--ease-out-expo),
+    opacity var(--duration-slow) var(--ease-flow),
+    transform var(--duration-slow) var(--ease-flow),
+    filter var(--duration-medium) var(--ease-exit-smooth),
     visibility 0s linear var(--duration-slow);
   will-change: transform, opacity;
 }}
 .slide.dir-prev {{
-  transform: translate3d(-42px, 0, 0) scale(0.992);
+  transform: translate3d(-7.5%, 0, 0) scale(0.988);
+  transition: none;
+}}
+.slide.dir-next {{
+  transform: translate3d(7.5%, 0, 0) scale(0.988);
+  transition: none;
 }}
 .slide.slide-exit-next {{
-  transform: translate3d(-34px, 0, 0) scale(0.994);
-  opacity: 0;
+  z-index: 2; visibility: visible; pointer-events: none;
+  transform: translate3d(-4.2%, 0, 0) scale(0.968);
+  opacity: 0; filter: brightness(0.90);
   transition:
-    opacity var(--duration-fast) var(--ease-exit-crisp),
-    transform var(--duration-fast) var(--ease-exit-crisp),
-    visibility 0s linear var(--duration-fast);
+    opacity var(--duration-medium) var(--ease-exit-smooth),
+    transform var(--duration-medium) var(--ease-exit-smooth),
+    filter var(--duration-medium) var(--ease-exit-smooth),
+    visibility 0s linear var(--duration-medium);
 }}
 .slide.slide-exit-prev {{
-  transform: translate3d(34px, 0, 0) scale(0.994);
-  opacity: 0;
+  z-index: 2; visibility: visible; pointer-events: none;
+  transform: translate3d(4.2%, 0, 0) scale(0.968);
+  opacity: 0; filter: brightness(0.90);
   transition:
-    opacity var(--duration-fast) var(--ease-exit-crisp),
-    transform var(--duration-fast) var(--ease-exit-crisp),
-    visibility 0s linear var(--duration-fast);
+    opacity var(--duration-medium) var(--ease-exit-smooth),
+    transform var(--duration-medium) var(--ease-exit-smooth),
+    filter var(--duration-medium) var(--ease-exit-smooth),
+    visibility 0s linear var(--duration-medium);
 }}
 .slide.active {{
+  z-index: 3;
   opacity: 1; pointer-events: auto; visibility: visible;
   transform: translate3d(0, 0, 0) scale(1);
+  filter: brightness(1);
+  box-shadow: -18px 0 48px rgba(8, 22, 18, 0.22);
   transition:
-    opacity var(--duration-slow) var(--ease-out-expo),
-    transform var(--duration-slow) var(--ease-out-expo),
+    opacity var(--duration-slow) var(--ease-flow),
+    transform var(--duration-slow) var(--ease-flow),
+    filter var(--duration-slow) var(--ease-flow),
     visibility 0s linear 0s;
 }}
 .slide.full-bleed {{ padding: 0; }}
@@ -544,14 +562,16 @@ h2.mag-title {{
   border-radius: 6px; padding: 18px 22px;
   display: flex; flex-direction: column;
   box-shadow: 0 4px 16px rgba(20, 51, 43, 0.04);
-  transition: transform var(--duration-fast) var(--ease-spring-ui),
-              box-shadow var(--duration-fast) var(--ease-spring-ui),
-              border-color var(--duration-quick) ease;
+  transition: transform var(--duration-fast) var(--ease-flow),
+              box-shadow var(--duration-fast) var(--ease-flow),
+              border-color var(--duration-quick) var(--ease-flow);
 }}
-.exhibit-card.lift-card:hover {{
-  transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(20, 51, 43, 0.11);
-  border-color: rgba(20, 51, 43, 0.45);
+@media (hover: hover) and (pointer: fine) {{
+  .exhibit-card.lift-card:hover {{
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 14px 32px rgba(20, 51, 43, 0.12);
+    border-color: rgba(20, 51, 43, 0.45);
+  }}
 }}
 .exhibit-head {{
   display: flex; justify-content: space-between; align-items: center;
@@ -622,10 +642,10 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 /* Slide 10 Interactive SVG Click-to-3D Zones & Floating Tooltip */
 .svg-jump-zone {{ cursor: pointer; transition: opacity var(--duration-quick) ease, filter var(--duration-quick) ease; }}
 .svg-jump-zone:hover {{ filter: drop-shadow(0 0 8px rgba(217,167,106,0.96)); opacity: 0.95; }}
-.plan-tab-pane {{ animation: planTabReveal var(--duration-fast) var(--ease-out-expo) both; }}
+.plan-tab-pane {{ animation: planTabReveal 340ms var(--ease-flow) backwards; }}
 @keyframes planTabReveal {{
-  0% {{ opacity: 0; transform: scale(0.985) translateY(6px); }}
-  100% {{ opacity: 1; transform: scale(1) translateY(0); }}
+  0% {{ opacity: 0; transform: scale(0.986) translate3d(0, 10px, 0); clip-path: inset(0 0 12% 0); }}
+  100% {{ opacity: 1; transform: scale(1) translate3d(0, 0, 0); clip-path: inset(0 0 0 0); }}
 }}
 #plan-hover-tip {{
   position: absolute; left: 20px; bottom: 18px; z-index: 30; pointer-events: none;
@@ -679,9 +699,11 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 }}
 .zone-focus-btn.zone-hidden {{ display: none !important; }}
 .zone-focus-btn:active {{ transform: scale(0.97); }}
-.zone-focus-btn:hover {{
-  background: rgba(217,167,106,0.18); border-color: var(--clay-gold);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {{
+  .zone-focus-btn:hover {{
+    background: rgba(217,167,106,0.18); border-color: var(--clay-gold);
+    transform: translate3d(0, -1px, 0);
+  }}
 }}
 .zone-focus-btn.active {{
   background: rgba(194,89,58,0.42); border-color: var(--clay-gold);
@@ -783,11 +805,15 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 .bmc-cell {{
   background: var(--cream-card); border: 1.5px solid var(--hairline); border-top: 4px solid var(--forest);
   border-radius: 5px; padding: 12px 15px; display: flex; flex-direction: column; gap: 6px;
-  cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease;
+  cursor: pointer;
+  transition: transform 220ms var(--ease-flow), box-shadow 220ms var(--ease-flow), border-color 180ms var(--ease-flow);
 }}
-.bmc-cell:hover {{
-  transform: translateY(-2px); box-shadow: 0 8px 22px rgba(20,51,43,0.14);
-  border-color: var(--forest);
+.bmc-cell:active {{ transform: scale(0.985); }}
+@media (hover: hover) and (pointer: fine) {{
+  .bmc-cell:hover {{
+    transform: translate3d(0, -3px, 0); box-shadow: 0 12px 28px rgba(20,51,43,0.16);
+    border-color: var(--forest);
+  }}
 }}
 .bmc-cell.terra-top {{ border-top-color: var(--terracotta); background: #FFFBF7; }}
 .bmc-cell.dark-accent {{ background: var(--forest); color: var(--travertine); border-color: var(--forest); border-top: 4px solid var(--clay-gold); }}
@@ -804,30 +830,30 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 .bmc-item {{ margin-bottom: 6px; }}
 .bmc-item:last-child {{ margin-bottom: 0; }}
 
-/* BMC Interactive Lightbox Modal, Slide 13 Q&A What-If Modal & Slide 11 QR Modal (Asymmetric Open 250ms / Close 150ms) */
+/* BMC Interactive Lightbox Modal, Slide 13 Q&A What-If Modal & Slide 11 QR Modal (Asymmetric Open 260ms / Close 170ms · Zero ease-in!) */
 #bmc-modal, #whatif-modal, #qr-modal {{
   position: fixed; inset: 0; z-index: 980; display: flex;
   align-items: center; justify-content: center;
   background: rgba(9, 22, 19, 0.78); backdrop-filter: blur(8px);
   padding: 40px;
   opacity: 0; visibility: hidden; pointer-events: none;
-  transition: opacity var(--duration-quick) var(--ease-exit-crisp), visibility 0s linear var(--duration-quick);
+  transition: opacity var(--duration-quick) var(--ease-exit-smooth), visibility 0s linear var(--duration-quick);
 }}
 #bmc-modal.open, #whatif-modal.open, #qr-modal.open {{
   opacity: 1; visibility: visible; pointer-events: auto;
-  transition: opacity var(--duration-fast) var(--ease-out-expo), visibility 0s linear 0s;
+  transition: opacity var(--duration-fast) var(--ease-flow), visibility 0s linear 0s;
 }}
 #bmc-modal-card, #whatif-modal-card, #qr-modal-card {{
   width: 960px; max-width: 92vw; max-height: 92dvh; overflow-y: auto; background: var(--cream-card);
   border: 2px solid var(--clay-gold); border-top: 8px solid var(--terracotta);
   border-radius: 8px; padding: 24px 32px; color: var(--ink);
   box-shadow: 0 32px 84px rgba(0,0,0,0.6);
-  transform: translateY(16px) scale(0.965);
-  transition: transform var(--duration-quick) var(--ease-exit-crisp);
+  transform: translate3d(0, 18px, 0) scale(0.96);
+  transition: transform var(--duration-quick) var(--ease-exit-smooth), opacity var(--duration-quick) var(--ease-exit-smooth);
 }}
 #bmc-modal.open #bmc-modal-card, #whatif-modal.open #whatif-modal-card, #qr-modal.open #qr-modal-card {{
-  transform: translateY(0) scale(1);
-  transition: transform var(--duration-fast) var(--ease-out-expo);
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform var(--duration-fast) var(--ease-flow), opacity var(--duration-fast) var(--ease-flow);
 }}
 #qr-modal-card {{
   width: 960px; max-width: 94vw; max-height: 92dvh; overflow-y: auto;
@@ -942,8 +968,13 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 .wi-preset-btn {{
   border: 1.5px solid var(--hairline); background: var(--travertine); color: var(--forest);
   border-radius: 999px; padding: 6px 14px; font-family: var(--font-body); font-size: 14.5px; font-weight: 700;
-  cursor: pointer; transition: all var(--duration-quick) ease;
+  cursor: pointer;
+  transition: background-color var(--duration-quick) var(--ease-flow),
+              color var(--duration-quick) var(--ease-flow),
+              border-color var(--duration-quick) var(--ease-flow),
+              transform var(--duration-micro) var(--ease-flow);
 }}
+.wi-preset-btn:active {{ transform: scale(0.96); }}
 .wi-preset-btn:hover, .wi-preset-btn.active {{
   background: var(--forest); color: var(--clay-gold); border-color: var(--forest);
 }}
@@ -990,8 +1021,11 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   background: rgba(11,31,26,0.92); color: var(--travertine);
   border: 1.5px solid rgba(217,167,106,0.55); border-radius: 999px;
   padding: 8px 15px; font-family: var(--font-body); font-size: 15px; font-weight: 700;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.4); transition: all 0.18s;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  transition: background-color 180ms var(--ease-flow), border-color 180ms var(--ease-flow),
+              color 180ms var(--ease-flow), transform 120ms var(--ease-flow);
 }}
+.sat-route-pill:active {{ transform: scale(0.97); }}
 .sat-route-pill:hover, .sat-route-pill.active {{
   background: var(--terracotta); border-color: #FFFFFF; color: #FFFFFF;
 }}
@@ -1044,23 +1078,25 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   overflow: hidden; display: flex; flex-direction: column;
   border-bottom: 5px solid var(--terracotta);
   box-shadow: 0 10px 28px rgba(28,25,23,0.06);
-  transition: transform var(--duration-fast) var(--ease-spring-ui),
-              box-shadow var(--duration-fast) var(--ease-spring-ui),
-              border-color var(--duration-quick) ease;
-}}
-.member-v-card:hover {{
-  transform: translateY(-5px);
-  box-shadow: 0 20px 44px rgba(20, 51, 43, 0.16);
-  border-color: var(--clay-gold);
+  transition: transform var(--duration-fast) var(--ease-flow),
+              box-shadow var(--duration-fast) var(--ease-flow),
+              border-color var(--duration-quick) var(--ease-flow);
 }}
 .member-photo-box {{
   position: relative; flex: 1 1 auto; min-height: 0; background: var(--travertine-deep); overflow: hidden;
 }}
 .member-photo-box img {{
   width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block;
-  transition: transform var(--duration-slow) var(--ease-out-expo);
+  transition: transform 420ms var(--ease-flow);
 }}
-.member-v-card:hover .member-photo-box img {{ transform: scale(1.038); }}
+@media (hover: hover) and (pointer: fine) {{
+  .member-v-card:hover {{
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 22px 48px rgba(20, 51, 43, 0.18);
+    border-color: var(--clay-gold);
+  }}
+  .member-v-card:hover .member-photo-box img {{ transform: scale(1.045); }}
+}}
 .member-stamp {{
   position: absolute; top: 14px; left: 14px;
   background: rgba(20, 51, 43, 0.92); backdrop-filter: blur(6px);
@@ -1080,50 +1116,94 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 .member-email {{ font-family: var(--font-mono); font-size: 12.8px; color: var(--muted); word-break: break-all; }}
 
 /* =========================================================================
-   SHOWREEL + KEYNOTE MOTION CHOREOGRAPHY ENGINE (Transitions.dev Compliant)
+   CHOREOGRAPHED ARCHITECTURAL LUXURY MOTION ENGINE
+   (animate + impeccable-animate + choreograph · Non-Uniform Shrinking Wave)
 ========================================================================== */
 .count-val {{ font-variant-numeric: lining-nums; display: inline; }}
 
-/* Universal Stagger Entrance Primitives */
+/* Lead Beat: Headline Clip-Path Baseline Reveal (Negative top/bottom margin protects Thai tone marks!) */
+@keyframes kickerGlide {{
+  0% {{ opacity: 0; transform: translate3d(0, 10px, 0); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
+}}
+@keyframes titleBaselineReveal {{
+  0% {{ opacity: 0.01; transform: translate3d(0, 22px, 0); clip-path: inset(-10% -6% 105% -6%); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0); clip-path: inset(-28% -6% -24% -6%); }}
+}}
+.slide.active .mag-kicker {{
+  animation: kickerGlide 400ms var(--ease-flow) 25ms backwards;
+}}
+.slide.active h2.mag-title,
+.slide.active h1.mag-h1 {{
+  animation: titleBaselineReveal 560ms var(--ease-out-expo) 40ms backwards;
+}}
+
+/* Organic Flowing Wave Primitives (Driven by JS exponential shrinking delay var(--d)) */
 @keyframes srRise {{
-  0% {{ opacity: 0; transform: translate3d(0, 22px, 0); }}
+  0% {{ opacity: 0; transform: translate3d(0, 24px, 0); }}
   100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
 }}
 @keyframes srLeft {{
-  0% {{ opacity: 0; transform: translate3d(-28px, 0, 0); }}
+  0% {{ opacity: 0; transform: translate3d(-32px, 0, 0); }}
   100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
 }}
 @keyframes srRight {{
-  0% {{ opacity: 0; transform: translate3d(28px, 0, 0); }}
+  0% {{ opacity: 0; transform: translate3d(32px, 0, 0); }}
   100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
 }}
 @keyframes srPop {{
-  0% {{ opacity: 0; transform: scale(0.93) translate3d(0, 12px, 0); }}
+  0% {{ opacity: 0; transform: scale(0.94) translate3d(0, 14px, 0); }}
   100% {{ opacity: 1; transform: scale(1) translate3d(0, 0, 0); }}
 }}
+@keyframes srCurtain {{
+  0% {{ opacity: 0.01; clip-path: inset(100% 0 0 0); transform: scale(1.045); }}
+  100% {{ opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1); }}
+}}
+@keyframes towsTL {{
+  0% {{ opacity: 0; transform: translate3d(-22px, -16px, 0) scale(0.96); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); }}
+}}
+@keyframes towsTR {{
+  0% {{ opacity: 0; transform: translate3d(22px, -16px, 0) scale(0.96); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); }}
+}}
+@keyframes towsBL {{
+  0% {{ opacity: 0; transform: translate3d(-22px, 16px, 0) scale(0.96); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); }}
+}}
+@keyframes towsBR {{
+  0% {{ opacity: 0; transform: translate3d(22px, 16px, 0) scale(0.96); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); }}
+}}
 @keyframes ruleExpandX {{
-  0% {{ transform: scaleX(0); opacity: 0.4; }}
+  0% {{ transform: scaleX(0); opacity: 0.35; }}
   100% {{ transform: scaleX(1); opacity: 1; }}
 }}
-@keyframes focalPop {{
-  0% {{ opacity: 0; transform: translate3d(0, 14px, 0); }}
+@keyframes focalGalleryGlide {{
+  0% {{ opacity: 0; transform: translate3d(26px, 0, 0); }}
   100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
 }}
-.slide.active .focal-pop {{ animation: focalPop 0.44s var(--ease-out-expo) calc(var(--i, 0) * 45ms + 50ms) backwards; }}
-.slide.active [data-anim="rise"] {{ animation: srRise 0.46s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 40ms) backwards; }}
-.slide.active [data-anim="left"] {{ animation: srLeft 0.48s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 40ms) backwards; }}
-.slide.active [data-anim="right"] {{ animation: srRight 0.48s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 40ms) backwards; }}
-.slide.active [data-anim="pop"] {{ animation: srPop 0.42s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 50ms) backwards; }}
-.slide.active .mag-rule::before {{ transform-origin: left center; animation: ruleExpandX 0.50s var(--ease-out-expo) 40ms backwards; }}
-.slide.active .mag-rule::after {{ transform-origin: left center; animation: ruleExpandX 0.58s var(--ease-out-expo) 90ms backwards; }}
+.slide.active .focal-pop {{ animation: focalGalleryGlide 520ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 80ms)) backwards; }}
+.slide.active [data-anim="rise"] {{ animation: srRise 500ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 70ms)) backwards; }}
+.slide.active [data-anim="left"] {{ animation: srLeft 520ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 70ms)) backwards; }}
+.slide.active [data-anim="right"] {{ animation: srRight 520ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 70ms)) backwards; }}
+.slide.active [data-anim="pop"] {{ animation: srPop 480ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 75ms)) backwards; }}
+.slide.active [data-anim="curtain"] {{ animation: srCurtain 640ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 40ms + 110ms)) backwards; }}
+.slide.active [data-anim="tows-tl"] {{ animation: towsTL 540ms var(--ease-flow) var(--d, 80ms) backwards; }}
+.slide.active [data-anim="tows-tr"] {{ animation: towsTR 540ms var(--ease-flow) var(--d, 155ms) backwards; }}
+.slide.active [data-anim="tows-bl"] {{ animation: towsBL 540ms var(--ease-flow) var(--d, 155ms) backwards; }}
+.slide.active [data-anim="tows-br"] {{ animation: towsBR 540ms var(--ease-flow) var(--d, 225ms) backwards; }}
+.slide.active .mag-rule::before {{ transform-origin: left center; animation: ruleExpandX 480ms var(--ease-out-expo) 60ms backwards; }}
+.slide.active .mag-rule::after {{ transform-origin: left center; animation: ruleExpandX 580ms var(--ease-out-expo) 115ms backwards; }}
 
-/* Slide 01 Signature: Slow Ken Burns + Seal SVG Draw + Gold Shimmer Line */
-@keyframes kenBurnsSlow {{
-  0% {{ transform: scale(1.0) translate3d(0, 0, 0); }}
-  100% {{ transform: scale(1.06) translate3d(-0.8%, -0.5%, 0); }}
+/* Slide 01 Signature: Opening Curtain Drift + Seal SVG Draw + Gold Shimmer Line */
+@keyframes coverCinemaDrift {{
+  0% {{ transform: scale(1.09) translate3d(1.2%, 0, 0); }}
+  6% {{ transform: scale(1.015) translate3d(0, 0, 0); }}
+  100% {{ transform: scale(1.065) translate3d(-0.9%, -0.45%, 0); }}
 }}
 .slide.active .cover-full-bg {{
-  animation: kenBurnsSlow 22s ease-out forwards;
+  animation: coverCinemaDrift 22s var(--ease-flow) forwards;
   will-change: transform;
 }}
 @keyframes sealStrokeDraw {{
@@ -1131,32 +1211,42 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   100% {{ stroke-dashoffset: 0; opacity: 1; }}
 }}
 @keyframes heartPop {{
-  0% {{ opacity: 0; transform: scale(0.4); }}
-  70% {{ opacity: 1; transform: scale(1.14); }}
+  0% {{ opacity: 0; transform: scale(0.52); }}
+  72% {{ opacity: 1; transform: scale(1.12); }}
   100% {{ opacity: 1; transform: scale(1); }}
 }}
 .aunjai-seal-svg .seal-ring,
 .aunjai-seal-svg .seal-roof,
 .aunjai-seal-svg .seal-frame {{ stroke-dasharray: 102; stroke-dashoffset: 102; }}
 .aunjai-seal-svg .seal-heart {{ transform-origin: 32px 34px; opacity: 0; }}
-.slide.active .aunjai-seal-svg .seal-ring {{ animation: sealStrokeDraw 0.72s var(--ease-out-expo) 80ms forwards; }}
-.slide.active .aunjai-seal-svg .seal-roof {{ animation: sealStrokeDraw 0.55s var(--ease-out-expo) 260ms forwards; }}
-.slide.active .aunjai-seal-svg .seal-frame {{ animation: sealStrokeDraw 0.55s var(--ease-out-expo) 380ms forwards; }}
-.slide.active .aunjai-seal-svg .seal-heart {{ animation: heartPop 0.48s var(--ease-spring-ui) 540ms forwards; }}
+.slide.active .aunjai-seal-svg .seal-ring {{ animation: sealStrokeDraw 680ms var(--ease-out-expo) 70ms forwards; }}
+.slide.active .aunjai-seal-svg .seal-roof {{ animation: sealStrokeDraw 520ms var(--ease-out-expo) 230ms forwards; }}
+.slide.active .aunjai-seal-svg .seal-frame {{ animation: sealStrokeDraw 520ms var(--ease-out-expo) 350ms forwards; }}
+.slide.active .aunjai-seal-svg .seal-heart {{ animation: heartPop 440ms var(--ease-flow) 490ms forwards; }}
 
 @keyframes coverBarDraw {{
-  0% {{ transform: scaleX(0); }}
-  100% {{ transform: scaleX(1); }}
+  0% {{ transform: scaleX(0); opacity: 0.4; }}
+  100% {{ transform: scaleX(1); opacity: 1; }}
 }}
-.cover-terra-bar {{ transform-origin: left center; }}
-.slide.active .cover-terra-bar {{ animation: coverBarDraw 0.62s var(--ease-out-expo) 120ms both; }}
+@keyframes goldBarSheen {{
+  0% {{ background-position: -140% 0; }}
+  100% {{ background-position: 240% 0; }}
+}}
+.cover-terra-bar {{
+  transform-origin: left center;
+  background-image: linear-gradient(105deg, var(--terracotta) 0%, var(--terracotta) 38%, #F4CE95 50%, var(--terracotta) 62%, var(--terracotta) 100%) !important;
+  background-size: 240% 100%;
+}}
+.slide.active .cover-terra-bar {{
+  animation: coverBarDraw 580ms var(--ease-out-expo) 90ms backwards, goldBarSheen 3.6s ease-in-out 0.9s infinite;
+}}
 
-/* Slide 03 Signature: White Space Row Subtle Warm Sheen */
+/* Slide 03 Signature: White Space Row Subtle Warm Gold Sweep */
 @keyframes rowHighlightGlow {{
   0%, 100% {{ box-shadow: inset 0 0 0 0 rgba(217, 167, 106, 0); }}
-  50% {{ box-shadow: inset 6px 0 0 0 var(--clay-gold); }}
+  50% {{ box-shadow: inset 7px 0 0 0 var(--clay-gold); }}
 }}
-.slide.active .aunjai-highlight-row {{ animation: rowHighlightGlow 3.2s ease-in-out 0.9s infinite; }}
+.slide.active .aunjai-highlight-row {{ animation: srPop 500ms var(--ease-flow) 260ms backwards, rowHighlightGlow 3.2s ease-in-out 0.95s infinite; }}
 
 /* Slide 04 Signature: Live Zero-Tech Data Flow Pulse Sequence (Zero transform/opacity collision!) */
 @keyframes flowStepPulse {{
@@ -1164,15 +1254,17 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   18%, 36% {{ box-shadow: 0 8px 22px rgba(20, 51, 43, 0.22), 0 0 0 2px rgba(217, 167, 106, 0.55); }}
 }}
 @keyframes flowArrowBob {{
-  0%, 100% {{ transform: translateY(0); opacity: 0.78; }}
-  50% {{ transform: translateY(4px); opacity: 1; }}
+  0%, 100% {{ transform: translate3d(0, 0, 0); opacity: 0.78; }}
+  50% {{ transform: translate3d(0, 4px, 0); opacity: 1; }}
 }}
-.slide.active .flow-step-1 {{ animation: srRise 0.46s var(--ease-out-expo) 100ms backwards, flowStepPulse 4.2s ease-in-out 0.9s infinite; }}
-.slide.active .flow-step-2 {{ animation: srRise 0.46s var(--ease-out-expo) 210ms backwards, flowStepPulse 4.2s ease-in-out 2.3s infinite; }}
-.slide.active .flow-step-3 {{ animation: srRise 0.46s var(--ease-out-expo) 320ms backwards, flowStepPulse 4.2s ease-in-out 3.7s infinite; }}
+.slide.active .flow-step-1 {{ animation: srRise 480ms var(--ease-flow) 110ms backwards, flowStepPulse 4.2s ease-in-out 0.9s infinite; }}
+.slide.active .flow-step-2 {{ animation: srRise 480ms var(--ease-flow) 205ms backwards, flowStepPulse 4.2s ease-in-out 2.3s infinite; }}
+.slide.active .flow-step-3 {{ animation: srRise 480ms var(--ease-flow) 285ms backwards, flowStepPulse 4.2s ease-in-out 3.7s infinite; }}
 .slide.active .flow-arrow-anim {{ animation: flowArrowBob 1.6s ease-in-out infinite; }}
-.photo-zoom-card img {{ transition: transform var(--duration-slow) var(--ease-out-expo); }}
-.photo-zoom-card:hover img {{ transform: scale(1.045); }}
+.photo-zoom-card img {{ transition: transform 420ms var(--ease-flow); }}
+@media (hover: hover) and (pointer: fine) {{
+  .photo-zoom-card:hover img {{ transform: scale(1.045); }}
+}}
 
 /* Slide 07 Signature: Live OSRM Road Dash Flow */
 @keyframes roadDashFlow {{
@@ -1184,7 +1276,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 /* Slide 08 Signature: Vertical Research Flow Arrow Bounce */
 .slide.active .need-arrow {{ animation: flowArrowBob 2.0s ease-in-out infinite; }}
 
-/* Slide 09 Signature: Explorer Trail Draw-In + Interactive Pins + Animated OECD/Kotter Gauges */
+/* Slide 09 Signature: Explorer Trail Draw-In + Centered SVG Pin Pops + Animated OECD/Kotter Gauges */
 @keyframes trailDraw {{
   0% {{ stroke-dashoffset: 102; }}
   100% {{ stroke-dashoffset: 0; }}
@@ -1198,24 +1290,32 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   100% {{ transform: scaleX(1); }}
 }}
 @keyframes breakevenPulse {{
-  0%, 100% {{ transform: scaleY(1); box-shadow: 0 0 0 0 rgba(194,89,58,0.6); }}
-  50% {{ transform: scaleY(1.18); box-shadow: 0 0 10px 2px rgba(194,89,58,0.75); }}
+  0%, 100% {{ transform: scaleY(1); box-shadow: 0 0 0 0 rgba(194,89,58,0.55); }}
+  50% {{ transform: scaleY(1.16); box-shadow: 0 0 10px 2px rgba(194,89,58,0.72); }}
 }}
 .trail-halo-path {{ stroke-dasharray: 102; stroke-dashoffset: 102; }}
-.slide.active .trail-halo-path {{ animation: trailDraw 0.95s var(--ease-out-expo) 100ms forwards; }}
+.slide.active .trail-halo-path {{ animation: trailDraw 920ms var(--ease-out-expo) 80ms forwards; }}
 .slide.active .trail-dash-path {{ animation: trailDashMarch 2.4s linear infinite; }}
-.trail-pin-g {{ cursor: pointer; transition: opacity var(--duration-quick) ease, filter var(--duration-quick) ease; }}
-.trail-pin-g:hover, .trail-pin-g.active-pin {{ filter: drop-shadow(0 6px 14px rgba(194, 89, 58, 0.36)); }}
-.trail-pin-g .pin-ring {{ transition: transform var(--duration-fast) var(--ease-spring-ui); }}
-.trail-pin-g.active-pin .pin-ring, .trail-pin-g:hover .pin-ring {{ transform: scale(1.1); }}
+.trail-pin-g {{
+  cursor: pointer;
+  transform-box: fill-box; transform-origin: center center;
+  transition: opacity var(--duration-quick) var(--ease-flow), filter var(--duration-quick) var(--ease-flow);
+}}
+.trail-pin-g.active-pin {{ filter: drop-shadow(0 6px 14px rgba(194, 89, 58, 0.36)); }}
+.trail-pin-g .pin-ring {{ transition: transform var(--duration-fast) var(--ease-flow); }}
+.trail-pin-g.active-pin .pin-ring {{ transform: scale(1.1); }}
+@media (hover: hover) and (pointer: fine) {{
+  .trail-pin-g:hover {{ filter: drop-shadow(0 6px 14px rgba(194, 89, 58, 0.36)); }}
+  .trail-pin-g:hover .pin-ring {{ transform: scale(1.1); }}
+}}
 #trail-detail-strip {{
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
   background: var(--travertine); border: 1.5px solid var(--hairline); border-left: 5px solid var(--terracotta);
   border-radius: 5px; padding: 6px 14px; margin-top: 2px; font-size: 15.5px; color: var(--ink);
-  transition: border-color var(--duration-quick) ease, background var(--duration-quick) ease;
+  transition: border-color var(--duration-quick) var(--ease-flow), background-color var(--duration-quick) var(--ease-flow);
 }}
 .gauge-fill-anim {{ transform-origin: left center; }}
-.slide.active .gauge-fill-anim {{ animation: gaugeFillX 0.72s var(--ease-out-expo) calc(var(--i, 0) * 70ms + 160ms) backwards; }}
+.slide.active .gauge-fill-anim {{ animation: gaugeFillX 680ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 65ms + 160ms)) backwards; }}
 .slide.active .breakeven-marker {{ animation: breakevenPulse 2.2s ease-in-out 0.8s infinite; }}
 
 /* Slide 13 Signature: Payback SVG Stroke Draw-In + Pulsing Ring */
@@ -1228,40 +1328,54 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   50% {{ transform: scale(1.42); opacity: 0.55; }}
 }}
 @keyframes pbFadeIn {{
-  0% {{ opacity: 0; transform: translateY(8px); }}
-  100% {{ opacity: 1; transform: translateY(0); }}
+  0% {{ opacity: 0; transform: translate3d(0, 8px, 0); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
 }}
 .pb-draw-base {{ stroke-dasharray: 102; stroke-dashoffset: 102; }}
-.slide.active .pb-draw-base {{ animation: pbLineDraw 0.88s var(--ease-out-expo) 90ms forwards; }}
-.slide.active .pb-draw-low {{ animation: pbFadeIn 0.55s var(--ease-out-expo) 240ms backwards; }}
-.slide.active .pb-pos-area {{ animation: pbFadeIn 0.55s ease 420ms backwards; }}
-.slide.active .pb-callout-group {{ animation: pbFadeIn 0.42s var(--ease-out-expo) 420ms backwards; }}
+.slide.active .pb-draw-base {{ animation: pbLineDraw 880ms var(--ease-out-expo) 90ms forwards; }}
+.slide.active .pb-draw-low {{ animation: pbFadeIn 540ms var(--ease-flow) 240ms backwards; }}
+.slide.active .pb-pos-area {{ animation: pbFadeIn 520ms var(--ease-flow) 400ms backwards; }}
+.slide.active .pb-callout-group {{ animation: pbFadeIn 420ms var(--ease-flow) 420ms backwards; }}
 .slide.active .pb-pulse-ring {{ animation: pbHaloPulse 2.2s ease-in-out 0.9s infinite; }}
-#pb-active-ring {{ transition: cx 0.34s var(--ease-out-expo), cy 0.34s var(--ease-out-expo); }}
+#pb-active-ring {{ transition: cx 340ms var(--ease-flow), cy 340ms var(--ease-flow); }}
 
-/* AUTO-HIDE PRESENTER DOCK (Asymmetric Open 250ms / Close 150ms · Zero pointer blocking at rest) */
+/* Slide 15 Signature: Upward Architectural Portrait Curtain Reveal */
+@keyframes portraitCurtain {{
+  0% {{ clip-path: inset(100% 0 0 0); transform: scale(1.07); }}
+  100% {{ clip-path: inset(0 0 0 0); transform: scale(1); }}
+}}
+.slide.active .member-v-card .member-photo-box img {{
+  animation: portraitCurtain 680ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 50ms + 110ms)) backwards;
+}}
+.slide.active .member-v-card .member-stamp {{
+  animation: pbFadeIn 380ms var(--ease-flow) calc(var(--d, 140ms) + 210ms) backwards;
+}}
+
+/* AUTO-HIDE PRESENTER DOCK (Asymmetric Open 260ms / Close 170ms · Zero ease-in!) */
 #presenter-hud {{
   position: fixed; bottom: 8px; left: 50%; z-index: 900;
-  transform: translate(-50%, 84px); opacity: 0; pointer-events: none;
+  transform: translate3d(-50%, 84px, 0); opacity: 0; pointer-events: none;
   display: flex; align-items: center; gap: 6px;
   background: rgba(11, 31, 26, 0.95); backdrop-filter: blur(14px);
   border: 1.5px solid rgba(217,167,106,0.48); border-radius: 999px;
   padding: 5px 14px; color: var(--travertine); box-shadow: 0 14px 36px rgba(0,0,0,0.52);
-  transition: transform var(--duration-quick) var(--ease-exit-crisp), opacity var(--duration-quick) ease;
+  transition: transform var(--duration-quick) var(--ease-exit-smooth), opacity var(--duration-quick) var(--ease-exit-smooth);
 }}
 #presenter-hud.revealed,
 #presenter-hud.pinned {{
-  transform: translate(-50%, 0); opacity: 1; pointer-events: auto;
-  transition: transform var(--duration-fast) var(--ease-out-expo), opacity var(--duration-fast) ease;
+  transform: translate3d(-50%, 0, 0); opacity: 1; pointer-events: auto;
+  transition: transform var(--duration-fast) var(--ease-flow), opacity var(--duration-fast) var(--ease-flow);
 }}
 .hud-btn {{
   display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
   background: transparent; border: none; color: var(--travertine); cursor: pointer;
   padding: 5px 11px; border-radius: 999px; font-family: var(--font-body);
   font-size: 13.5px; font-weight: 600;
-  transition: background var(--duration-quick) ease, transform var(--duration-micro) ease;
+  transition: background-color var(--duration-quick) var(--ease-flow), transform var(--duration-micro) var(--ease-flow);
 }}
-.hud-btn:hover {{ background: rgba(217,167,106,0.22); }}
+@media (hover: hover) and (pointer: fine) {{
+  .hud-btn:hover {{ background: rgba(217,167,106,0.22); }}
+}}
 .hud-btn:active {{ transform: scale(0.96); }}
 .hud-div {{ width: 1px; height: 18px; background: rgba(217,167,106,0.3); }}
 #hud-slide-title {{
@@ -1269,7 +1383,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }}
 
-/* Animated Slide Drawer (Asymmetric Open 250ms / Close 150ms) */
+/* Animated Slide Drawer (Asymmetric Open 260ms / Close 170ms · Zero ease-in!) */
 #slide-drawer {{
   position: fixed; bottom: 62px; left: 50%; z-index: 950;
   width: 880px; max-width: 92vw; background: rgba(11,31,26,0.97); backdrop-filter: blur(14px);
@@ -1277,16 +1391,16 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   padding: 16px 18px 14px 18px; display: flex; flex-direction: column; gap: 12px;
   box-shadow: 0 26px 64px rgba(0,0,0,0.68);
   opacity: 0; visibility: hidden; pointer-events: none;
-  transform: translate(-50%, 16px) scale(0.97);
-  transition: opacity var(--duration-quick) var(--ease-exit-crisp),
-              transform var(--duration-quick) var(--ease-exit-crisp),
+  transform: translate3d(-50%, 16px, 0) scale(0.97);
+  transition: opacity var(--duration-quick) var(--ease-exit-smooth),
+              transform var(--duration-quick) var(--ease-exit-smooth),
               visibility 0s linear var(--duration-quick);
 }}
 #slide-drawer.open {{
   opacity: 1; visibility: visible; pointer-events: auto;
-  transform: translate(-50%, 0) scale(1);
-  transition: opacity var(--duration-fast) var(--ease-out-expo),
-              transform var(--duration-fast) var(--ease-out-expo),
+  transform: translate3d(-50%, 0, 0) scale(1);
+  transition: opacity var(--duration-fast) var(--ease-flow),
+              transform var(--duration-fast) var(--ease-flow),
               visibility 0s linear 0s;
 }}
 #slide-drawer-grid {{
@@ -1296,9 +1410,12 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   text-align: left; background: rgba(255,255,255,0.06); border: 1px solid rgba(217,167,106,0.22);
   border-radius: 5px; padding: 9px 12px; color: var(--travertine); cursor: pointer;
   font-family: var(--font-body); font-size: 14px;
-  transition: background var(--duration-quick) ease, border-color var(--duration-quick) ease, transform var(--duration-micro) ease;
+  transition: background-color var(--duration-quick) var(--ease-flow), border-color var(--duration-quick) var(--ease-flow), transform var(--duration-micro) var(--ease-flow);
 }}
-.drawer-item:hover {{ background: rgba(217,167,106,0.22); border-color: var(--clay-gold); transform: translateY(-1px); }}
+.drawer-item:active {{ transform: scale(0.98); }}
+@media (hover: hover) and (pointer: fine) {{
+  .drawer-item:hover {{ background: rgba(217,167,106,0.22); border-color: var(--clay-gold); transform: translate3d(0, -1px, 0); }}
+}}
 .drawer-item.current {{ background: var(--terracotta); border-color: var(--clay-gold); color: #FFFFFF; font-weight: 700; }}
 .drawer-shortcuts {{
   border-top: 1px solid rgba(217,167,106,0.28); padding-top: 10px;
@@ -1310,16 +1427,33 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   border-radius: 3px; padding: 1px 6px; font-family: var(--font-mono); font-size: 12px; font-weight: 700;
 }}
 
-/* Mandatory Accessibility Guard (Transitions.dev) */
+/* Accessible Gentle Opacity-Only Reduced Motion (No spatial sweeps · Keeps calm state clarity!) */
 @media (prefers-reduced-motion: reduce) {{
   *, *::before, *::after {{
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }}
+  .slide, .slide.dir-prev, .slide.dir-next, .slide.slide-exit-next, .slide.slide-exit-prev, .slide.active {{
+    transform: none !important;
+    filter: none !important;
+    transition: opacity 200ms ease, visibility 0s linear 200ms !important;
+  }}
+  .slide.active {{
+    transition: opacity 200ms ease, visibility 0s linear 0s !important;
+  }}
+  #bmc-modal, #whatif-modal, #qr-modal, #slide-drawer, #presenter-hud {{
+    transition: opacity 180ms ease, visibility 0s linear 180ms !important;
+  }}
+  #bmc-modal.open, #whatif-modal.open, #qr-modal.open, #slide-drawer.open, #presenter-hud.revealed, #presenter-hud.pinned {{
+    transition: opacity 180ms ease, visibility 0s linear 0s !important;
+  }}
+  #bmc-modal-card, #whatif-modal-card, #qr-modal-card {{
+    transform: none !important;
+    transition: opacity 180ms ease !important;
   }}
   .aunjai-seal-svg .seal-ring, .aunjai-seal-svg .seal-roof, .aunjai-seal-svg .seal-frame,
   .trail-halo-path, .pb-draw-base {{ stroke-dashoffset: 0 !important; }}
   .aunjai-seal-svg .seal-heart {{ opacity: 1 !important; }}
+  .cover-full-bg {{ transform: none !important; }}
 }}
 </style>
 </head>
@@ -1527,31 +1661,31 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
               <tr><th>ผู้ให้บริการ</th><th class="num">ราคา/เดือน</th><th>กลุ่มเน้นหลัก</th><th>ช่องว่างที่ "อุ่นใจ" แตกต่าง</th></tr>
             </thead>
             <tbody>
-              <tr data-anim="rise" style="--i:1;">
+              <tr data-anim="left" style="--i:0;">
                 <th>{prov_seal("BS", "#E5E0D5", "#1C1917")} บ้านแสนรัก</th>
                 <td class="num">15,000+</td>
                 <td>ห้องรวม / พึ่งพิง</td>
                 <td>เน้นประหยัด ขาดคลับ Active Senior</td>
               </tr>
-              <tr data-anim="rise" style="--i:2;">
+              <tr data-anim="left" style="--i:1;">
                 <th>{prov_seal("LL", "#E5EDE9", "#14332B")} บ้านลลิสา (บึงฯ)</th>
                 <td class="num">18k–20k+</td>
                 <td>ติดเตียง / พึ่งพิงสูง</td>
                 <td>บรรยากาศเชิงการแพทย์ มากกว่าคลับ</td>
               </tr>
-              <tr data-anim="rise" style="--i:3;">
+              <tr data-anim="left" style="--i:2;">
                 <th>{prov_seal("KH", "#FBF3E4", "#92400E")} ขอนแก่นโฮมแคร์</th>
                 <td class="num">25k–35k</td>
                 <td>ฟื้นฟูหลังผ่าตัด/สโตรก</td>
                 <td>ขาดสวนบำบัด &amp; คลาส Day-Care</td>
               </tr>
-              <tr data-anim="rise" style="--i:4;">
+              <tr data-anim="left" style="--i:3;">
                 <th>{prov_seal("FR", "#F9EAE5", "#9A3F25")} ฝากรัก (VIP)</th>
                 <td class="num">27k–45k</td>
                 <td>รวม 27k / เดี่ยว 45k</td>
                 <td>ห้องเดี่ยวสูงกว่าเรท 34k ของเรา</td>
               </tr>
-              <tr class="aunjai-highlight-row" data-anim="pop" style="--i:6;background:var(--forest);color:var(--travertine);">
+              <tr class="aunjai-highlight-row" style="background:var(--forest);color:var(--travertine);">
                 <th style="color:var(--clay-gold);font-size:20px;">{prov_seal("AJ", "#C2593A", "#FFFFFF")} อุ่นใจ เวลเนส</th>
                 <td class="num" style="color:var(--clay-gold);font-size:20px;">27k–34k</td>
                 <td><b>Active Senior + DC</b></td>
@@ -1628,7 +1762,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 
     <!-- Bottom Triptych (Zero Whitespace in Right Card!) -->
     <div style="flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:22px;min-height:0;">
-      <div class="photo-zoom-card" data-anim="pop" style="--i:5;position:relative;border-radius:6px;overflow:hidden;border:1.5px solid var(--hairline);">
+      <div class="photo-zoom-card" data-anim="curtain" style="--i:2;position:relative;border-radius:6px;overflow:hidden;border:1.5px solid var(--hairline);">
         <img src="./assets/images/wellness_activity.png" alt="กิจกรรมกลุ่ม Active Senior" style="width:100%;height:100%;object-fit:cover;"/>
         <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(11,31,26,0.95),transparent);color:#FFFFFF;padding:34px 20px 16px 20px;display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:19px;font-weight:700;">{icon("trees", 20)} กิจกรรม Preventive Wellness</span>
@@ -1636,7 +1770,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
         </div>
       </div>
 
-      <div class="photo-zoom-card" data-anim="pop" style="--i:7;position:relative;border-radius:6px;overflow:hidden;border:1.5px solid var(--hairline);">
+      <div class="photo-zoom-card" data-anim="curtain" style="--i:3;position:relative;border-radius:6px;overflow:hidden;border:1.5px solid var(--hairline);">
         <img src="./assets/images/caregiver_tablet.png" alt="ผู้ดูแลใช้แท็บเล็ตแทนผู้สูงอายุ" style="width:100%;height:100%;object-fit:cover;"/>
         <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(11,31,26,0.95),transparent);color:#FFFFFF;padding:34px 20px 16px 20px;display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:19px;font-weight:700;">{icon("tablet", 20)} ผู้สูงอายุผ่อนคลาย ไร้ภาระแอป</span>
@@ -1695,7 +1829,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       <div class="mag-rule"></div>
 
       <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px;min-height:0;">
-        <div class="exhibit-card lift-card" data-anim="pop" style="--i:0;background:#E2EFE8;border:2px solid #2A5B49;border-top:7px solid var(--forest);padding:24px 28px;justify-content:space-between;">
+        <div class="exhibit-card lift-card" data-anim="tows-tl" style="--i:0;background:#E2EFE8;border:2px solid #2A5B49;border-top:7px solid var(--forest);padding:24px 28px;justify-content:space-between;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
             <span style="background:var(--forest);color:var(--clay-gold);font-family:var(--font-mono);font-size:22px;font-weight:800;padding:6px 16px;border-radius:4px;">SO · เชิงรุก</span>
             <span style="font-size:17px;font-weight:800;color:var(--forest);">จุดแข็ง + โอกาส</span>
@@ -1706,7 +1840,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
           </div>
         </div>
 
-        <div class="exhibit-card lift-card" data-anim="pop" style="--i:2;background:#FCEAE3;border:2px solid #D97A5C;border-top:7px solid var(--terracotta);padding:24px 28px;justify-content:space-between;">
+        <div class="exhibit-card lift-card" data-anim="tows-tr" style="--i:1;background:#FCEAE3;border:2px solid #D97A5C;border-top:7px solid var(--terracotta);padding:24px 28px;justify-content:space-between;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
             <span style="background:var(--terracotta);color:#FFFFFF;font-family:var(--font-mono);font-size:22px;font-weight:800;padding:6px 16px;border-radius:4px;">WO · ปรับปรุง</span>
             <span style="font-size:17px;font-weight:800;color:var(--terracotta);">แก้จุดอ่อน + โอกาส</span>
@@ -1717,7 +1851,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
           </div>
         </div>
 
-        <div class="exhibit-card lift-card" data-anim="pop" style="--i:4;background:#E6F2EC;border:2px solid #4A856D;border-top:7px solid var(--moss);padding:24px 28px;justify-content:space-between;">
+        <div class="exhibit-card lift-card" data-anim="tows-bl" style="--i:1;background:#E6F2EC;border:2px solid #4A856D;border-top:7px solid var(--moss);padding:24px 28px;justify-content:space-between;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
             <span style="background:var(--moss);color:#FFFFFF;font-family:var(--font-mono);font-size:22px;font-weight:800;padding:6px 16px;border-radius:4px;">ST · ป้องกัน</span>
             <span style="font-size:17px;font-weight:800;color:var(--moss);">จุดแข็ง + อุปสรรค</span>
@@ -1728,7 +1862,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
           </div>
         </div>
 
-        <div class="exhibit-card lift-card" data-anim="pop" style="--i:6;background:#F9E3E1;border:2px solid #B55449;border-top:7px solid #8B2E24;padding:24px 28px;justify-content:space-between;">
+        <div class="exhibit-card lift-card" data-anim="tows-br" style="--i:2;background:#F9E3E1;border:2px solid #B55449;border-top:7px solid #8B2E24;padding:24px 28px;justify-content:space-between;">
           <div style="display:flex;align-items:center;justify-content:space-between;">
             <span style="background:#8B2E24;color:#FFFFFF;font-family:var(--font-mono);font-size:22px;font-weight:800;padding:6px 16px;border-radius:4px;">WT · คุมเสี่ยง</span>
             <span style="font-size:17px;font-weight:800;color:#8B2E24;">ลดจุดอ่อน + อุปสรรค</span>
@@ -1798,7 +1932,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   <div class="mag-rule"></div>
 
   <div class="bmc-grid">
-    <div class="bmc-cell" data-bmc-order="8" data-anim="pop" data-bmc-title="8. พันธมิตรหลัก (Key Partners)" style="--i:7;grid-column:1;grid-row:1 / span 2;">
+    <div class="bmc-cell" data-bmc-order="8" data-anim="pop" data-bmc-title="8. พันธมิตรหลัก (Key Partners)" style="--i:3;grid-column:1;grid-row:1 / span 2;">
       <div class="bmc-head"><span>8. Key Partners</span>{icon("handshake", 20)}</div>
       <div class="bmc-body">
         <div class="bmc-item"><b class="forest-txt">รพ.ส่งต่อฉุกเฉิน 3 แห่ง:</b> รพ.ขอนแก่น (3.5 กม. / 10–15 น.), รพ.กรุงเทพขอนแก่น (5.7 กม.), รพ.ศรีนครินทร์ มข. (7.1 กม.) ทำ MOU ส่งต่อด่วน</div>
@@ -1808,7 +1942,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </div>
 
-    <div class="bmc-cell" data-bmc-order="7" data-anim="pop" data-bmc-title="7. กิจกรรมหลัก (Key Activities)" style="--i:6;grid-column:2;grid-row:1;">
+    <div class="bmc-cell" data-bmc-order="7" data-anim="pop" data-bmc-title="7. กิจกรรมหลัก (Key Activities)" style="--i:1;grid-column:2;grid-row:1;">
       <div class="bmc-head"><span>7. Key Activities</span>{icon("heart_pulse", 20)}</div>
       <div class="bmc-body">
         <div class="bmc-item"><b class="forest-txt">Wellness 4 ด้าน (&ge;5 วัน/สัปดาห์):</b> กายภาพฝึกทรงตัว, เกมฝึกสมอง, อาหารเฉพาะโรค 3 มื้อ+ว่าง</div>
@@ -1817,7 +1951,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </div>
 
-    <div class="bmc-cell" data-bmc-order="6" data-anim="pop" data-bmc-title="6. ทรัพยากรหลัก (Key Resources)" style="--i:5;grid-column:2;grid-row:2;">
+    <div class="bmc-cell" data-bmc-order="6" data-anim="pop" data-bmc-title="6. ทรัพยากรหลัก (Key Resources)" style="--i:2;grid-column:2;grid-row:2;">
       <div class="bmc-head"><span>6. Key Resources</span>{icon("building", 20)}</div>
       <div class="bmc-body">
         <div class="bmc-item"><b class="forest-txt">อาคารเช่ารีโนเวท:</b> 2 ชั้น 820 ตร.ม. ที่ดิน 220 ตร.ว. (30 เตียง + สวนบำบัด 250 ตร.ม.)</div>
@@ -1826,7 +1960,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </div>
 
-    <div class="bmc-cell terra-top" data-bmc-order="2" data-anim="pop" data-bmc-title="2. คุณค่าที่ส่งมอบ (Value Propositions)" style="--i:1;grid-column:3;grid-row:1 / span 2;">
+    <div class="bmc-cell terra-top" data-bmc-order="2" data-anim="pop" data-bmc-title="2. คุณค่าที่ส่งมอบ (Value Propositions)" style="--i:0;grid-column:3;grid-row:1 / span 2;">
       <div class="bmc-head"><span>2. Value Propositions</span>{icon("award", 20)}</div>
       <div class="bmc-body">
         <div class="bmc-item"><b class="terra">ต่อผู้สูงอายุ (Service User):</b><br/>• บ้านพักรีสอร์ตสงบขอบบึงแก่นนคร <b>ไม่อยู่ปะปนผู้ป่วยติดเตียงหนัก</b><br/>• <b>Zero-Tech 100%:</b> ผู้สูงอายุไม่ต้องกดแอปหรือสแกน QR เอง<br/>• <b>UD เต็มรูปแบบ:</b> ทางเดิน 1.80 ม., ทางลาด 1:12, พื้นกันลื่น R10/R11</div>
@@ -1834,7 +1968,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </div>
 
-    <div class="bmc-cell" data-bmc-order="4" data-anim="pop" data-bmc-title="4. ความสัมพันธ์ลูกค้า (Customer Relationships)" style="--i:3;grid-column:4;grid-row:1;">
+    <div class="bmc-cell" data-bmc-order="4" data-anim="pop" data-bmc-title="4. ความสัมพันธ์ลูกค้า (Customer Relationships)" style="--i:1;grid-column:4;grid-row:1;">
       <div class="bmc-head"><span>4. Relationships</span>{icon("message", 20)}</div>
       <div class="bmc-body">
         <div class="bmc-item"><b class="forest-txt">LINE OA Daily Loop:</b> รายงานสัญญาณชีพ + ภาพกิจกรรม 18:00 น. ทุกวัน</div>
@@ -1852,7 +1986,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </div>
 
-    <div class="bmc-cell dark-accent" data-bmc-order="1" data-anim="pop" data-bmc-title="1. กลุ่มลูกค้าเป้าหมาย (Customer Segments)" style="--i:0;grid-column:5;grid-row:1 / span 2;">
+    <div class="bmc-cell dark-accent" data-bmc-order="1" data-anim="pop" data-bmc-title="1. กลุ่มลูกค้าเป้าหมาย (Customer Segments)" style="--i:3;grid-column:5;grid-row:1 / span 2;">
       <div class="bmc-head"><span>1. Customer Segments</span>{icon("users", 20)}</div>
       <div class="bmc-body">
         <div class="bmc-item"><b class="gold-txt">ผู้ใช้บริการจริง (Service User):</b><br/>ผู้สูงอายุ <b>Active Senior 60+ ปี</b> ในขอนแก่น (ตลาดจังหวัด 395,680 คน) ที่ช่วยตัวเองได้ แต่อยู่บ้านกลางวันลำพัง เสี่ยงหกล้ม ต้องการเพื่อนและกิจกรรมป้องกันเสื่อม</div>
@@ -1860,7 +1994,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </div>
 
-    <div class="bmc-cell" data-bmc-order="9" data-anim="pop" data-bmc-title="9. โครงสร้างต้นทุน (CAPEX & OPEX)" style="--i:8;grid-column:1 / span 2;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div class="bmc-cell" data-bmc-order="9" data-anim="pop" data-bmc-title="9. โครงสร้างต้นทุน (CAPEX & OPEX)" style="--i:4;grid-column:1 / span 2;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
       <div style="border-right:1.5px solid var(--hairline);padding-right:12px;display:flex;flex-direction:column;">
         <div class="bmc-head" style="margin-bottom:4px;"><span>9. CAPEX 7.755 ลบ.</span>{icon("wallet", 18)}</div>
         <div class="bmc-body" style="font-size:15.2px;">
@@ -3285,7 +3419,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </article>
 
-    <article class="member-v-card" data-anim="rise" style="--i:2;">
+    <article class="member-v-card" data-anim="rise" style="--i:1;">
       <div class="member-photo-box">
         <img src="./assets/team/20_hi.jpg" alt="20 ฮาย นายรามณรงค์ชัย จันต๊ะภา"/>
         <span class="member-stamp">02 / #20</span>
@@ -3299,7 +3433,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </article>
 
-    <article class="member-v-card" data-anim="rise" style="--i:4;">
+    <article class="member-v-card" data-anim="rise" style="--i:2;">
       <div class="member-photo-box">
         <img src="./assets/team/24_boat.jpg" alt="24 โบ้ท นายสิทธิเทพ สุธี"/>
         <span class="member-stamp">03 / #24</span>
@@ -3313,7 +3447,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </article>
 
-    <article class="member-v-card" data-anim="rise" style="--i:6;">
+    <article class="member-v-card" data-anim="rise" style="--i:3;">
       <div class="member-photo-box">
         <img src="./assets/team/32_phum.jpg" alt="32 ภูมิ นายกิติภูมิ ชุ่มใจ"/>
         <span class="member-stamp">04 / #32</span>
@@ -3327,7 +3461,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </article>
 
-    <article class="member-v-card" data-anim="rise" style="--i:8;">
+    <article class="member-v-card" data-anim="rise" style="--i:4;">
       <div class="member-photo-box">
         <img src="./assets/team/44_fah.jpg" alt="44 ฟ้า นางสาวศุมินท์ตา บำรุง"/>
         <span class="member-stamp">05 / #44</span>
@@ -3592,14 +3726,32 @@ window.addEventListener('mousemove', (e) => {{
   }}
 }});
 
+const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Choreograph Organic Shrinking Stagger Ladder (Non-Uniform Exponential Wave · Never a metronome!) */
+(function initOrganicStaggerDelays() {{
+  document.querySelectorAll('[data-anim], .focal-pop, .gauge-fill-anim').forEach((el) => {{
+    const raw = getComputedStyle(el).getPropertyValue('--i').trim() || el.style.getPropertyValue('--i').trim() || '0';
+    const idx = Math.max(0, parseFloat(raw) || 0);
+    // Exponentially shrinking intervals: 60ms, 132ms (+72), 184ms (+52), 222ms (+38), 249ms (+27), capped ~310ms
+    const ms = Math.round(60 + 255 * (1 - Math.exp(-0.33 * idx)));
+    el.style.setProperty('--d', `${{ms}}ms`);
+  }});
+}})();
+
 function animateCountElement(el, fromZero = false) {{
   const target = parseFloat(el.dataset.count);
   const decimals = parseInt(el.dataset.decimals || '0', 10);
-  const startVal = fromZero ? 0 : target * 0.68;
-  const dur = fromZero ? 680 : 480;
-  const start = performance.now();
-  if (el._rafId) cancelAnimationFrame(el._rafId);
   const fmtVal = (v) => decimals === 0 ? Math.round(v).toLocaleString('en-US') : v.toLocaleString('en-US', {{ minimumFractionDigits: decimals, maximumFractionDigits: decimals }});
+  if (el._rafId) cancelAnimationFrame(el._rafId);
+  if (prefersReducedMotion()) {{
+    el.textContent = fmtVal(target);
+    el._rafId = 0;
+    return;
+  }}
+  const startVal = fromZero ? 0 : target * 0.68;
+  const dur = fromZero ? 680 : 520;
+  const start = performance.now();
   function step(now) {{
     const t = Math.min((now - start) / dur, 1);
     const eased = 1 - Math.pow(1 - t, 3);
@@ -3620,25 +3772,48 @@ function replaySlideMotion(slideEl) {{
   void slideEl.offsetWidth;
   slideEl.classList.add('active');
   runSlideCounters(slideEl, true);
+  if (slideEl.dataset.slide === '11' && window.__play3DEstablishingSweep) window.__play3DEstablishingSweep(true);
   if (slideEl.dataset.slide === '13' && window.__playOdometer) window.__playOdometer();
 }}
 
+let slideExitCleanupTimer = null;
 function goToSlide(idx, skipPersist = false) {{
   const nextIdx = (idx + slides.length) % slides.length;
   const prevSlide = slides[currentIdx];
   const nextSlide = slides[nextIdx];
+  if (prevSlide === nextSlide && nextSlide.classList.contains('active')) return;
   const goingBack = (nextIdx < currentIdx && !(currentIdx === slides.length - 1 && nextIdx === 0))
                  || (currentIdx === 0 && nextIdx === slides.length - 1);
 
-  slides.forEach((s) => s.classList.remove('slide-exit-next', 'slide-exit-prev', 'dir-prev'));
+  if (slideExitCleanupTimer) {{
+    clearTimeout(slideExitCleanupTimer);
+    slideExitCleanupTimer = null;
+  }}
+
+  // Interrupt cleanly: clear stale exit/direction classes from all other slides immediately
+  slides.forEach((s) => {{
+    if (s !== prevSlide && s !== nextSlide) {{
+      s.classList.remove('active', 'slide-exit-next', 'slide-exit-prev', 'dir-prev', 'dir-next');
+    }}
+  }});
+
   if (prevSlide && prevSlide !== nextSlide) {{
-    prevSlide.classList.remove('active');
+    prevSlide.classList.remove('active', 'dir-prev', 'dir-next', 'slide-exit-next', 'slide-exit-prev');
     prevSlide.classList.add(goingBack ? 'slide-exit-prev' : 'slide-exit-next');
   }}
-  if (goingBack && nextSlide !== prevSlide) nextSlide.classList.add('dir-prev');
+
+  nextSlide.classList.remove('slide-exit-next', 'slide-exit-prev', 'dir-prev', 'dir-next');
+  nextSlide.classList.add(goingBack ? 'dir-prev' : 'dir-next');
   void nextSlide.offsetWidth;
+  nextSlide.classList.remove('dir-prev', 'dir-next');
   nextSlide.classList.add('active');
-  nextSlide.classList.remove('dir-prev');
+
+  slideExitCleanupTimer = setTimeout(() => {{
+    slides.forEach((s) => {{
+      if (s !== slides[currentIdx]) s.classList.remove('slide-exit-next', 'slide-exit-prev', 'dir-prev', 'dir-next');
+    }});
+    slideExitCleanupTimer = null;
+  }}, 460);
 
   currentIdx = nextIdx;
   const numStr = String(currentIdx + 1).padStart(2, '0');
@@ -3656,6 +3831,7 @@ function goToSlide(idx, skipPersist = false) {{
   const isSlide11 = nextSlide.dataset.slide === '11';
   if (isSlide11 && window.__ensureSculta3D) window.__ensureSculta3D();
   if (window.__setSculta3DActive) window.__setSculta3DActive(isSlide11);
+  if (isSlide11 && window.__play3DEstablishingSweep) window.__play3DEstablishingSweep(false);
   if (nextSlide.dataset.slide === '13' && window.__playOdometer) window.__playOdometer();
 }}
 
@@ -4306,16 +4482,22 @@ let curBaseNum = 4386604;
 let curLowNum = -4479688;
 
 function animateTextMoney(el, fromVal, toVal, dur = 460) {{
+  if (el._moneyRaf) cancelAnimationFrame(el._moneyRaf);
+  const fmt = (v) => `${{v > 0 ? '+' : ''}}${{Math.round(v).toLocaleString('en-US')}} บ.`;
+  if (prefersReducedMotion()) {{
+    el.textContent = fmt(toVal);
+    el._moneyRaf = 0;
+    return;
+  }}
   const start = performance.now();
   function frame(now) {{
     const t = Math.min((now - start) / dur, 1);
     const e = 1 - Math.pow(1 - t, 3);
-    const val = Math.round(fromVal + (toVal - fromVal) * e);
-    const sign = val > 0 ? '+' : '';
-    el.textContent = `${{sign}}${{val.toLocaleString('en-US')}} บ.`;
-    if (t < 1) requestAnimationFrame(frame);
+    el.textContent = fmt(fromVal + (toVal - fromVal) * e);
+    if (t < 1) el._moneyRaf = requestAnimationFrame(frame);
+    else {{ el.textContent = fmt(toVal); el._moneyRaf = 0; }}
   }}
-  requestAnimationFrame(frame);
+  el._moneyRaf = requestAnimationFrame(frame);
 }}
 
 function setOdometerYear(yr) {{
@@ -4344,6 +4526,10 @@ document.querySelectorAll('.yr-btn').forEach(b => {{
 
 window.__playOdometer = function() {{
   if (odoTimer) clearInterval(odoTimer);
+  if (prefersReducedMotion()) {{
+    setOdometerYear(5);
+    return;
+  }}
   let y = 0;
   setOdometerYear(0);
   odoTimer = setInterval(() => {{
@@ -4379,15 +4565,36 @@ import * as THREE from 'three';
 import {{ OrbitControls }} from 'three/addons/controls/OrbitControls.js';
 import {{ GLTFLoader }} from 'three/addons/loaders/GLTFLoader.js';
 import {{ RoomEnvironment }} from 'three/addons/environments/RoomEnvironment.js';
+import {{ EffectComposer }} from 'three/addons/postprocessing/EffectComposer.js';
+import {{ RenderPass }} from 'three/addons/postprocessing/RenderPass.js';
+import {{ UnrealBloomPass }} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {{ OutputPass }} from 'three/addons/postprocessing/OutputPass.js';
 
 {living_world_js}
 
 const IS_MOBILE_3D = !!window.__MOBILE_3D_APP;
+const prefersReducedMotion3D = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 let scultaInit = false;
 let scultaActive = true;
 let scultaTickFn = null;
 let scultaRafId = 0;
 let scultaClock = null;
+
+function stepSpringVec3(cur, vel, target, smoothTime, dt) {{
+  const omega = 2.0 / Math.max(0.05, smoothTime);
+  const x = omega * dt;
+  const exp = 1.0 / (1.0 + x + 0.48 * x * x + 0.235 * x * x * x);
+  const dx = cur.x - target.x, dy = cur.y - target.y, dz = cur.z - target.z;
+  const tx = (vel.x + omega * dx) * dt;
+  const ty = (vel.y + omega * dy) * dt;
+  const tz = (vel.z + omega * dz) * dt;
+  vel.x = (vel.x - omega * tx) * exp;
+  vel.y = (vel.y - omega * ty) * exp;
+  vel.z = (vel.z - omega * tz) * exp;
+  cur.x = target.x + (dx + tx) * exp;
+  cur.y = target.y + (dy + ty) * exp;
+  cur.z = target.z + (dz + tz) * exp;
+}}
 
 function is3DViewportActive() {{
   if (IS_MOBILE_3D) return !document.hidden;
@@ -4437,7 +4644,28 @@ window.__ensureSculta3D = async function() {{
     scene.environmentIntensity = 0.26;
 
     const camera = new THREE.PerspectiveCamera(38, 16 / 10, 0.3, 420);
-    camera.position.set(-42, 26, 40);
+    camera.position.set(-52, 30, 48);
+
+    // Selective Sunset/Night UnrealBloomPass Pipeline (Zero Haze in Daytime · Auto-Fallback on Low FPS / Reduced Motion)
+    let composer = null;
+    let bloomPass = null;
+    let bloomAllowed = !prefersReducedMotion3D();
+    try {{
+      const initW = Math.max(64, Math.floor(wrap.clientWidth || 1280));
+      const initH = Math.max(64, Math.floor(wrap.clientHeight || 720));
+      composer = new EffectComposer(renderer);
+      composer.setPixelRatio(renderer.getPixelRatio());
+      composer.setSize(initW, initH);
+      composer.addPass(new RenderPass(scene, camera));
+      bloomPass = new UnrealBloomPass(new THREE.Vector2(initW, initH), 0.32, 0.50, 0.88);
+      composer.addPass(bloomPass);
+      composer.addPass(new OutputPass());
+    }} catch (bloomErr) {{
+      console.warn('Bloom pipeline fallback to direct WebGL render:', bloomErr);
+      composer = null;
+      bloomPass = null;
+      bloomAllowed = false;
+    }}
 
     function resize3D() {{
       const w = Math.floor(wrap.clientWidth || 0);
@@ -4446,6 +4674,11 @@ window.__ensureSculta3D = async function() {{
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
+      if (composer) {{
+        composer.setPixelRatio(renderer.getPixelRatio());
+        composer.setSize(w, h);
+      }}
+      if (bloomPass) bloomPass.setSize(w, h);
     }}
     resize3D();
     const wrapObserver = new ResizeObserver(() => resize3D());
@@ -4463,13 +4696,18 @@ window.__ensureSculta3D = async function() {{
     controls.maxPolarAngle = Math.PI * 0.488;
     controls.minDistance = 6;
     controls.maxDistance = 145;
-    controls.target.set(0, 2.5, 0);
+    controls.target.set(0, 3.2, 0);
 
     let camAnimating = false;
-    let targetCam = new THREE.Vector3(-42, 26, 40);
-    let targetLook = new THREE.Vector3(0, 2.5, 0);
+    let camSmoothTime = 0.28;
+    const targetCam = new THREE.Vector3(-52, 30, 48);
+    const targetLook = new THREE.Vector3(0, 3.2, 0);
+    const camVel = new THREE.Vector3();
+    const lookVel = new THREE.Vector3();
     controls.addEventListener('start', () => {{
       camAnimating = false;
+      camVel.set(0, 0, 0);
+      lookVel.set(0, 0, 0);
       canvas.style.cursor = 'grabbing';
     }});
     controls.addEventListener('end', () => {{
@@ -5363,6 +5601,7 @@ window.__ensureSculta3D = async function() {{
         waterUniforms.uSkyColor.value.setHex(0xd47d5a);
         waterUniforms.uSunDir.value.copy(skyUniforms.uSunDir.value);
         waterUniforms.uSunColor.value.setHex(0xffb35c);
+        if (bloomPass) {{ bloomPass.strength = 0.30; bloomPass.radius = 0.48; bloomPass.threshold = 0.88; }}
       }} else if (mood === 'night') {{
         skyUniforms.topColor.value.setHex(0x07101f);
         skyUniforms.midColor.value.setHex(0x122640);
@@ -5396,6 +5635,7 @@ window.__ensureSculta3D = async function() {{
         waterUniforms.uSkyColor.value.setHex(0x1a3352);
         waterUniforms.uSunDir.value.copy(skyUniforms.uSunDir.value);
         waterUniforms.uSunColor.value.setHex(0xcbe2ff);
+        if (bloomPass) {{ bloomPass.strength = 0.42; bloomPass.radius = 0.56; bloomPass.threshold = 0.86; }}
       }} else {{
         skyUniforms.topColor.value.setHex(0x4b92d4);
         skyUniforms.midColor.value.setHex(0xa9d6f5);
@@ -5496,18 +5736,20 @@ window.__ensureSculta3D = async function() {{
         'roof', 'f1_walls', 'f2_walls', 'f1_partitions', 'f2_partitions',
         'garden_sala', 'fountain_pond', 'f1_stairs', 'ext_parking'
       ];
-      const dynamicNodes = ['lift_cab_moving', 'lift_door_', 'f1_walls', 'f2_walls', 'f1_partitions', 'f2_partitions'];
+      const dynamicNodes = ['lift_cab_moving', 'lift_door_', 'lift_shaft_f2', 'roof', 'f2_', 'f1_walls', 'f2_walls', 'f1_partitions', 'f2_partitions'];
+      parts.f2.forEach(o => {{ if (o && o.userData) o.userData.baseY = o.position.y; }});
       root.traverse((obj) => {{
         const n = (obj.name || '').toLowerCase();
         if (n === 'lift_cab_moving') liftCabObj = obj;
         else if (n === 'lift_door_f1_l') doorF1L = obj;
         else if (n === 'lift_door_f1_r') doorF1R = obj;
-        else if (n === 'lift_door_f2_l') {{ doorF2L = obj; parts.f2.push(obj); }}
-        else if (n === 'lift_door_f2_r') {{ doorF2R = obj; parts.f2.push(obj); }}
-        else if (n === 'lift_shaft_f2') parts.f2.push(obj);
+        else if (n === 'lift_door_f2_l') {{ doorF2L = obj; obj.userData.baseY = obj.position.y; parts.f2.push(obj); }}
+        else if (n === 'lift_door_f2_r') {{ doorF2R = obj; obj.userData.baseY = obj.position.y; parts.f2.push(obj); }}
+        else if (n === 'lift_shaft_f2') {{ obj.userData.baseY = obj.position.y; parts.f2.push(obj); }}
         if (!obj.isMesh) return;
         const pName = (obj.parent?.name || '').toLowerCase();
         const key = n + ' ' + pName;
+        obj.userData.baseY = obj.position.y;
         obj.castShadow = shadowSilhouettes.some(k => key.includes(k));
         obj.receiveShadow = true;
         if (!dynamicNodes.some(k => key.includes(k))) {{
@@ -5569,48 +5811,134 @@ window.__ensureSculta3D = async function() {{
         }}
       }});
 
-      function flyCamera(camArr, lookArr) {{
+      const f2WallSet = new Set(parts.f2Walls);
+      const f2InteriorSet = new Set(parts.f2Interior);
+      const f2CutHideSet = new Set(parts.f2CutHide);
+
+      function flyCamera(camArr, lookArr, smoothTime = 0.28) {{
         targetCam.set(...camArr);
         targetLook.set(...lookArr);
+        camSmoothTime = smoothTime;
+        if (prefersReducedMotion3D()) {{
+          camera.position.copy(targetCam);
+          controls.target.copy(targetLook);
+          camVel.set(0, 0, 0);
+          lookVel.set(0, 0, 0);
+          camAnimating = false;
+          controls.update();
+          return;
+        }}
         camAnimating = true;
       }}
 
-      function setLayerState(mode) {{
+      window.__play3DEstablishingSweep = function(force = false) {{
+        if (prefersReducedMotion3D()) return;
+        if (window.__pending3DZone && !force) return;
+        if (!force && currentLayer !== 'exterior') return;
+        camera.position.set(-64, 38, 60);
+        controls.target.set(1.5, 2.2, -1.0);
+        camVel.set(0, 0, 0);
+        lookVel.set(0, 0, 0);
+        controls.update();
+        flyCamera([-52, 30, 48], [0, 3.2, 0], 0.44);
+      }};
+
+      const cutAnim = {{
+        roofLift: 0, roofTarget: 0,
+        f2Lift: 0, f2Target: 0,
+        f1Cut: 0, f1CutTarget: 0,
+        f2Cut: 0, f2CutTarget: 0,
+        xray: 0, xrayTarget: 0,
+        dirty: true
+      }};
+
+      function applyCutawayFrame(dt, immediate = false) {{
+        if (!cutAnim.dirty && !immediate) return;
+        const k = (immediate || prefersReducedMotion3D()) ? 1.0 : (1.0 - Math.exp(-9.5 * dt));
+        cutAnim.roofLift += (cutAnim.roofTarget - cutAnim.roofLift) * k;
+        cutAnim.f2Lift += (cutAnim.f2Target - cutAnim.f2Lift) * k;
+        cutAnim.f1Cut += (cutAnim.f1CutTarget - cutAnim.f1Cut) * k;
+        cutAnim.f2Cut += (cutAnim.f2CutTarget - cutAnim.f2Cut) * k;
+        cutAnim.xray += (cutAnim.xrayTarget - cutAnim.xray) * k;
+
+        const done =
+          Math.abs(cutAnim.roofTarget - cutAnim.roofLift) < 0.002 &&
+          Math.abs(cutAnim.f2Target - cutAnim.f2Lift) < 0.002 &&
+          Math.abs(cutAnim.f1CutTarget - cutAnim.f1Cut) < 0.002 &&
+          Math.abs(cutAnim.f2CutTarget - cutAnim.f2Cut) < 0.002 &&
+          Math.abs(cutAnim.xrayTarget - cutAnim.xray) < 0.002;
+        if (done) {{
+          cutAnim.roofLift = cutAnim.roofTarget;
+          cutAnim.f2Lift = cutAnim.f2Target;
+          cutAnim.f1Cut = cutAnim.f1CutTarget;
+          cutAnim.f2Cut = cutAnim.f2CutTarget;
+          cutAnim.xray = cutAnim.xrayTarget;
+          cutAnim.dirty = false;
+        }}
+
+        const roofLiftY = (cutAnim.roofLift * cutAnim.roofLift) * 4.4;
+        const roofVisible = cutAnim.roofLift < 0.94;
+        parts.roof.forEach(m => {{
+          m.visible = roofVisible;
+          m.position.y = (m.userData.baseY || 0) + roofLiftY;
+        }});
+
+        const f2LiftY = (cutAnim.f2Lift * cutAnim.f2Lift) * 3.8;
+        const f2Visible = cutAnim.f2Lift < 0.94;
+        const cutF1 = (currentLayer === 'f1');
+        const cutF2 = (currentLayer === 'f2');
+        const cutLift = (currentLayer === 'lift_cut');
+
+        parts.f2.forEach(m => {{
+          if (f2WallSet.has(m)) return;
+          m.position.y = (m.userData.baseY || 0) + f2LiftY;
+          if (f2InteriorSet.has(m)) m.visible = f2Visible && !cutLift;
+          else if (f2CutHideSet.has(m)) m.visible = f2Visible && !cutF2 && !cutLift;
+          else m.visible = f2Visible;
+        }});
+
+        parts.f1Interior.forEach(m => m.visible = true);
+        parts.f1CutHide.forEach(m => m.visible = (!cutF1 && !cutLift));
+
+        parts.f2SlabMeshes.forEach(m => {{
+          const ms = Array.isArray(m.material) ? m.material : [m.material];
+          const xrayOn = cutAnim.xray > 0.02;
+          ms.forEach(mat => {{
+            const nextOp = 1.0 - 0.76 * cutAnim.xray;
+            const changedTrans = mat.transparent !== xrayOn;
+            mat.transparent = xrayOn;
+            mat.opacity = nextOp;
+            mat.depthWrite = !xrayOn;
+            if (changedTrans) mat.needsUpdate = true;
+          }});
+        }});
+
+        const s1 = 1.0 - 0.64 * cutAnim.f1Cut;
+        parts.f1Walls.forEach(m => {{
+          m.scale.y = s1;
+          m.position.y = (m.userData.baseY || 0) + 0.35 * (1.0 - s1);
+        }});
+        const s2 = 1.0 - 0.64 * cutAnim.f2Cut;
+        parts.f2Walls.forEach(m => {{
+          m.visible = f2Visible;
+          m.scale.y = s2;
+          m.position.y = (m.userData.baseY || 0) + 4.20 * (1.0 - s2) + f2LiftY;
+        }});
+      }}
+
+      function setLayerState(mode, immediate = false) {{
         currentLayer = mode;
         activeLayerMode = mode;
         syncZonePinsForLayer(mode);
         syncInteriorNightLights();
         livingWorld.setLayer(mode);
-        const cutF1 = (mode === 'f1');
-        const cutF2 = (mode === 'f2');
-        const cutLift = (mode === 'lift_cut');
-
-        parts.roof.forEach(m => m.visible = (mode === 'exterior' || mode === 'garden'));
-        parts.f2.forEach(m => m.visible = !cutF1);
-        parts.f1Interior.forEach(m => m.visible = true);
-        parts.f2Interior.forEach(m => m.visible = (!cutF1 && !cutLift));
-        parts.f1CutHide.forEach(m => m.visible = (!cutF1 && !cutLift));
-        parts.f2CutHide.forEach(m => m.visible = (!cutF1 && !cutF2 && !cutLift));
-
-        // Architectural X-Ray Floor 2 Slab during lift_cut so BOTH F1 & F2 elevator doors + wheelchair are 100% visible!
-        parts.f2SlabMeshes.forEach(m => {{
-          const ms = Array.isArray(m.material) ? m.material : [m.material];
-          ms.forEach(mat => {{
-            mat.transparent = cutLift;
-            mat.opacity = cutLift ? 0.24 : 1.0;
-            mat.depthWrite = !cutLift;
-            mat.needsUpdate = true;
-          }});
-        }});
-
-        parts.f1Walls.forEach(m => {{
-          if (cutF1 || cutLift) {{ m.scale.y = 0.36; m.position.y = 0.35 * (1.0 - 0.36); }}
-          else {{ m.scale.y = 1.0; m.position.y = 0.0; }}
-        }});
-        parts.f2Walls.forEach(m => {{
-          if (cutF2 || cutLift) {{ m.scale.y = 0.36; m.position.y = 4.20 * (1.0 - 0.36); }}
-          else {{ m.scale.y = 1.0; m.position.y = 0.0; }}
-        }});
+        cutAnim.roofTarget = (mode === 'exterior' || mode === 'garden') ? 0 : 1;
+        cutAnim.f2Target = (mode === 'f1') ? 1 : 0;
+        cutAnim.f1CutTarget = (mode === 'f1' || mode === 'lift_cut') ? 1 : 0;
+        cutAnim.f2CutTarget = (mode === 'f2' || mode === 'lift_cut') ? 1 : 0;
+        cutAnim.xrayTarget = (mode === 'lift_cut') ? 1 : 0;
+        cutAnim.dirty = true;
+        if (immediate || prefersReducedMotion3D()) applyCutawayFrame(0.016, true);
       }}
 
       function applyView(mode) {{
@@ -5721,7 +6049,9 @@ window.__ensureSculta3D = async function() {{
       }} else if (qView && ['exterior', 'f2', 'f1', 'garden'].includes(qView)) {{
         applyView(qView);
       }} else {{
+        setLayerState('exterior', true);
         applyView('exterior');
+        if (!prefersReducedMotion3D()) window.__play3DEstablishingSweep(true);
       }}
       if (window.__on3DReady) window.__on3DReady();
 
@@ -5729,6 +6059,7 @@ window.__ensureSculta3D = async function() {{
       let fpsFrames = 0;
       let fpsAccum = 0;
       let lastFps = 60;
+      let lowFpsStreak = 0;
 
       const sm = (u) => {{ const c = Math.max(0, Math.min(1, u)); return c * c * (3 - 2 * c); }};
       const lp = (a, b, u) => a + (b - a) * u;
@@ -5745,23 +6076,44 @@ window.__ensureSculta3D = async function() {{
         waterUniforms.uTime.value = t;
         fountainPondUniforms.uTime.value = t;
 
+        const bloomActive = !!composer && bloomAllowed && !prefersReducedMotion3D() && (currentMood === 'sunset' || currentMood === 'night');
+
         fpsFrames++;
         fpsAccum += dt;
         if (fpsAccum >= 0.5) {{
           lastFps = Math.round(fpsFrames / fpsAccum);
+          if (bloomActive) {{
+            if (lastFps < 10) {{
+              lowFpsStreak++;
+              if (lowFpsStreak >= 5) bloomAllowed = false;
+            }} else {{
+              lowFpsStreak = 0;
+            }}
+          }}
           const dc = renderer.info.render.calls;
           if (fpsBadge) fpsBadge.textContent = IS_MOBILE_3D ? `${{lastFps}} FPS` : `${{lastFps}} FPS · ${{dc}} draws`;
-          window.__aunjai3DStats = {{ fps: lastFps, calls: dc, triangles: renderer.info.render.triangles, ultraMode, currentLayer, currentMood }};
+          window.__aunjai3DStats = {{
+            fps: lastFps, calls: dc, triangles: renderer.info.render.triangles,
+            ultraMode, currentLayer, currentMood,
+            springCamera: true, camAnimating, cutawayDirty: cutAnim.dirty,
+            bloomActive, bloomAllowed
+          }};
           fpsFrames = 0; fpsAccum = 0;
         }}
 
         if (camAnimating) {{
-          camera.position.lerp(targetCam, 0.12);
-          controls.target.lerp(targetLook, 0.12);
-          if (camera.position.distanceTo(targetCam) < 0.18 && controls.target.distanceTo(targetLook) < 0.18) {{
+          stepSpringVec3(camera.position, camVel, targetCam, camSmoothTime, dt);
+          stepSpringVec3(controls.target, lookVel, targetLook, camSmoothTime, dt);
+          if (camera.position.distanceTo(targetCam) < 0.08 && controls.target.distanceTo(targetLook) < 0.08 && camVel.lengthSq() < 0.05) {{
+            camera.position.copy(targetCam);
+            controls.target.copy(targetLook);
+            camVel.set(0, 0, 0);
+            lookVel.set(0, 0, 0);
             camAnimating = false;
           }}
         }}
+
+        applyCutawayFrame(dt, false);
 
         let ci = 0;
         clouds.forEach(c => {{
@@ -5933,7 +6285,8 @@ window.__ensureSculta3D = async function() {{
         rippleMat2.opacity = 0.58 * (1.0 - (((t * 0.65) + 0.5) % 1.0));
 
         controls.update();
-        renderer.render(scene, camera);
+        if (bloomActive) composer.render();
+        else renderer.render(scene, camera);
       }};
       if (is3DViewportActive()) {{
         scultaActive = true;

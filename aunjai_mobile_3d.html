@@ -33,11 +33,13 @@
   --font-display: 'Noto Serif Thai', Georgia, serif;
   --font-body: 'IBM Plex Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --dur-micro: 80ms;
-  --dur-quick: 150ms;
-  --dur-fast: 250ms;
+  --dur-micro: 90ms;
+  --dur-quick: 170ms;
+  --dur-fast: 280ms;
+  --dur-slow: 460ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.32, 0.72, 0, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 :is(.brand-pill, .m-pill, .m-chip, .step-btn, #btn-sheet-toggle, .zone-cat-btn, .m-zone-btn):focus { outline: none; }
@@ -72,15 +74,16 @@ html, body {
   display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
 }
 
-/* Splash Progress Loading Screen */
+/* Splash Progress Loading Screen (Silky Depth Exit) */
 #mobile-splash {
   position: fixed; inset: 0; z-index: 900;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
   padding: 28px;
   background: radial-gradient(circle at 50% 35%, #183E34 0%, #0B1F1A 82%);
-  transition: opacity var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
+  transform: scale(1);
+  transition: opacity 420ms var(--ease-exit), transform 420ms var(--ease-exit), visibility 0s linear 420ms;
 }
-#mobile-splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+#mobile-splash.hidden { opacity: 0; transform: scale(1.03); visibility: hidden; pointer-events: none; }
 .splash-bar {
   width: min(260px, 72vw); height: 6px; border-radius: 999px; overflow: hidden;
   background: rgba(217,167,106,0.2); border: 1px solid rgba(217,167,106,0.35);
@@ -105,6 +108,19 @@ html, body {
   display: flex; flex-direction: column; gap: 7px;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(8,22,19,0.76) 0%, rgba(8,22,19,0.34) 76%, rgba(8,22,19,0) 100%);
+  animation: hudSlideDown 520ms var(--ease-out-expo) 90ms backwards;
+}
+@keyframes hudSlideDown {
+  0% { opacity: 0; transform: translate3d(0, -18px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes sheetGlideUp {
+  0% { opacity: 0; transform: translate3d(0, 26px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes zoneChipWave {
+  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 .hud-bar-inner {
   display: flex; flex-direction: column; gap: 7px; width: 100%;
@@ -160,9 +176,11 @@ html, body {
   border: 1.2px solid rgba(217,167,106,0.36); color: #F3EFE6;
   font-family: var(--font-body); font-size: 12.2px; font-weight: 700; white-space: nowrap;
   cursor: pointer; text-decoration: none;
-  transition: background var(--dur-quick) ease, border-color var(--dur-quick) ease, transform var(--dur-micro) ease;
+  transition: background-color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
-.m-chip:hover { border-color: var(--clay-gold); background: rgba(20,51,43,0.95); }
+@media (hover: hover) and (pointer: fine) {
+  .m-chip:hover { border-color: var(--clay-gold); background: rgba(20,51,43,0.95); }
+}
 .m-chip:active { transform: scale(0.96); }
 .m-chip.active {
   background: var(--terracotta); color: #FFFFFF; border-color: var(--clay-gold);
@@ -201,6 +219,7 @@ html, body {
   display: flex; flex-direction: column; gap: 9px;
   max-height: 76dvh;
   transition: transform var(--dur-fast) var(--ease-out), width var(--dur-fast) var(--ease-out);
+  animation: sheetGlideUp 540ms var(--ease-out-expo) 160ms backwards;
 }
 .sheet-handle {
   width: 40px; height: 4px; border-radius: 999px; background: rgba(217,167,106,0.55);
@@ -226,9 +245,11 @@ html, body {
   height: 44px; border-radius: 10px; border: 1.4px solid var(--gold-line);
   background: rgba(255,255,255,0.08); color: var(--clay-gold);
   display: flex; align-items: center; justify-content: center; cursor: pointer;
-  transition: background var(--dur-quick) ease, transform var(--dur-micro) ease;
+  transition: background-color var(--dur-quick) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
-.step-btn:hover { background: rgba(217,167,106,0.20); }
+@media (hover: hover) and (pointer: fine) {
+  .step-btn:hover { background: rgba(217,167,106,0.20); }
+}
 .step-btn:active { transform: scale(0.94); }
 #btn-sheet-toggle {
   height: 44px; border-radius: 10px; border: 1.4px solid var(--clay-gold);
@@ -245,11 +266,16 @@ html, body {
 #sheet-drawer {
   display: flex; flex-direction: column; gap: 8px; overflow: hidden;
   max-height: 0; opacity: 0; pointer-events: none;
-  transition: max-height var(--dur-quick) var(--ease-exit), opacity var(--dur-quick) ease;
+  transform: translate3d(0, 8px, 0);
+  transition: max-height var(--dur-quick) var(--ease-exit), opacity var(--dur-quick) var(--ease-exit), transform var(--dur-quick) var(--ease-exit);
 }
 #mobile-sheet.expanded #sheet-drawer {
   max-height: 52dvh; opacity: 1; pointer-events: auto;
-  transition: max-height var(--dur-fast) var(--ease-out), opacity var(--dur-fast) ease;
+  transform: translate3d(0, 0, 0);
+  transition: max-height 320ms var(--ease-out), opacity 260ms var(--ease-out), transform 280ms var(--ease-out);
+}
+#mobile-sheet.expanded .m-zone-btn {
+  animation: zoneChipWave 320ms var(--ease-out) var(--zd, 0ms) backwards;
 }
 #zone-cat-bar {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
@@ -278,9 +304,11 @@ html, body {
   min-height: 50px; padding: 7px 8px; border-radius: 9px;
   background: rgba(255,255,255,0.07); border: 1.2px solid rgba(217,167,106,0.24);
   color: #FAF7F2; font-family: var(--font-body); cursor: pointer;
-  transition: background var(--dur-quick) ease, border-color var(--dur-quick) ease, transform var(--dur-micro) ease;
+  transition: background-color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
-.m-zone-btn:hover { background: rgba(217,167,106,0.16); border-color: rgba(217,167,106,0.55); }
+@media (hover: hover) and (pointer: fine) {
+  .m-zone-btn:hover { background: rgba(217,167,106,0.16); border-color: rgba(217,167,106,0.55); transform: translate3d(0, -1px, 0); }
+}
 .m-zone-btn:active { transform: scale(0.97); }
 .m-zone-btn.active {
   background: rgba(194, 89, 58, 0.92); border-color: var(--clay-gold);
@@ -414,7 +442,14 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation: none !important; }
+  #mobile-splash, #sheet-drawer, #gesture-hint {
+    transform: none !important;
+    transition: opacity 180ms ease, visibility 0s linear 180ms !important;
+  }
+  #mobile-sheet.expanded #sheet-drawer {
+    transition: opacity 180ms ease !important;
+  }
 }
 </style>
 </head>
@@ -545,6 +580,12 @@ window.__MOBILE_3D_APP = true;
 
   const isDesktopRail = () => window.matchMedia('(min-width: 1181px) and (min-height: 521px)').matches;
 
+  // Exponentially shrinking stagger wave on Focus Zone cards (capped ~210ms)
+  document.querySelectorAll('.m-zone-btn').forEach((btn, i) => {
+    const ms = Math.round(20 + 190 * (1 - Math.exp(-0.28 * i)));
+    btn.style.setProperty('--zd', `${ms}ms`);
+  });
+
   function setSheetExpanded(exp) {
     sheet.classList.toggle('expanded', exp);
     toggleBtn.setAttribute('aria-expanded', exp ? 'true' : 'false');
@@ -625,6 +666,10 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 /* ============================================================================
    AUNJAI WELLNESS KHON KAEN — LIVING 3D ECOSYSTEM MODULE
@@ -1830,11 +1875,28 @@ function createAunjaiLivingWorld(ctx) {
 
 
 const IS_MOBILE_3D = !!window.__MOBILE_3D_APP;
+const prefersReducedMotion3D = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 let scultaInit = false;
 let scultaActive = true;
 let scultaTickFn = null;
 let scultaRafId = 0;
 let scultaClock = null;
+
+function stepSpringVec3(cur, vel, target, smoothTime, dt) {
+  const omega = 2.0 / Math.max(0.05, smoothTime);
+  const x = omega * dt;
+  const exp = 1.0 / (1.0 + x + 0.48 * x * x + 0.235 * x * x * x);
+  const dx = cur.x - target.x, dy = cur.y - target.y, dz = cur.z - target.z;
+  const tx = (vel.x + omega * dx) * dt;
+  const ty = (vel.y + omega * dy) * dt;
+  const tz = (vel.z + omega * dz) * dt;
+  vel.x = (vel.x - omega * tx) * exp;
+  vel.y = (vel.y - omega * ty) * exp;
+  vel.z = (vel.z - omega * tz) * exp;
+  cur.x = target.x + (dx + tx) * exp;
+  cur.y = target.y + (dy + ty) * exp;
+  cur.z = target.z + (dz + tz) * exp;
+}
 
 function is3DViewportActive() {
   if (IS_MOBILE_3D) return !document.hidden;
@@ -1884,7 +1946,28 @@ window.__ensureSculta3D = async function() {
     scene.environmentIntensity = 0.26;
 
     const camera = new THREE.PerspectiveCamera(38, 16 / 10, 0.3, 420);
-    camera.position.set(-42, 26, 40);
+    camera.position.set(-52, 30, 48);
+
+    // Selective Sunset/Night UnrealBloomPass Pipeline (Zero Haze in Daytime · Auto-Fallback on Low FPS / Reduced Motion)
+    let composer = null;
+    let bloomPass = null;
+    let bloomAllowed = !prefersReducedMotion3D();
+    try {
+      const initW = Math.max(64, Math.floor(wrap.clientWidth || 1280));
+      const initH = Math.max(64, Math.floor(wrap.clientHeight || 720));
+      composer = new EffectComposer(renderer);
+      composer.setPixelRatio(renderer.getPixelRatio());
+      composer.setSize(initW, initH);
+      composer.addPass(new RenderPass(scene, camera));
+      bloomPass = new UnrealBloomPass(new THREE.Vector2(initW, initH), 0.32, 0.50, 0.88);
+      composer.addPass(bloomPass);
+      composer.addPass(new OutputPass());
+    } catch (bloomErr) {
+      console.warn('Bloom pipeline fallback to direct WebGL render:', bloomErr);
+      composer = null;
+      bloomPass = null;
+      bloomAllowed = false;
+    }
 
     function resize3D() {
       const w = Math.floor(wrap.clientWidth || 0);
@@ -1893,6 +1976,11 @@ window.__ensureSculta3D = async function() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
+      if (composer) {
+        composer.setPixelRatio(renderer.getPixelRatio());
+        composer.setSize(w, h);
+      }
+      if (bloomPass) bloomPass.setSize(w, h);
     }
     resize3D();
     const wrapObserver = new ResizeObserver(() => resize3D());
@@ -1910,13 +1998,18 @@ window.__ensureSculta3D = async function() {
     controls.maxPolarAngle = Math.PI * 0.488;
     controls.minDistance = 6;
     controls.maxDistance = 145;
-    controls.target.set(0, 2.5, 0);
+    controls.target.set(0, 3.2, 0);
 
     let camAnimating = false;
-    let targetCam = new THREE.Vector3(-42, 26, 40);
-    let targetLook = new THREE.Vector3(0, 2.5, 0);
+    let camSmoothTime = 0.28;
+    const targetCam = new THREE.Vector3(-52, 30, 48);
+    const targetLook = new THREE.Vector3(0, 3.2, 0);
+    const camVel = new THREE.Vector3();
+    const lookVel = new THREE.Vector3();
     controls.addEventListener('start', () => {
       camAnimating = false;
+      camVel.set(0, 0, 0);
+      lookVel.set(0, 0, 0);
       canvas.style.cursor = 'grabbing';
     });
     controls.addEventListener('end', () => {
@@ -2810,6 +2903,7 @@ window.__ensureSculta3D = async function() {
         waterUniforms.uSkyColor.value.setHex(0xd47d5a);
         waterUniforms.uSunDir.value.copy(skyUniforms.uSunDir.value);
         waterUniforms.uSunColor.value.setHex(0xffb35c);
+        if (bloomPass) { bloomPass.strength = 0.30; bloomPass.radius = 0.48; bloomPass.threshold = 0.88; }
       } else if (mood === 'night') {
         skyUniforms.topColor.value.setHex(0x07101f);
         skyUniforms.midColor.value.setHex(0x122640);
@@ -2843,6 +2937,7 @@ window.__ensureSculta3D = async function() {
         waterUniforms.uSkyColor.value.setHex(0x1a3352);
         waterUniforms.uSunDir.value.copy(skyUniforms.uSunDir.value);
         waterUniforms.uSunColor.value.setHex(0xcbe2ff);
+        if (bloomPass) { bloomPass.strength = 0.42; bloomPass.radius = 0.56; bloomPass.threshold = 0.86; }
       } else {
         skyUniforms.topColor.value.setHex(0x4b92d4);
         skyUniforms.midColor.value.setHex(0xa9d6f5);
@@ -2943,18 +3038,20 @@ window.__ensureSculta3D = async function() {
         'roof', 'f1_walls', 'f2_walls', 'f1_partitions', 'f2_partitions',
         'garden_sala', 'fountain_pond', 'f1_stairs', 'ext_parking'
       ];
-      const dynamicNodes = ['lift_cab_moving', 'lift_door_', 'f1_walls', 'f2_walls', 'f1_partitions', 'f2_partitions'];
+      const dynamicNodes = ['lift_cab_moving', 'lift_door_', 'lift_shaft_f2', 'roof', 'f2_', 'f1_walls', 'f2_walls', 'f1_partitions', 'f2_partitions'];
+      parts.f2.forEach(o => { if (o && o.userData) o.userData.baseY = o.position.y; });
       root.traverse((obj) => {
         const n = (obj.name || '').toLowerCase();
         if (n === 'lift_cab_moving') liftCabObj = obj;
         else if (n === 'lift_door_f1_l') doorF1L = obj;
         else if (n === 'lift_door_f1_r') doorF1R = obj;
-        else if (n === 'lift_door_f2_l') { doorF2L = obj; parts.f2.push(obj); }
-        else if (n === 'lift_door_f2_r') { doorF2R = obj; parts.f2.push(obj); }
-        else if (n === 'lift_shaft_f2') parts.f2.push(obj);
+        else if (n === 'lift_door_f2_l') { doorF2L = obj; obj.userData.baseY = obj.position.y; parts.f2.push(obj); }
+        else if (n === 'lift_door_f2_r') { doorF2R = obj; obj.userData.baseY = obj.position.y; parts.f2.push(obj); }
+        else if (n === 'lift_shaft_f2') { obj.userData.baseY = obj.position.y; parts.f2.push(obj); }
         if (!obj.isMesh) return;
         const pName = (obj.parent?.name || '').toLowerCase();
         const key = n + ' ' + pName;
+        obj.userData.baseY = obj.position.y;
         obj.castShadow = shadowSilhouettes.some(k => key.includes(k));
         obj.receiveShadow = true;
         if (!dynamicNodes.some(k => key.includes(k))) {
@@ -3016,48 +3113,134 @@ window.__ensureSculta3D = async function() {
         }
       });
 
-      function flyCamera(camArr, lookArr) {
+      const f2WallSet = new Set(parts.f2Walls);
+      const f2InteriorSet = new Set(parts.f2Interior);
+      const f2CutHideSet = new Set(parts.f2CutHide);
+
+      function flyCamera(camArr, lookArr, smoothTime = 0.28) {
         targetCam.set(...camArr);
         targetLook.set(...lookArr);
+        camSmoothTime = smoothTime;
+        if (prefersReducedMotion3D()) {
+          camera.position.copy(targetCam);
+          controls.target.copy(targetLook);
+          camVel.set(0, 0, 0);
+          lookVel.set(0, 0, 0);
+          camAnimating = false;
+          controls.update();
+          return;
+        }
         camAnimating = true;
       }
 
-      function setLayerState(mode) {
+      window.__play3DEstablishingSweep = function(force = false) {
+        if (prefersReducedMotion3D()) return;
+        if (window.__pending3DZone && !force) return;
+        if (!force && currentLayer !== 'exterior') return;
+        camera.position.set(-64, 38, 60);
+        controls.target.set(1.5, 2.2, -1.0);
+        camVel.set(0, 0, 0);
+        lookVel.set(0, 0, 0);
+        controls.update();
+        flyCamera([-52, 30, 48], [0, 3.2, 0], 0.44);
+      };
+
+      const cutAnim = {
+        roofLift: 0, roofTarget: 0,
+        f2Lift: 0, f2Target: 0,
+        f1Cut: 0, f1CutTarget: 0,
+        f2Cut: 0, f2CutTarget: 0,
+        xray: 0, xrayTarget: 0,
+        dirty: true
+      };
+
+      function applyCutawayFrame(dt, immediate = false) {
+        if (!cutAnim.dirty && !immediate) return;
+        const k = (immediate || prefersReducedMotion3D()) ? 1.0 : (1.0 - Math.exp(-9.5 * dt));
+        cutAnim.roofLift += (cutAnim.roofTarget - cutAnim.roofLift) * k;
+        cutAnim.f2Lift += (cutAnim.f2Target - cutAnim.f2Lift) * k;
+        cutAnim.f1Cut += (cutAnim.f1CutTarget - cutAnim.f1Cut) * k;
+        cutAnim.f2Cut += (cutAnim.f2CutTarget - cutAnim.f2Cut) * k;
+        cutAnim.xray += (cutAnim.xrayTarget - cutAnim.xray) * k;
+
+        const done =
+          Math.abs(cutAnim.roofTarget - cutAnim.roofLift) < 0.002 &&
+          Math.abs(cutAnim.f2Target - cutAnim.f2Lift) < 0.002 &&
+          Math.abs(cutAnim.f1CutTarget - cutAnim.f1Cut) < 0.002 &&
+          Math.abs(cutAnim.f2CutTarget - cutAnim.f2Cut) < 0.002 &&
+          Math.abs(cutAnim.xrayTarget - cutAnim.xray) < 0.002;
+        if (done) {
+          cutAnim.roofLift = cutAnim.roofTarget;
+          cutAnim.f2Lift = cutAnim.f2Target;
+          cutAnim.f1Cut = cutAnim.f1CutTarget;
+          cutAnim.f2Cut = cutAnim.f2CutTarget;
+          cutAnim.xray = cutAnim.xrayTarget;
+          cutAnim.dirty = false;
+        }
+
+        const roofLiftY = (cutAnim.roofLift * cutAnim.roofLift) * 4.4;
+        const roofVisible = cutAnim.roofLift < 0.94;
+        parts.roof.forEach(m => {
+          m.visible = roofVisible;
+          m.position.y = (m.userData.baseY || 0) + roofLiftY;
+        });
+
+        const f2LiftY = (cutAnim.f2Lift * cutAnim.f2Lift) * 3.8;
+        const f2Visible = cutAnim.f2Lift < 0.94;
+        const cutF1 = (currentLayer === 'f1');
+        const cutF2 = (currentLayer === 'f2');
+        const cutLift = (currentLayer === 'lift_cut');
+
+        parts.f2.forEach(m => {
+          if (f2WallSet.has(m)) return;
+          m.position.y = (m.userData.baseY || 0) + f2LiftY;
+          if (f2InteriorSet.has(m)) m.visible = f2Visible && !cutLift;
+          else if (f2CutHideSet.has(m)) m.visible = f2Visible && !cutF2 && !cutLift;
+          else m.visible = f2Visible;
+        });
+
+        parts.f1Interior.forEach(m => m.visible = true);
+        parts.f1CutHide.forEach(m => m.visible = (!cutF1 && !cutLift));
+
+        parts.f2SlabMeshes.forEach(m => {
+          const ms = Array.isArray(m.material) ? m.material : [m.material];
+          const xrayOn = cutAnim.xray > 0.02;
+          ms.forEach(mat => {
+            const nextOp = 1.0 - 0.76 * cutAnim.xray;
+            const changedTrans = mat.transparent !== xrayOn;
+            mat.transparent = xrayOn;
+            mat.opacity = nextOp;
+            mat.depthWrite = !xrayOn;
+            if (changedTrans) mat.needsUpdate = true;
+          });
+        });
+
+        const s1 = 1.0 - 0.64 * cutAnim.f1Cut;
+        parts.f1Walls.forEach(m => {
+          m.scale.y = s1;
+          m.position.y = (m.userData.baseY || 0) + 0.35 * (1.0 - s1);
+        });
+        const s2 = 1.0 - 0.64 * cutAnim.f2Cut;
+        parts.f2Walls.forEach(m => {
+          m.visible = f2Visible;
+          m.scale.y = s2;
+          m.position.y = (m.userData.baseY || 0) + 4.20 * (1.0 - s2) + f2LiftY;
+        });
+      }
+
+      function setLayerState(mode, immediate = false) {
         currentLayer = mode;
         activeLayerMode = mode;
         syncZonePinsForLayer(mode);
         syncInteriorNightLights();
         livingWorld.setLayer(mode);
-        const cutF1 = (mode === 'f1');
-        const cutF2 = (mode === 'f2');
-        const cutLift = (mode === 'lift_cut');
-
-        parts.roof.forEach(m => m.visible = (mode === 'exterior' || mode === 'garden'));
-        parts.f2.forEach(m => m.visible = !cutF1);
-        parts.f1Interior.forEach(m => m.visible = true);
-        parts.f2Interior.forEach(m => m.visible = (!cutF1 && !cutLift));
-        parts.f1CutHide.forEach(m => m.visible = (!cutF1 && !cutLift));
-        parts.f2CutHide.forEach(m => m.visible = (!cutF1 && !cutF2 && !cutLift));
-
-        // Architectural X-Ray Floor 2 Slab during lift_cut so BOTH F1 & F2 elevator doors + wheelchair are 100% visible!
-        parts.f2SlabMeshes.forEach(m => {
-          const ms = Array.isArray(m.material) ? m.material : [m.material];
-          ms.forEach(mat => {
-            mat.transparent = cutLift;
-            mat.opacity = cutLift ? 0.24 : 1.0;
-            mat.depthWrite = !cutLift;
-            mat.needsUpdate = true;
-          });
-        });
-
-        parts.f1Walls.forEach(m => {
-          if (cutF1 || cutLift) { m.scale.y = 0.36; m.position.y = 0.35 * (1.0 - 0.36); }
-          else { m.scale.y = 1.0; m.position.y = 0.0; }
-        });
-        parts.f2Walls.forEach(m => {
-          if (cutF2 || cutLift) { m.scale.y = 0.36; m.position.y = 4.20 * (1.0 - 0.36); }
-          else { m.scale.y = 1.0; m.position.y = 0.0; }
-        });
+        cutAnim.roofTarget = (mode === 'exterior' || mode === 'garden') ? 0 : 1;
+        cutAnim.f2Target = (mode === 'f1') ? 1 : 0;
+        cutAnim.f1CutTarget = (mode === 'f1' || mode === 'lift_cut') ? 1 : 0;
+        cutAnim.f2CutTarget = (mode === 'f2' || mode === 'lift_cut') ? 1 : 0;
+        cutAnim.xrayTarget = (mode === 'lift_cut') ? 1 : 0;
+        cutAnim.dirty = true;
+        if (immediate || prefersReducedMotion3D()) applyCutawayFrame(0.016, true);
       }
 
       function applyView(mode) {
@@ -3168,7 +3351,9 @@ window.__ensureSculta3D = async function() {
       } else if (qView && ['exterior', 'f2', 'f1', 'garden'].includes(qView)) {
         applyView(qView);
       } else {
+        setLayerState('exterior', true);
         applyView('exterior');
+        if (!prefersReducedMotion3D()) window.__play3DEstablishingSweep(true);
       }
       if (window.__on3DReady) window.__on3DReady();
 
@@ -3176,6 +3361,7 @@ window.__ensureSculta3D = async function() {
       let fpsFrames = 0;
       let fpsAccum = 0;
       let lastFps = 60;
+      let lowFpsStreak = 0;
 
       const sm = (u) => { const c = Math.max(0, Math.min(1, u)); return c * c * (3 - 2 * c); };
       const lp = (a, b, u) => a + (b - a) * u;
@@ -3192,23 +3378,44 @@ window.__ensureSculta3D = async function() {
         waterUniforms.uTime.value = t;
         fountainPondUniforms.uTime.value = t;
 
+        const bloomActive = !!composer && bloomAllowed && !prefersReducedMotion3D() && (currentMood === 'sunset' || currentMood === 'night');
+
         fpsFrames++;
         fpsAccum += dt;
         if (fpsAccum >= 0.5) {
           lastFps = Math.round(fpsFrames / fpsAccum);
+          if (bloomActive) {
+            if (lastFps < 10) {
+              lowFpsStreak++;
+              if (lowFpsStreak >= 5) bloomAllowed = false;
+            } else {
+              lowFpsStreak = 0;
+            }
+          }
           const dc = renderer.info.render.calls;
           if (fpsBadge) fpsBadge.textContent = IS_MOBILE_3D ? `${lastFps} FPS` : `${lastFps} FPS · ${dc} draws`;
-          window.__aunjai3DStats = { fps: lastFps, calls: dc, triangles: renderer.info.render.triangles, ultraMode, currentLayer, currentMood };
+          window.__aunjai3DStats = {
+            fps: lastFps, calls: dc, triangles: renderer.info.render.triangles,
+            ultraMode, currentLayer, currentMood,
+            springCamera: true, camAnimating, cutawayDirty: cutAnim.dirty,
+            bloomActive, bloomAllowed
+          };
           fpsFrames = 0; fpsAccum = 0;
         }
 
         if (camAnimating) {
-          camera.position.lerp(targetCam, 0.12);
-          controls.target.lerp(targetLook, 0.12);
-          if (camera.position.distanceTo(targetCam) < 0.18 && controls.target.distanceTo(targetLook) < 0.18) {
+          stepSpringVec3(camera.position, camVel, targetCam, camSmoothTime, dt);
+          stepSpringVec3(controls.target, lookVel, targetLook, camSmoothTime, dt);
+          if (camera.position.distanceTo(targetCam) < 0.08 && controls.target.distanceTo(targetLook) < 0.08 && camVel.lengthSq() < 0.05) {
+            camera.position.copy(targetCam);
+            controls.target.copy(targetLook);
+            camVel.set(0, 0, 0);
+            lookVel.set(0, 0, 0);
             camAnimating = false;
           }
         }
+
+        applyCutawayFrame(dt, false);
 
         let ci = 0;
         clouds.forEach(c => {
@@ -3380,7 +3587,8 @@ window.__ensureSculta3D = async function() {
         rippleMat2.opacity = 0.58 * (1.0 - (((t * 0.65) + 0.5) % 1.0));
 
         controls.update();
-        renderer.render(scene, camera);
+        if (bloomActive) composer.render();
+        else renderer.render(scene, camera);
       };
       if (is3DViewportActive()) {
         scultaActive = true;

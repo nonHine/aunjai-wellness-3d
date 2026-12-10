@@ -29,6 +29,9 @@
   --font-serif-num: 'Cormorant Garamond', 'Noto Serif Thai', serif;
   --font-body: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.32, 0.72, 0, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -38,12 +41,43 @@ body {
   background: var(--forest-deep); color: var(--travertine);
   font-family: var(--font-body);
 }
+@keyframes portalBgDrift {
+  0% { transform: scale(1.11) translate3d(0.8%, 0, 0); opacity: 0.25; }
+  8% { transform: scale(1.06) translate3d(0, 0, 0); opacity: 0.42; }
+  100% { transform: scale(1.10) translate3d(-0.9%, -0.4%, 0); opacity: 0.42; }
+}
+@keyframes portalSealDraw {
+  0% { stroke-dashoffset: 102; opacity: 0.2; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes portalHeartPop {
+  0% { opacity: 0; transform: scale(0.5); }
+  75% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes portalTitleReveal {
+  0% { opacity: 0.01; transform: translate3d(0, 20px, 0); clip-path: inset(-10% -6% 105% -6%); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); clip-path: inset(-28% -6% -24% -6%); }
+}
+@keyframes portalRise {
+  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.985); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
 .hero-bg {
   position: fixed; inset: 0; z-index: 0;
   background: url('./assets/images/hero_residence.png') center center / cover no-repeat;
   filter: blur(8px) saturate(0.88); transform: scale(1.06);
   opacity: 0.42;
+  animation: portalBgDrift 24s var(--ease-flow) forwards;
+  will-change: transform;
 }
+.portal-seal .seal-ring,
+.portal-seal .seal-roof,
+.portal-seal .seal-frame { stroke-dasharray: 102; stroke-dashoffset: 102; }
+.portal-seal .seal-ring { animation: portalSealDraw 680ms var(--ease-out-expo) 60ms forwards; }
+.portal-seal .seal-roof { animation: portalSealDraw 500ms var(--ease-out-expo) 210ms forwards; }
+.portal-seal .seal-frame { animation: portalSealDraw 500ms var(--ease-out-expo) 330ms forwards; }
+.portal-seal .seal-heart { transform-origin: 32px 34px; animation: portalHeartPop 440ms var(--ease-flow) 460ms backwards; }
 .hero-scrim {
   position: fixed; inset: 0; z-index: 1;
   background: radial-gradient(circle at 50% 25%, rgba(16,42,35,0.72) 0%, rgba(9,24,20,0.92) 82%);
@@ -59,18 +93,22 @@ body {
 .kicker {
   font-family: var(--font-mono); font-size: 12px; font-weight: 700;
   letter-spacing: 0.12em; color: var(--clay-gold); text-transform: uppercase;
+  animation: portalRise 420ms var(--ease-flow) 60ms backwards;
 }
 h1 {
   font-family: var(--font-display); font-size: clamp(23px, 5.4vw, 44px);
   font-weight: 800; color: #FFFFFF; line-height: 1.22; text-wrap: balance; word-break: keep-all;
+  animation: portalTitleReveal 580ms var(--ease-out-expo) 95ms backwards;
 }
 .sub-en {
   font-family: var(--font-serif-num); font-size: clamp(19px, 2.5vw, 26px);
   font-style: italic; font-weight: 700; color: var(--clay-gold);
+  animation: portalRise 480ms var(--ease-flow) 160ms backwards;
 }
 .lead {
   max-width: 640px; font-size: clamp(14px, 1.8vw, 16.5px); line-height: 1.55;
   color: #E5DFD3; text-wrap: pretty; word-break: keep-all;
+  animation: portalRise 500ms var(--ease-flow) 215ms backwards;
 }
 
 .cards-grid {
@@ -83,12 +121,16 @@ h1 {
   border-radius: 16px; padding: 24px 24px 22px 24px;
   display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
   box-shadow: 0 20px 54px rgba(0, 0, 0, 0.48);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 200ms ease;
+  transition: transform 240ms var(--ease-flow), border-color 180ms var(--ease-flow), box-shadow 240ms var(--ease-flow);
+  animation: portalRise 560ms var(--ease-flow) 260ms backwards;
 }
-.portal-card.card-3d { border-top-color: var(--terracotta); }
-.portal-card:hover {
-  transform: translateY(-4px); border-color: var(--clay-gold);
-  box-shadow: 0 28px 66px rgba(0, 0, 0, 0.6);
+.portal-card.card-3d { border-top-color: var(--terracotta); animation-delay: 335ms; }
+.portal-card:active { transform: scale(0.985); }
+@media (hover: hover) and (pointer: fine) {
+  .portal-card:hover {
+    transform: translate3d(0, -4px, 0); border-color: var(--clay-gold);
+    box-shadow: 0 28px 66px rgba(0, 0, 0, 0.62);
+  }
 }
 .card-tag {
   display: inline-flex; align-items: center; gap: 6px; width: fit-content;
@@ -117,6 +159,7 @@ h1 {
   background: rgba(11, 31, 26, 0.82); backdrop-filter: blur(12px);
   border: 1px solid rgba(217, 167, 106, 0.3); border-radius: 12px;
   padding: 12px 18px; font-size: 13.5px;
+  animation: portalRise 520ms var(--ease-flow) 395ms backwards;
 }
 .foot-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .foot-btn {
@@ -124,9 +167,12 @@ h1 {
   padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 700;
   background: rgba(255,255,255,0.08); color: #FAF7F2;
   border: 1px solid rgba(217,167,106,0.38);
-  transition: background 150ms ease, border-color 150ms ease;
+  transition: background-color 170ms var(--ease-flow), border-color 170ms var(--ease-flow), transform 100ms var(--ease-flow);
 }
-.foot-btn:hover { background: rgba(217,167,106,0.22); border-color: var(--clay-gold); }
+.foot-btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .foot-btn:hover { background: rgba(217,167,106,0.22); border-color: var(--clay-gold); }
+}
 
 @media (max-width: 720px) {
   .cards-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -140,6 +186,11 @@ h1 {
   .lead { display: none; }
   .portal-card { padding: 14px 16px; gap: 10px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: opacity 180ms ease !important; }
+  .portal-seal .seal-ring, .portal-seal .seal-roof, .portal-seal .seal-frame { stroke-dashoffset: 0 !important; }
+  .hero-bg { transform: scale(1.06) !important; }
+}
 </style>
 </head>
 <body>
@@ -148,11 +199,11 @@ h1 {
 
   <main class="portal-wrap">
     <header class="portal-head">
-      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" stroke="#D9A76A" stroke-width="2.4" fill="rgba(11,31,26,0.75)"/>
-        <path d="M16 32L32 17L48 32" stroke="#F3EFE6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M21 30V45H43V30" stroke="#D9A76A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M32 39.5C32 39.5 26 35.8 26 31.6C26 29.6 27.5 28.2 29.2 28.2C30.5 28.2 31.5 29 32 29.9C32.5 29 33.5 28.2 34.8 28.2C36.5 28.2 38 29.6 38 31.6C38 35.8 32 39.5 32 39.5Z" fill="#C2593A"/>
+      <svg class="portal-seal" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle class="seal-ring" pathLength="100" cx="32" cy="32" r="30" stroke="#D9A76A" stroke-width="2.4" fill="rgba(11,31,26,0.75)"/>
+        <path class="seal-roof" pathLength="100" d="M16 32L32 17L48 32" stroke="#F3EFE6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="seal-frame" pathLength="100" d="M21 30V45H43V30" stroke="#D9A76A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="seal-heart" d="M32 39.5C32 39.5 26 35.8 26 31.6C26 29.6 27.5 28.2 29.2 28.2C30.5 28.2 31.5 29 32 29.9C32.5 29 33.5 28.2 34.8 28.2C36.5 28.2 38 29.6 38 31.6C38 35.8 32 39.5 32 39.5Z" fill="#C2593A"/>
       </svg>
       <div class="kicker">HS 001-004 SMART CITIZEN · INVESTMENT PROPOSAL · 15 ธันวาคม 2569</div>
       <h1><span style="white-space:nowrap;">อุ่นใจ เวลเนส</span> <span style="white-space:nowrap;">เนอร์สซิ่งโฮม ขอนแก่น</span></h1>

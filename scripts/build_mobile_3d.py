@@ -101,11 +101,13 @@ def build_mobile_3d() -> Path:
   --font-display: 'Noto Serif Thai', Georgia, serif;
   --font-body: 'IBM Plex Sans Thai', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --dur-micro: 80ms;
-  --dur-quick: 150ms;
-  --dur-fast: 250ms;
+  --dur-micro: 90ms;
+  --dur-quick: 170ms;
+  --dur-fast: 280ms;
+  --dur-slow: 460ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.32, 0.72, 0, 1);
 }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }}
 :is(.brand-pill, .m-pill, .m-chip, .step-btn, #btn-sheet-toggle, .zone-cat-btn, .m-zone-btn):focus {{ outline: none; }}
@@ -140,15 +142,16 @@ html, body {{
   display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
 }}
 
-/* Splash Progress Loading Screen */
+/* Splash Progress Loading Screen (Silky Depth Exit) */
 #mobile-splash {{
   position: fixed; inset: 0; z-index: 900;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
   padding: 28px;
   background: radial-gradient(circle at 50% 35%, #183E34 0%, #0B1F1A 82%);
-  transition: opacity var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
+  transform: scale(1);
+  transition: opacity 420ms var(--ease-exit), transform 420ms var(--ease-exit), visibility 0s linear 420ms;
 }}
-#mobile-splash.hidden {{ opacity: 0; visibility: hidden; pointer-events: none; }}
+#mobile-splash.hidden {{ opacity: 0; transform: scale(1.03); visibility: hidden; pointer-events: none; }}
 .splash-bar {{
   width: min(260px, 72vw); height: 6px; border-radius: 999px; overflow: hidden;
   background: rgba(217,167,106,0.2); border: 1px solid rgba(217,167,106,0.35);
@@ -173,6 +176,19 @@ html, body {{
   display: flex; flex-direction: column; gap: 7px;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(8,22,19,0.76) 0%, rgba(8,22,19,0.34) 76%, rgba(8,22,19,0) 100%);
+  animation: hudSlideDown 520ms var(--ease-out-expo) 90ms backwards;
+}}
+@keyframes hudSlideDown {{
+  0% {{ opacity: 0; transform: translate3d(0, -18px, 0); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
+}}
+@keyframes sheetGlideUp {{
+  0% {{ opacity: 0; transform: translate3d(0, 26px, 0); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
+}}
+@keyframes zoneChipWave {{
+  0% {{ opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); }}
 }}
 .hud-bar-inner {{
   display: flex; flex-direction: column; gap: 7px; width: 100%;
@@ -228,9 +244,11 @@ html, body {{
   border: 1.2px solid rgba(217,167,106,0.36); color: #F3EFE6;
   font-family: var(--font-body); font-size: 12.2px; font-weight: 700; white-space: nowrap;
   cursor: pointer; text-decoration: none;
-  transition: background var(--dur-quick) ease, border-color var(--dur-quick) ease, transform var(--dur-micro) ease;
+  transition: background-color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }}
-.m-chip:hover {{ border-color: var(--clay-gold); background: rgba(20,51,43,0.95); }}
+@media (hover: hover) and (pointer: fine) {{
+  .m-chip:hover {{ border-color: var(--clay-gold); background: rgba(20,51,43,0.95); }}
+}}
 .m-chip:active {{ transform: scale(0.96); }}
 .m-chip.active {{
   background: var(--terracotta); color: #FFFFFF; border-color: var(--clay-gold);
@@ -269,6 +287,7 @@ html, body {{
   display: flex; flex-direction: column; gap: 9px;
   max-height: 76dvh;
   transition: transform var(--dur-fast) var(--ease-out), width var(--dur-fast) var(--ease-out);
+  animation: sheetGlideUp 540ms var(--ease-out-expo) 160ms backwards;
 }}
 .sheet-handle {{
   width: 40px; height: 4px; border-radius: 999px; background: rgba(217,167,106,0.55);
@@ -294,9 +313,11 @@ html, body {{
   height: 44px; border-radius: 10px; border: 1.4px solid var(--gold-line);
   background: rgba(255,255,255,0.08); color: var(--clay-gold);
   display: flex; align-items: center; justify-content: center; cursor: pointer;
-  transition: background var(--dur-quick) ease, transform var(--dur-micro) ease;
+  transition: background-color var(--dur-quick) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }}
-.step-btn:hover {{ background: rgba(217,167,106,0.20); }}
+@media (hover: hover) and (pointer: fine) {{
+  .step-btn:hover {{ background: rgba(217,167,106,0.20); }}
+}}
 .step-btn:active {{ transform: scale(0.94); }}
 #btn-sheet-toggle {{
   height: 44px; border-radius: 10px; border: 1.4px solid var(--clay-gold);
@@ -313,11 +334,16 @@ html, body {{
 #sheet-drawer {{
   display: flex; flex-direction: column; gap: 8px; overflow: hidden;
   max-height: 0; opacity: 0; pointer-events: none;
-  transition: max-height var(--dur-quick) var(--ease-exit), opacity var(--dur-quick) ease;
+  transform: translate3d(0, 8px, 0);
+  transition: max-height var(--dur-quick) var(--ease-exit), opacity var(--dur-quick) var(--ease-exit), transform var(--dur-quick) var(--ease-exit);
 }}
 #mobile-sheet.expanded #sheet-drawer {{
   max-height: 52dvh; opacity: 1; pointer-events: auto;
-  transition: max-height var(--dur-fast) var(--ease-out), opacity var(--dur-fast) ease;
+  transform: translate3d(0, 0, 0);
+  transition: max-height 320ms var(--ease-out), opacity 260ms var(--ease-out), transform 280ms var(--ease-out);
+}}
+#mobile-sheet.expanded .m-zone-btn {{
+  animation: zoneChipWave 320ms var(--ease-out) var(--zd, 0ms) backwards;
 }}
 #zone-cat-bar {{
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
@@ -346,9 +372,11 @@ html, body {{
   min-height: 50px; padding: 7px 8px; border-radius: 9px;
   background: rgba(255,255,255,0.07); border: 1.2px solid rgba(217,167,106,0.24);
   color: #FAF7F2; font-family: var(--font-body); cursor: pointer;
-  transition: background var(--dur-quick) ease, border-color var(--dur-quick) ease, transform var(--dur-micro) ease;
+  transition: background-color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }}
-.m-zone-btn:hover {{ background: rgba(217,167,106,0.16); border-color: rgba(217,167,106,0.55); }}
+@media (hover: hover) and (pointer: fine) {{
+  .m-zone-btn:hover {{ background: rgba(217,167,106,0.16); border-color: rgba(217,167,106,0.55); transform: translate3d(0, -1px, 0); }}
+}}
 .m-zone-btn:active {{ transform: scale(0.97); }}
 .m-zone-btn.active {{
   background: rgba(194, 89, 58, 0.92); border-color: var(--clay-gold);
@@ -482,7 +510,14 @@ html, body {{
 }}
 
 @media (prefers-reduced-motion: reduce) {{
-  *, *::before, *::after {{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }}
+  *, *::before, *::after {{ animation: none !important; }}
+  #mobile-splash, #sheet-drawer, #gesture-hint {{
+    transform: none !important;
+    transition: opacity 180ms ease, visibility 0s linear 180ms !important;
+  }}
+  #mobile-sheet.expanded #sheet-drawer {{
+    transition: opacity 180ms ease !important;
+  }}
 }}
 </style>
 </head>
@@ -597,6 +632,12 @@ window.__MOBILE_3D_APP = true;
   let curZoneIdx = -1;
 
   const isDesktopRail = () => window.matchMedia('(min-width: 1181px) and (min-height: 521px)').matches;
+
+  // Exponentially shrinking stagger wave on Focus Zone cards (capped ~210ms)
+  document.querySelectorAll('.m-zone-btn').forEach((btn, i) => {{
+    const ms = Math.round(20 + 190 * (1 - Math.exp(-0.28 * i)));
+    btn.style.setProperty('--zd', `${{ms}}ms`);
+  }});
 
   function setSheetExpanded(exp) {{
     sheet.classList.toggle('expanded', exp);
