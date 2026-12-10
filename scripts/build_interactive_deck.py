@@ -141,9 +141,9 @@ def build_5yr_grouped_bar_svg() -> str:
         x3 = cx_g + (bar_w / 2.0 + gap)
 
         for bx, val, fill, txt_col, delay in [
-            (x1, rev_m, "#14332B", "#14332B", i * 0.08),
-            (x2, opex_m, "#B8844C", "#7C5225", i * 0.08 + 0.06),
-            (x3, np_m, "#C2593A", "#C2593A", i * 0.08 + 0.12),
+            (x1, rev_m, "#14332B", "#14332B", 0.34 + i * 0.085),
+            (x2, opex_m, "#B8844C", "#7C5225", 0.34 + i * 0.085 + 0.06),
+            (x3, np_m, "#C2593A", "#C2593A", 0.34 + i * 0.085 + 0.12),
         ]:
             top_y = cy(val)
             bh = max(base_y - top_y, 3)
@@ -358,7 +358,7 @@ for idx_c, (lbl, val, col, pct_str) in enumerate(capex_items):
           <span style="font-family:var(--font-mono);font-size:20px;font-weight:800;color:{col};">{fmt_thb(val)} บ. <span style="font-size:15.5px;color:var(--muted);">({pct_str})</span></span>
         </div>
         <div class="capex-track">
-          <div class="capex-fill" style="--w:{pct_w}%;background:{col};animation-delay:{idx_c*0.07:.2f}s;"></div>
+          <div class="capex-fill" style="--w:{pct_w}%;background:{col};animation-delay:{0.34 + idx_c*0.075:.2f}s;"></div>
         </div>
       </div>'''
 
@@ -404,15 +404,16 @@ html = f'''<!DOCTYPE html>
   --font-serif-num: 'Cormorant Garamond', 'Noto Serif Thai', serif;
   --font-body: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  /* Choreographed Architectural Luxury Motion Token Scale (Zero ease-in!) */
-  --duration-stagger: 40ms;
+  /* Opus 5.5 Cinema Motion Token Scale (Zero ease-in · Tactile Spring Overshoot!) */
+  --duration-stagger: 55ms;
   --duration-micro: 90ms;
   --duration-quick: 170ms;
-  --duration-fast: 260ms;
-  --duration-medium: 420ms;
-  --duration-slow: 560ms;
+  --duration-fast: 280ms;
+  --duration-medium: 400ms;
+  --duration-slow: 460ms;
   --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-opus-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
   --ease-spring-ui: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit-smooth: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -434,8 +435,47 @@ html, body {{
   min-width: 1920px; min-height: 1080px;
   flex-shrink: 0;
   transform-origin: center center;
+  perspective: 1600px;
   box-shadow: 0 32px 96px rgba(0,0,0,0.65);
   background: var(--travertine); overflow: hidden;
+}}
+/* Subtle Opus 5.5 Cinema Viewfinder Crop Marks + Directional Transition Sheen */
+#cinema-vf {{
+  position: absolute; inset: 14px; z-index: 62; pointer-events: none;
+  opacity: 0.52;
+}}
+#cinema-vf.vf-pulse {{
+  animation: vfLockPulse 480ms var(--ease-opus-spring) both;
+}}
+@keyframes vfLockPulse {{
+  0% {{ transform: scale(1.018); opacity: 0.92; }}
+  100% {{ transform: scale(1); opacity: 0.52; }}
+}}
+.vf-corner {{
+  position: absolute; width: 20px; height: 20px;
+  border-color: rgba(217, 167, 106, 0.78); border-style: solid;
+  filter: drop-shadow(0 1px 2px rgba(11, 31, 26, 0.35));
+}}
+.vf-tl {{ top: 0; left: 0; border-width: 2px 0 0 2px; }}
+.vf-tr {{ top: 0; right: 0; border-width: 2px 2px 0 0; }}
+.vf-bl {{ bottom: 0; left: 0; border-width: 0 0 2px 2px; }}
+.vf-br {{ bottom: 0; right: 0; border-width: 0 2px 2px 0; }}
+
+#slide-wipe-flash {{
+  position: absolute; inset: 0; z-index: 61; pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(102deg, transparent 0%, rgba(217,167,106,0.20) 44%, rgba(194,89,58,0.14) 55%, transparent 100%);
+  will-change: transform, opacity;
+}}
+#slide-wipe-flash.wipe-next {{ animation: lightWipeNext 420ms var(--ease-out-expo) both; }}
+#slide-wipe-flash.wipe-prev {{ animation: lightWipePrev 420ms var(--ease-out-expo) both; }}
+@keyframes lightWipeNext {{
+  0% {{ opacity: 0.95; transform: translate3d(80%, 0, 0); }}
+  100% {{ opacity: 0; transform: translate3d(-110%, 0, 0); }}
+}}
+@keyframes lightWipePrev {{
+  0% {{ opacity: 0.95; transform: translate3d(-80%, 0, 0); }}
+  100% {{ opacity: 0; transform: translate3d(110%, 0, 0); }}
 }}
 #paper-grain {{
   position: absolute; inset: 0; pointer-events: none; z-index: 50; opacity: 0.028;
@@ -454,14 +494,14 @@ html, body {{
   transition: width var(--duration-slow) var(--ease-out-expo);
 }}
 
-/* Architectural Depth Flow Slide Transition (Smooth Glide In + Depth Recession Out · Zero ease-in!) */
+/* Opus 5.5 Cinema Camera Push Slide Transition (Depth Scale + 3D Yaw Recession · Zero ease-in!) */
 .slide {{
   position: absolute; inset: 0; width: 1920px; height: 1080px;
   background: var(--travertine);
   padding: 40px 68px 54px 68px;
   display: flex; flex-direction: column;
   opacity: 0; pointer-events: none; visibility: hidden; z-index: 1;
-  transform: translate3d(7.5%, 0, 0) scale(0.988);
+  transform: translate3d(9.5%, 0, 0) scale(1.045);
   filter: brightness(1);
   transition:
     opacity var(--duration-slow) var(--ease-flow),
@@ -471,17 +511,17 @@ html, body {{
   will-change: transform, opacity;
 }}
 .slide.dir-prev {{
-  transform: translate3d(-7.5%, 0, 0) scale(0.988);
+  transform: translate3d(-9.5%, 0, 0) scale(1.045);
   transition: none;
 }}
 .slide.dir-next {{
-  transform: translate3d(7.5%, 0, 0) scale(0.988);
+  transform: translate3d(9.5%, 0, 0) scale(1.045);
   transition: none;
 }}
 .slide.slide-exit-next {{
   z-index: 2; visibility: visible; pointer-events: none;
-  transform: translate3d(-4.2%, 0, 0) scale(0.968);
-  opacity: 0; filter: brightness(0.90);
+  transform: translate3d(-6.5%, 0, 0) scale(0.925) rotateY(2.4deg);
+  opacity: 0; filter: brightness(0.84);
   transition:
     opacity var(--duration-medium) var(--ease-exit-smooth),
     transform var(--duration-medium) var(--ease-exit-smooth),
@@ -490,8 +530,8 @@ html, body {{
 }}
 .slide.slide-exit-prev {{
   z-index: 2; visibility: visible; pointer-events: none;
-  transform: translate3d(4.2%, 0, 0) scale(0.968);
-  opacity: 0; filter: brightness(0.90);
+  transform: translate3d(6.5%, 0, 0) scale(0.925) rotateY(-2.4deg);
+  opacity: 0; filter: brightness(0.84);
   transition:
     opacity var(--duration-medium) var(--ease-exit-smooth),
     transform var(--duration-medium) var(--ease-exit-smooth),
@@ -501,9 +541,9 @@ html, body {{
 .slide.active {{
   z-index: 3;
   opacity: 1; pointer-events: auto; visibility: visible;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
   filter: brightness(1);
-  box-shadow: -18px 0 48px rgba(8, 22, 18, 0.22);
+  box-shadow: -24px 0 64px rgba(8, 22, 18, 0.28);
   transition:
     opacity var(--duration-slow) var(--ease-flow),
     transform var(--duration-slow) var(--ease-flow),
@@ -1054,7 +1094,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   100% {{ transform: scaleX(1); }}
 }}
 .slide.active .capex-fill {{
-  animation: barGrowX 0.68s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: barGrowX 740ms var(--ease-out-expo) backwards;
 }}
 
 /* Slide 13 Animated 2D Vertical Grouped Bars */
@@ -1063,10 +1103,10 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   100% {{ transform: scaleY(1); }}
 }}
 .slide.active .anim-bar {{
-  animation: barGrowY 0.68s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: barGrowY 720ms var(--ease-opus-spring) backwards;
 }}
 .slide.active .anim-bar-lbl {{
-  animation: pbFadeIn 0.36s ease backwards;
+  animation: pbFadeIn 420ms var(--ease-flow) backwards;
 }}
 
 /* Slide 15 Editorial Portrait Frame Cards (Role Removed · Taller Balanced Portraits) */
@@ -1116,91 +1156,141 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 .member-email {{ font-family: var(--font-mono); font-size: 12.8px; color: var(--muted); word-break: break-all; }}
 
 /* =========================================================================
-   CHOREOGRAPHED ARCHITECTURAL LUXURY MOTION ENGINE
-   (animate + impeccable-animate + choreograph · Non-Uniform Shrinking Wave)
+   OPUS 5.5 EDITORIAL KINETIC + VOX DATA + 3D SPRING MOTION ENGINE
+   (Two-Stage Cinema Beat · Always-On by Default · Opt-in ?reduced=1 Only)
 ========================================================================== */
 .count-val {{ font-variant-numeric: lining-nums; display: inline; }}
 
-/* Lead Beat: Headline Clip-Path Baseline Reveal (Negative top/bottom margin protects Thai tone marks!) */
+/* Opus 5.5 Highlighter Marker Wipe (OIAWkkSO4WY 7:37 Style · Dark Ink Readable at t=0!) */
+.kw-mark, .kw-mark-terra, .kw-mark-gold, .kw-mark-dark {{
+  position: relative; display: inline-block; z-index: 1;
+  padding: 0 9px; margin: 0 2px; border-radius: 6px;
+}}
+.kw-mark::before, .kw-mark-terra::before, .kw-mark-gold::before, .kw-mark-dark::before {{
+  content: ''; position: absolute; inset: 3px 0 1px 0; z-index: -1; border-radius: 6px;
+  transform-origin: left center; transform: scaleX(0);
+}}
+.kw-mark::before {{ background: rgba(58, 107, 87, 0.22); }}
+.kw-mark-terra::before {{ background: rgba(224, 114, 74, 0.34); }}
+.kw-mark-gold::before {{ background: rgba(217, 167, 106, 0.42); }}
+.kw-mark-dark::before {{ background: rgba(194, 89, 58, 0.88); }}
+@keyframes kwWipeIn {{
+  0% {{ transform: scaleX(0); opacity: 0.4; }}
+  100% {{ transform: scaleX(1); opacity: 1; }}
+}}
+.slide.active .kw-mark::before,
+.slide.active .kw-mark-terra::before,
+.slide.active .kw-mark-gold::before,
+.slide.active .kw-mark-dark::before {{
+  animation: kwWipeIn 580ms var(--ease-out-expo) 410ms forwards;
+}}
+
+/* Vox Documentary Multiplier / KPI Spring Badge (OIAWkkSO4WY 11:20 Style) */
+@keyframes voxBadgePop {{
+  0% {{ opacity: 0; transform: scale(0.58) rotate(-4deg) translate3d(0, 16px, 0); }}
+  100% {{ opacity: 1; transform: scale(1) rotate(0deg) translate3d(0, 0, 0); }}
+}}
+.vox-badge {{
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 11px; border-radius: 5px;
+  background: var(--clay-gold); color: var(--forest-deep);
+  font-family: var(--font-mono); font-weight: 800; font-size: 0.72em;
+  box-shadow: 0 4px 12px rgba(20, 51, 43, 0.22);
+}}
+.slide.active .vox-badge {{
+  animation: voxBadgePop 560ms var(--ease-opus-spring) 520ms backwards;
+}}
+
+/* Beat 1 (+160ms Post-Open): Kinetic Headline Reveal + Sweeping Rule */
 @keyframes kickerGlide {{
-  0% {{ opacity: 0; transform: translate3d(0, 10px, 0); }}
+  0% {{ opacity: 0; transform: translate3d(-24px, 0, 0); }}
   100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
 }}
 @keyframes titleBaselineReveal {{
-  0% {{ opacity: 0.01; transform: translate3d(0, 22px, 0); clip-path: inset(-10% -6% 105% -6%); }}
-  100% {{ opacity: 1; transform: translate3d(0, 0, 0); clip-path: inset(-28% -6% -24% -6%); }}
+  0% {{ opacity: 0.01; transform: translate3d(0, 34px, 0) scale(0.98); clip-path: inset(-10% -6% 105% -6%); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(-28% -6% -24% -6%); }}
 }}
 .slide.active .mag-kicker {{
-  animation: kickerGlide 400ms var(--ease-flow) 25ms backwards;
+  animation: kickerGlide 460ms var(--ease-flow) 150ms backwards;
 }}
 .slide.active h2.mag-title,
 .slide.active h1.mag-h1 {{
-  animation: titleBaselineReveal 560ms var(--ease-out-expo) 40ms backwards;
+  animation: titleBaselineReveal 620ms var(--ease-opus-spring) 185ms backwards;
 }}
 
-/* Organic Flowing Wave Primitives (Driven by JS exponential shrinking delay var(--d)) */
+/* Beat 2 (+290ms Post-Open): Expressive 3D Perspective Spring & Kinetic Primitives */
+@keyframes srSpring3D {{
+  0% {{ opacity: 0; transform: perspective(1200px) translate3d(0, 48px, 0) rotateX(10deg) scale(0.92); }}
+  100% {{ opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1); }}
+}}
 @keyframes srRise {{
-  0% {{ opacity: 0; transform: translate3d(0, 24px, 0); }}
-  100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
+  0% {{ opacity: 0; transform: translate3d(0, 42px, 0) scale(0.96); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); }}
 }}
 @keyframes srLeft {{
-  0% {{ opacity: 0; transform: translate3d(-32px, 0, 0); }}
-  100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
+  0% {{ opacity: 0; transform: translate3d(-56px, 0, 0) scale(0.97); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); }}
 }}
 @keyframes srRight {{
-  0% {{ opacity: 0; transform: translate3d(32px, 0, 0); }}
-  100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
+  0% {{ opacity: 0; transform: translate3d(56px, 0, 0) scale(0.97); }}
+  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); }}
 }}
 @keyframes srPop {{
-  0% {{ opacity: 0; transform: scale(0.94) translate3d(0, 14px, 0); }}
+  0% {{ opacity: 0; transform: scale(0.85) translate3d(0, 26px, 0); }}
   100% {{ opacity: 1; transform: scale(1) translate3d(0, 0, 0); }}
 }}
 @keyframes srCurtain {{
-  0% {{ opacity: 0.01; clip-path: inset(100% 0 0 0); transform: scale(1.045); }}
+  0% {{ opacity: 0.01; clip-path: inset(100% 0 0 0); transform: scale(1.07); }}
   100% {{ opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1); }}
 }}
 @keyframes towsTL {{
-  0% {{ opacity: 0; transform: translate3d(-22px, -16px, 0) scale(0.96); }}
-  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); }}
+  0% {{ opacity: 0; transform: perspective(1200px) translate3d(-40px, -28px, 0) rotateY(8deg) rotateX(-6deg) scale(0.90); }}
+  100% {{ opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1); }}
 }}
 @keyframes towsTR {{
-  0% {{ opacity: 0; transform: translate3d(22px, -16px, 0) scale(0.96); }}
-  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); }}
+  0% {{ opacity: 0; transform: perspective(1200px) translate3d(40px, -28px, 0) rotateY(-8deg) rotateX(-6deg) scale(0.90); }}
+  100% {{ opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1); }}
 }}
 @keyframes towsBL {{
-  0% {{ opacity: 0; transform: translate3d(-22px, 16px, 0) scale(0.96); }}
-  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); }}
+  0% {{ opacity: 0; transform: perspective(1200px) translate3d(-40px, 28px, 0) rotateY(8deg) rotateX(6deg) scale(0.90); }}
+  100% {{ opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1); }}
 }}
 @keyframes towsBR {{
-  0% {{ opacity: 0; transform: translate3d(22px, 16px, 0) scale(0.96); }}
-  100% {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); }}
+  0% {{ opacity: 0; transform: perspective(1200px) translate3d(40px, 28px, 0) rotateY(-8deg) rotateX(6deg) scale(0.90); }}
+  100% {{ opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1); }}
 }}
 @keyframes ruleExpandX {{
   0% {{ transform: scaleX(0); opacity: 0.35; }}
   100% {{ transform: scaleX(1); opacity: 1; }}
 }}
 @keyframes focalGalleryGlide {{
-  0% {{ opacity: 0; transform: translate3d(26px, 0, 0); }}
-  100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
+  0% {{ opacity: 0; transform: perspective(1200px) translate3d(52px, 12px, 0) rotateY(-6deg) scale(0.95); }}
+  100% {{ opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) scale(1); }}
 }}
-.slide.active .focal-pop {{ animation: focalGalleryGlide 520ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 80ms)) backwards; }}
-.slide.active [data-anim="rise"] {{ animation: srRise 500ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 70ms)) backwards; }}
-.slide.active [data-anim="left"] {{ animation: srLeft 520ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 70ms)) backwards; }}
-.slide.active [data-anim="right"] {{ animation: srRight 520ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 70ms)) backwards; }}
-.slide.active [data-anim="pop"] {{ animation: srPop 480ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 75ms)) backwards; }}
-.slide.active [data-anim="curtain"] {{ animation: srCurtain 640ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 40ms + 110ms)) backwards; }}
-.slide.active [data-anim="tows-tl"] {{ animation: towsTL 540ms var(--ease-flow) var(--d, 80ms) backwards; }}
-.slide.active [data-anim="tows-tr"] {{ animation: towsTR 540ms var(--ease-flow) var(--d, 155ms) backwards; }}
-.slide.active [data-anim="tows-bl"] {{ animation: towsBL 540ms var(--ease-flow) var(--d, 155ms) backwards; }}
-.slide.active [data-anim="tows-br"] {{ animation: towsBR 540ms var(--ease-flow) var(--d, 225ms) backwards; }}
-.slide.active .mag-rule::before {{ transform-origin: left center; animation: ruleExpandX 480ms var(--ease-out-expo) 60ms backwards; }}
-.slide.active .mag-rule::after {{ transform-origin: left center; animation: ruleExpandX 580ms var(--ease-out-expo) 115ms backwards; }}
+.slide.active .focal-pop {{ animation: focalGalleryGlide 600ms var(--ease-opus-spring) var(--d, calc(var(--i, 0) * 65ms + 290ms)) backwards; }}
+.slide.active [data-anim="spring3d"] {{ animation: srSpring3D 640ms var(--ease-opus-spring) var(--d, calc(var(--i, 0) * 65ms + 290ms)) backwards; }}
+.slide.active [data-anim="rise"] {{ animation: srRise 580ms var(--ease-opus-spring) var(--d, calc(var(--i, 0) * 60ms + 280ms)) backwards; }}
+.slide.active [data-anim="left"] {{ animation: srLeft 580ms var(--ease-opus-spring) var(--d, calc(var(--i, 0) * 60ms + 280ms)) backwards; }}
+.slide.active [data-anim="right"] {{ animation: srRight 580ms var(--ease-opus-spring) var(--d, calc(var(--i, 0) * 60ms + 280ms)) backwards; }}
+.slide.active [data-anim="pop"] {{ animation: srPop 560ms var(--ease-opus-spring) var(--d, calc(var(--i, 0) * 60ms + 290ms)) backwards; }}
+.slide.active [data-anim="curtain"] {{ animation: srCurtain 720ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 65ms + 300ms)) backwards; }}
+.slide.active [data-anim="tows-tl"] {{ animation: towsTL 650ms var(--ease-opus-spring) var(--d, 290ms) backwards; }}
+.slide.active [data-anim="tows-tr"] {{ animation: towsTR 650ms var(--ease-opus-spring) var(--d, 415ms) backwards; }}
+.slide.active [data-anim="tows-bl"] {{ animation: towsBL 650ms var(--ease-opus-spring) var(--d, 415ms) backwards; }}
+.slide.active [data-anim="tows-br"] {{ animation: towsBR 650ms var(--ease-opus-spring) var(--d, 520ms) backwards; }}
+.slide.active .mag-rule::before {{ transform-origin: left center; animation: ruleExpandX 500ms var(--ease-out-expo) 230ms backwards; }}
+.slide.active .mag-rule::after {{ transform-origin: left center; animation: ruleExpandX 620ms var(--ease-out-expo) 295ms backwards; }}
+
+/* Slide 11 Dedicated 2D + 3D Synchronized Zone Grid Wave */
+.slide[data-slide="11"].active #zone-grid-16 .zone-focus-btn {{
+  animation: srPop 460ms var(--ease-opus-spring) var(--zd11, 340ms) backwards;
+}}
 
 /* Slide 01 Signature: Opening Curtain Drift + Seal SVG Draw + Gold Shimmer Line */
 @keyframes coverCinemaDrift {{
-  0% {{ transform: scale(1.09) translate3d(1.2%, 0, 0); }}
-  6% {{ transform: scale(1.015) translate3d(0, 0, 0); }}
-  100% {{ transform: scale(1.065) translate3d(-0.9%, -0.45%, 0); }}
+  0% {{ transform: scale(1.12) translate3d(1.5%, 0, 0); }}
+  7% {{ transform: scale(1.02) translate3d(0, 0, 0); }}
+  100% {{ transform: scale(1.075) translate3d(-1.0%, -0.5%, 0); }}
 }}
 .slide.active .cover-full-bg {{
   animation: coverCinemaDrift 22s var(--ease-flow) forwards;
@@ -1211,18 +1301,18 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   100% {{ stroke-dashoffset: 0; opacity: 1; }}
 }}
 @keyframes heartPop {{
-  0% {{ opacity: 0; transform: scale(0.52); }}
-  72% {{ opacity: 1; transform: scale(1.12); }}
+  0% {{ opacity: 0; transform: scale(0.45); }}
+  72% {{ opacity: 1; transform: scale(1.18); }}
   100% {{ opacity: 1; transform: scale(1); }}
 }}
 .aunjai-seal-svg .seal-ring,
 .aunjai-seal-svg .seal-roof,
 .aunjai-seal-svg .seal-frame {{ stroke-dasharray: 102; stroke-dashoffset: 102; }}
 .aunjai-seal-svg .seal-heart {{ transform-origin: 32px 34px; opacity: 0; }}
-.slide.active .aunjai-seal-svg .seal-ring {{ animation: sealStrokeDraw 680ms var(--ease-out-expo) 70ms forwards; }}
-.slide.active .aunjai-seal-svg .seal-roof {{ animation: sealStrokeDraw 520ms var(--ease-out-expo) 230ms forwards; }}
-.slide.active .aunjai-seal-svg .seal-frame {{ animation: sealStrokeDraw 520ms var(--ease-out-expo) 350ms forwards; }}
-.slide.active .aunjai-seal-svg .seal-heart {{ animation: heartPop 440ms var(--ease-flow) 490ms forwards; }}
+.slide.active .aunjai-seal-svg .seal-ring {{ animation: sealStrokeDraw 700ms var(--ease-out-expo) 150ms forwards; }}
+.slide.active .aunjai-seal-svg .seal-roof {{ animation: sealStrokeDraw 540ms var(--ease-out-expo) 310ms forwards; }}
+.slide.active .aunjai-seal-svg .seal-frame {{ animation: sealStrokeDraw 540ms var(--ease-out-expo) 430ms forwards; }}
+.slide.active .aunjai-seal-svg .seal-heart {{ animation: heartPop 480ms var(--ease-opus-spring) 560ms forwards; }}
 
 @keyframes coverBarDraw {{
   0% {{ transform: scaleX(0); opacity: 0.4; }}
@@ -1238,29 +1328,29 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   background-size: 240% 100%;
 }}
 .slide.active .cover-terra-bar {{
-  animation: coverBarDraw 580ms var(--ease-out-expo) 90ms backwards, goldBarSheen 3.6s ease-in-out 0.9s infinite;
+  animation: coverBarDraw 620ms var(--ease-out-expo) 210ms backwards, goldBarSheen 3.4s ease-in-out 1.0s infinite;
 }}
 
 /* Slide 03 Signature: White Space Row Subtle Warm Gold Sweep */
 @keyframes rowHighlightGlow {{
   0%, 100% {{ box-shadow: inset 0 0 0 0 rgba(217, 167, 106, 0); }}
-  50% {{ box-shadow: inset 7px 0 0 0 var(--clay-gold); }}
+  50% {{ box-shadow: inset 8px 0 0 0 var(--clay-gold); }}
 }}
-.slide.active .aunjai-highlight-row {{ animation: srPop 500ms var(--ease-flow) 260ms backwards, rowHighlightGlow 3.2s ease-in-out 0.95s infinite; }}
+.slide.active .aunjai-highlight-row {{ animation: srPop 580ms var(--ease-opus-spring) 560ms backwards, rowHighlightGlow 3.0s ease-in-out 1.2s infinite; }}
 
-/* Slide 04 Signature: Live Zero-Tech Data Flow Pulse Sequence (Zero transform/opacity collision!) */
+/* Slide 04 Signature: Live Zero-Tech Data Flow Pulse Sequence (Beat 2 Post-Open!) */
 @keyframes flowStepPulse {{
   0%, 70%, 100% {{ box-shadow: 0 0 0 0 rgba(194, 89, 58, 0); }}
-  18%, 36% {{ box-shadow: 0 8px 22px rgba(20, 51, 43, 0.22), 0 0 0 2px rgba(217, 167, 106, 0.55); }}
+  18%, 36% {{ box-shadow: 0 10px 26px rgba(20, 51, 43, 0.25), 0 0 0 2.5px rgba(217, 167, 106, 0.72); }}
 }}
 @keyframes flowArrowBob {{
   0%, 100% {{ transform: translate3d(0, 0, 0); opacity: 0.78; }}
-  50% {{ transform: translate3d(0, 4px, 0); opacity: 1; }}
+  50% {{ transform: translate3d(0, 5px, 0); opacity: 1; }}
 }}
-.slide.active .flow-step-1 {{ animation: srRise 480ms var(--ease-flow) 110ms backwards, flowStepPulse 4.2s ease-in-out 0.9s infinite; }}
-.slide.active .flow-step-2 {{ animation: srRise 480ms var(--ease-flow) 205ms backwards, flowStepPulse 4.2s ease-in-out 2.3s infinite; }}
-.slide.active .flow-step-3 {{ animation: srRise 480ms var(--ease-flow) 285ms backwards, flowStepPulse 4.2s ease-in-out 3.7s infinite; }}
-.slide.active .flow-arrow-anim {{ animation: flowArrowBob 1.6s ease-in-out infinite; }}
+.slide.active .flow-step-1 {{ animation: srSpring3D 580ms var(--ease-opus-spring) 340ms backwards, flowStepPulse 4.0s ease-in-out 1.2s infinite; }}
+.slide.active .flow-step-2 {{ animation: srSpring3D 580ms var(--ease-opus-spring) 470ms backwards, flowStepPulse 4.0s ease-in-out 2.5s infinite; }}
+.slide.active .flow-step-3 {{ animation: srSpring3D 580ms var(--ease-opus-spring) 590ms backwards, flowStepPulse 4.0s ease-in-out 3.8s infinite; }}
+.slide.active .flow-arrow-anim {{ animation: flowArrowBob 1.5s ease-in-out infinite; }}
 .photo-zoom-card img {{ transition: transform 420ms var(--ease-flow); }}
 @media (hover: hover) and (pointer: fine) {{
   .photo-zoom-card:hover img {{ transform: scale(1.045); }}
@@ -1271,10 +1361,10 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   0% {{ stroke-dashoffset: 52; }}
   100% {{ stroke-dashoffset: 0; }}
 }}
-.slide.active .road-flow-dash {{ animation: roadDashFlow 2.2s linear infinite; }}
+.slide.active .road-flow-dash {{ animation: roadDashFlow 2.0s linear infinite; }}
 
-/* Slide 08 Signature: Vertical Research Flow Arrow Bounce */
-.slide.active .need-arrow {{ animation: flowArrowBob 2.0s ease-in-out infinite; }}
+/* Slide 08 Signature: Vertical Research Flow Arrow Bounce + Top Badge Pop */
+.slide.active .need-arrow {{ animation: flowArrowBob 1.9s ease-in-out infinite; }}
 
 /* Slide 09 Signature: Explorer Trail Draw-In + Centered SVG Pin Pops + Animated OECD/Kotter Gauges */
 @keyframes trailDraw {{
@@ -1291,11 +1381,11 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 }}
 @keyframes breakevenPulse {{
   0%, 100% {{ transform: scaleY(1); box-shadow: 0 0 0 0 rgba(194,89,58,0.55); }}
-  50% {{ transform: scaleY(1.16); box-shadow: 0 0 10px 2px rgba(194,89,58,0.72); }}
+  50% {{ transform: scaleY(1.2); box-shadow: 0 0 12px 2px rgba(194,89,58,0.8); }}
 }}
 .trail-halo-path {{ stroke-dasharray: 102; stroke-dashoffset: 102; }}
-.slide.active .trail-halo-path {{ animation: trailDraw 920ms var(--ease-out-expo) 80ms forwards; }}
-.slide.active .trail-dash-path {{ animation: trailDashMarch 2.4s linear infinite; }}
+.slide.active .trail-halo-path {{ animation: trailDraw 980ms var(--ease-out-expo) 260ms forwards; }}
+.slide.active .trail-dash-path {{ animation: trailDashMarch 2.2s linear infinite; }}
 .trail-pin-g {{
   cursor: pointer;
   transform-box: fill-box; transform-origin: center center;
@@ -1315,40 +1405,40 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   transition: border-color var(--duration-quick) var(--ease-flow), background-color var(--duration-quick) var(--ease-flow);
 }}
 .gauge-fill-anim {{ transform-origin: left center; }}
-.slide.active .gauge-fill-anim {{ animation: gaugeFillX 680ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 65ms + 160ms)) backwards; }}
-.slide.active .breakeven-marker {{ animation: breakevenPulse 2.2s ease-in-out 0.8s infinite; }}
+.slide.active .gauge-fill-anim {{ animation: gaugeFillX 760ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 75ms + 380ms)) backwards; }}
+.slide.active .breakeven-marker {{ animation: breakevenPulse 2.0s ease-in-out 1.0s infinite; }}
 
-/* Slide 13 Signature: Payback SVG Stroke Draw-In + Pulsing Ring */
+/* Slide 13 Signature: Payback SVG Stroke Draw-In + Pulsing Ring (Beat 2 Post-Open!) */
 @keyframes pbLineDraw {{
   0% {{ stroke-dashoffset: 102; }}
   100% {{ stroke-dashoffset: 0; }}
 }}
 @keyframes pbHaloPulse {{
-  0%, 100% {{ transform: scale(1); opacity: 0.25; }}
-  50% {{ transform: scale(1.42); opacity: 0.55; }}
+  0%, 100% {{ transform: scale(1); opacity: 0.28; }}
+  50% {{ transform: scale(1.48); opacity: 0.62; }}
 }}
 @keyframes pbFadeIn {{
-  0% {{ opacity: 0; transform: translate3d(0, 8px, 0); }}
+  0% {{ opacity: 0; transform: translate3d(0, 10px, 0); }}
   100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
 }}
 .pb-draw-base {{ stroke-dasharray: 102; stroke-dashoffset: 102; }}
-.slide.active .pb-draw-base {{ animation: pbLineDraw 880ms var(--ease-out-expo) 90ms forwards; }}
-.slide.active .pb-draw-low {{ animation: pbFadeIn 540ms var(--ease-flow) 240ms backwards; }}
-.slide.active .pb-pos-area {{ animation: pbFadeIn 520ms var(--ease-flow) 400ms backwards; }}
-.slide.active .pb-callout-group {{ animation: pbFadeIn 420ms var(--ease-flow) 420ms backwards; }}
-.slide.active .pb-pulse-ring {{ animation: pbHaloPulse 2.2s ease-in-out 0.9s infinite; }}
+.slide.active .pb-draw-base {{ animation: pbLineDraw 960ms var(--ease-out-expo) 360ms forwards; }}
+.slide.active .pb-draw-low {{ animation: pbFadeIn 560ms var(--ease-flow) 520ms backwards; }}
+.slide.active .pb-pos-area {{ animation: pbFadeIn 540ms var(--ease-flow) 680ms backwards; }}
+.slide.active .pb-callout-group {{ animation: voxBadgePop 560ms var(--ease-opus-spring) 720ms backwards; }}
+.slide.active .pb-pulse-ring {{ animation: pbHaloPulse 2.0s ease-in-out 1.1s infinite; }}
 #pb-active-ring {{ transition: cx 340ms var(--ease-flow), cy 340ms var(--ease-flow); }}
 
-/* Slide 15 Signature: Upward Architectural Portrait Curtain Reveal */
+/* Slide 15 Signature: Upward Architectural Portrait Curtain Reveal (Beat 2 Post-Open!) */
 @keyframes portraitCurtain {{
-  0% {{ clip-path: inset(100% 0 0 0); transform: scale(1.07); }}
+  0% {{ clip-path: inset(100% 0 0 0); transform: scale(1.09); }}
   100% {{ clip-path: inset(0 0 0 0); transform: scale(1); }}
 }}
 .slide.active .member-v-card .member-photo-box img {{
-  animation: portraitCurtain 680ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 50ms + 110ms)) backwards;
+  animation: portraitCurtain 760ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 75ms + 340ms)) backwards;
 }}
 .slide.active .member-v-card .member-stamp {{
-  animation: pbFadeIn 380ms var(--ease-flow) calc(var(--d, 140ms) + 210ms) backwards;
+  animation: voxBadgePop 520ms var(--ease-opus-spring) calc(var(--d, 340ms) + 260ms) backwards;
 }}
 
 /* AUTO-HIDE PRESENTER DOCK (Asymmetric Open 260ms / Close 170ms · Zero ease-in!) */
@@ -1427,40 +1517,42 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   border-radius: 3px; padding: 1px 6px; font-family: var(--font-mono); font-size: 12px; font-weight: 700;
 }}
 
-/* Accessible Gentle Opacity-Only Reduced Motion (No spatial sweeps · Keeps calm state clarity!) */
-@media (prefers-reduced-motion: reduce) {{
-  *, *::before, *::after {{
-    animation: none !important;
-  }}
-  .slide, .slide.dir-prev, .slide.dir-next, .slide.slide-exit-next, .slide.slide-exit-prev, .slide.active {{
-    transform: none !important;
-    filter: none !important;
-    transition: opacity 200ms ease, visibility 0s linear 200ms !important;
-  }}
-  .slide.active {{
-    transition: opacity 200ms ease, visibility 0s linear 0s !important;
-  }}
-  #bmc-modal, #whatif-modal, #qr-modal, #slide-drawer, #presenter-hud {{
-    transition: opacity 180ms ease, visibility 0s linear 180ms !important;
-  }}
-  #bmc-modal.open, #whatif-modal.open, #qr-modal.open, #slide-drawer.open, #presenter-hud.revealed, #presenter-hud.pinned {{
-    transition: opacity 180ms ease, visibility 0s linear 0s !important;
-  }}
-  #bmc-modal-card, #whatif-modal-card, #qr-modal-card {{
-    transform: none !important;
-    transition: opacity 180ms ease !important;
-  }}
-  .aunjai-seal-svg .seal-ring, .aunjai-seal-svg .seal-roof, .aunjai-seal-svg .seal-frame,
-  .trail-halo-path, .pb-draw-base {{ stroke-dashoffset: 0 !important; }}
-  .aunjai-seal-svg .seal-heart {{ opacity: 1 !important; }}
-  .cover-full-bg {{ transform: none !important; }}
+/* Opt-In Reduced Motion ONLY via ?reduced=1 (Never blocked by Windows SPI_GETCLIENTAREAANIMATION=False!) */
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {{
+  animation: none !important;
 }}
+html[data-motion="reduced"] .slide,
+html[data-motion="reduced"] .slide.dir-prev,
+html[data-motion="reduced"] .slide.dir-next,
+html[data-motion="reduced"] .slide.slide-exit-next,
+html[data-motion="reduced"] .slide.slide-exit-prev,
+html[data-motion="reduced"] .slide.active {{
+  transform: none !important;
+  filter: none !important;
+  transition: opacity 200ms ease, visibility 0s linear 200ms !important;
+}}
+html[data-motion="reduced"] .slide.active {{
+  transition: opacity 200ms ease, visibility 0s linear 0s !important;
+}}
+html[data-motion="reduced"] .kw-mark::before,
+html[data-motion="reduced"] .kw-mark-terra::before,
+html[data-motion="reduced"] .kw-mark-gold::before,
+html[data-motion="reduced"] .kw-mark-dark::before {{ transform: scaleX(1) !important; }}
+html[data-motion="reduced"] .aunjai-seal-svg .seal-ring,
+html[data-motion="reduced"] .aunjai-seal-svg .seal-roof,
+html[data-motion="reduced"] .aunjai-seal-svg .seal-frame,
+html[data-motion="reduced"] .trail-halo-path,
+html[data-motion="reduced"] .pb-draw-base {{ stroke-dashoffset: 0 !important; }}
+html[data-motion="reduced"] .aunjai-seal-svg .seal-heart {{ opacity: 1 !important; }}
+html[data-motion="reduced"] .cover-full-bg {{ transform: none !important; }}
 </style>
 </head>
 <body>
 <div id="stage-root">
 <div id="deck-scale">
 <div id="paper-grain"></div>
+<div id="slide-wipe-flash" aria-hidden="true"></div>
+<div id="cinema-vf" aria-hidden="true"><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span></div>
 <div id="deck-progress-track" aria-hidden="true"><div id="deck-progress-fill"></div></div>
 
 <!-- =====================================================================
@@ -1495,7 +1587,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
     <!-- Center Hero Typography (No Box, Floating Over Feathered Blur + Shadow) -->
     <div style="max-width:1040px;">
       <div class="cover-terra-bar" style="width:92px;height:5px;background:var(--terracotta);margin-bottom:22px;box-shadow:0 2px 12px rgba(0,0,0,0.6);"></div>
-      <h1 class="mag-h1" data-anim="rise" style="--i:1;color:#FFFFFF;">อุ่นใจ เวลเนส<br/>เนอร์สซิ่งโฮม ขอนแก่น</h1>
+      <h1 class="mag-h1" data-anim="rise" style="--i:0;color:#FFFFFF;"><span class="kw-mark-dark">อุ่นใจ เวลเนส</span><br/>เนอร์สซิ่งโฮม ขอนแก่น</h1>
       <div data-anim="rise" style="--i:3;font-family:var(--font-serif-num);font-size:42px;font-style:italic;font-weight:700;color:var(--clay-gold);margin-top:8px;">
         AunJai Wellness Residence Khon Kaen
       </div>
@@ -1566,7 +1658,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 
     <div class="trav-panel">
       <div class="mag-kicker">{icon("award", 18)} 5 ประเด็นตัดสินใจลงทุน</div>
-      <h2 class="mag-title">คืนทุนไวใน {base['payback_years']:.2f} ปี พร้อมแผนคุมความเสี่ยงกรณีเข้าพักต่ำชัดเจน</h2>
+      <h2 class="mag-title">คืนทุนไวใน <span class="kw-mark-terra">{base['payback_years']:.2f} ปี</span> พร้อมแผนคุมความเสี่ยงกรณีเข้าพักต่ำชัดเจน</h2>
       <div class="mag-rule"></div>
 
       <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;">
@@ -1650,7 +1742,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 
     <div class="trav-panel">
       <div class="mag-kicker">{icon("compass", 18)} COMPETITIVE LANDSCAPE IN KHON KAEN</div>
-      <h2 class="mag-title">คู่แข่งขอนแก่นเน้นผู้ป่วยติดเตียง — เปิดช่องว่างชัดเจนให้ Active Wellness</h2>
+      <h2 class="mag-title">คู่แข่งขอนแก่นเน้นผู้ป่วยติดเตียง — เปิดช่องว่างชัดเจนให้ <span class="kw-mark-gold">Active Wellness</span></h2>
       <div class="mag-rule"></div>
 
       <div class="exhibit-card" style="flex:1;justify-content:space-between;gap:14px;">
@@ -1720,12 +1812,12 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 ====================================================================== -->
 <section class="slide" data-slide="04" data-title="กลุ่มเป้าหมาย Wellness และ Zero-Tech">
   <div class="mag-kicker">{icon("heart_pulse", 18)} TARGET PERSONA · WELLNESS 4 DIMENSIONS · CAREGIVER-FIRST TECH</div>
-  <h2 class="mag-title">แยกบทบาท "ผู้ใช้" ออกจาก "ผู้จ่าย" และออกแบบเทคโนโลยีให้อยู่ฝั่งผู้ดูแลทั้งหมด</h2>
+  <h2 class="mag-title">แยกบทบาท <span class="kw-mark">"ผู้ใช้"</span> ออกจาก <span class="kw-mark-terra">"ผู้จ่าย"</span> และออกแบบเทคโนโลยีให้อยู่ฝั่งผู้ดูแลทั้งหมด</h2>
   <div class="mag-rule"></div>
 
   <div style="flex:1;display:flex;flex-direction:column;gap:18px;min-height:0;">
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;">
-      <div class="exhibit-card lift-card" data-anim="rise" style="--i:0;border-top:5px solid var(--forest);padding:18px 22px;justify-content:space-between;">
+      <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:0;border-top:5px solid var(--forest);padding:18px 22px;justify-content:space-between;">
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
           <span class="exhibit-title">{icon("users", 22)} ผู้ใช้ &amp; ผู้จ่ายเงิน</span>
           <span class="hero-num terra" style="font-size:40px;">I</span>
@@ -1736,7 +1828,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
         </div>
       </div>
 
-      <div class="exhibit-card lift-card" data-anim="rise" style="--i:2;border-top:5px solid var(--terracotta);padding:18px 22px;justify-content:space-between;">
+      <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:1;border-top:5px solid var(--terracotta);padding:18px 22px;justify-content:space-between;">
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
           <span class="exhibit-title" style="color:var(--terracotta);">{icon("sun", 22)} Wellness 4 มิติ</span>
           <span class="hero-num terra" style="font-size:40px;">II</span>
@@ -1748,7 +1840,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
         </div>
       </div>
 
-      <div class="exhibit-card lift-card" data-anim="rise" style="--i:4;background:var(--forest);color:var(--travertine);border-color:var(--forest);border-top:5px solid var(--clay-gold);padding:18px 22px;justify-content:space-between;">
+      <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:2;background:var(--forest);color:var(--travertine);border-color:var(--forest);border-top:5px solid var(--clay-gold);padding:18px 22px;justify-content:space-between;">
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
           <span class="exhibit-title" style="color:var(--clay-gold);">{icon("tablet", 22)} Caregiver-First Tech</span>
           <span class="hero-num gold-txt" style="font-size:40px;">III</span>
@@ -1825,7 +1917,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
     <!-- Left Full-Size 2x2 Bold TOWS Matrix (Zero 3D, Huge Projector Fonts) -->
     <div class="trav-panel" style="padding-right:38px;">
       <div class="mag-kicker">{icon("target", 18)} STRATEGIC FORMULATION · TOWS MATRIX (WEEK 5)</div>
-      <h2 class="mag-title">กลยุทธ์ TOWS 4 ด้าน: เจาะตลาด มข. ด้วย Day-Care และคุมความเสี่ยงจุดคุ้มทุน</h2>
+      <h2 class="mag-title">กลยุทธ์ <span class="kw-mark-terra">TOWS 4 ด้าน</span>: เจาะตลาด มข. ด้วย <span class="kw-mark-gold">Day-Care</span> และคุมความเสี่ยงจุดคุ้มทุน</h2>
       <div class="mag-rule"></div>
 
       <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px;min-height:0;">
@@ -1925,7 +2017,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   <div style="display:flex;justify-content:space-between;align-items:flex-end;">
     <div>
       <div class="mag-kicker">{icon("layers", 18)} THAI SME BUSINESS MODEL CANVAS (1 PAGE · CLICK ANY BLOCK TO ZOOM)</div>
-      <h2 class="mag-title">BMC 9 ช่องเชื่อมโยงตรงกับโมเดล 30 เตียง + Day-Care และโครงสร้างภาษี SME ไทย</h2>
+      <h2 class="mag-title"><span class="kw-mark">BMC 9 ช่อง</span> เชื่อมโยงตรงกับโมเดล <span class="kw-mark-gold">30 เตียง + Day-Care</span> และโครงสร้างภาษี SME ไทย</h2>
     </div>
     <span style="font-family:var(--font-mono);font-size:15px;color:var(--terracotta);font-weight:800;white-space:nowrap;flex-shrink:0;">CAPEX 7.755M · 100% EQUITY · คลิกช่องเพื่อขยาย</span>
   </div>
@@ -2069,15 +2161,18 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
     <div class="trav-panel" style="padding:38px 48px 52px 44px;justify-content:space-between;gap:14px;">
       <div>
         <div class="mag-kicker">{icon("map_pin", 18)} SITE SELECTION · REAL ROADS &amp; ESRI SATELLITE</div>
-        <h2 class="mag-title" style="font-size:33px;">เลือกรอบบึงแก่นนคร — อาคาร 820 ตร.ม. สงบและคุ้มค่าเช่า</h2>
+        <h2 class="mag-title" style="font-size:33px;">เลือก <span class="kw-mark-gold">รอบบึงแก่นนคร</span> — อาคาร 820 ตร.ม. สงบและคุ้มค่าเช่า</h2>
         <div class="mag-rule" style="margin:10px 0 14px 0;"></div>
 
-        <div data-anim="pop" style="--i:1;display:flex;align-items:center;justify-content:space-between;background:var(--cream-card);border:1.5px solid var(--hairline);border-left:6px solid var(--terracotta);padding:14px 20px;margin-bottom:14px;border-radius:5px;">
+        <div data-anim="spring3d" style="--i:0;display:flex;align-items:center;justify-content:space-between;background:var(--cream-card);border:1.5px solid var(--hairline);border-left:6px solid var(--terracotta);padding:14px 20px;margin-bottom:14px;border-radius:5px;">
           <div>
-            <div style="font-family:var(--font-mono);font-size:14px;color:var(--terracotta);font-weight:800;">WEIGHTED DECISION SCORE</div>
+            <div style="font-family:var(--font-mono);font-size:14px;color:var(--terracotta);font-weight:800;">WEIGHTED DECISION SCORE · VOX COMPARE</div>
             <div style="font-size:20px;font-weight:800;color:var(--ink);">โซน 2 รอบบึงแก่นนคร ชนะ โซน 1 กังสดาล</div>
           </div>
-          <div class="hero-num forest-txt" style="font-size:60px;"><span class="count-val" data-count="4.44" data-decimals="2">4.44</span> <span style="font-size:26px;color:var(--muted);">vs 3.40</span></div>
+          <div style="display:flex;align-items:baseline;gap:8px;">
+            <div class="hero-num forest-txt" style="font-size:60px;"><span class="count-val" data-count="4.44" data-decimals="2">4.44</span></div>
+            <span class="vox-badge">VS 3.40</span>
+          </div>
         </div>
       </div>
 
@@ -2115,12 +2210,12 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 ====================================================================== -->
 <section class="slide" data-slide="08" data-title="ความต้องการผู้ใช้เชื่อมบริการและพื้นที่">
   <div class="mag-kicker">{icon("book", 18)} EVIDENCE-BASED USER NEEDS · GRAPHIC TRANSLATION MAP</div>
-  <h2 class="mag-title">4 ความต้องการจากงานวิจัยไทย ถูกแปลงตรงสู่ "บริการ" และ "พื้นที่อาคาร"</h2>
+  <h2 class="mag-title">4 ความต้องการจากงานวิจัยไทย ถูกแปลงตรงสู่ <span class="kw-mark">"บริการ"</span> และ <span class="kw-mark-terra">"พื้นที่อาคาร"</span></h2>
   <div class="mag-rule"></div>
 
   <div style="flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;min-height:0;">
     <!-- Column 01 -->
-    <div class="exhibit-card lift-card" data-anim="rise" style="--i:0;padding:0;overflow:hidden;border-top:6px solid var(--forest);justify-content:space-between;">
+    <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:0;padding:0;overflow:hidden;border-top:6px solid var(--forest);justify-content:space-between;">
       <div style="background:var(--forest);color:#FFFFFF;padding:20px 22px;text-align:center;">
         <div style="width:68px;height:68px;margin:0 auto 10px auto;border-radius:50%;background:rgba(217,167,106,0.18);border:2.5px solid var(--clay-gold);color:var(--clay-gold);display:flex;align-items:center;justify-content:center;">
           {icon("shield", 34)}
@@ -2142,7 +2237,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
     </div>
 
     <!-- Column 02 -->
-    <div class="exhibit-card lift-card" data-anim="rise" style="--i:2;padding:0;overflow:hidden;border-top:6px solid var(--moss);justify-content:space-between;">
+    <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:1;padding:0;overflow:hidden;border-top:6px solid var(--moss);justify-content:space-between;">
       <div style="background:var(--moss);color:#FFFFFF;padding:20px 22px;text-align:center;">
         <div style="width:68px;height:68px;margin:0 auto 10px auto;border-radius:50%;background:rgba(255,255,255,0.16);border:2.5px solid #FAF7F2;color:#FAF7F2;display:flex;align-items:center;justify-content:center;">
           {icon("sun", 34)}
@@ -2164,7 +2259,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
     </div>
 
     <!-- Column 03 -->
-    <div class="exhibit-card lift-card" data-anim="rise" style="--i:4;padding:0;overflow:hidden;border-top:6px solid var(--terracotta);justify-content:space-between;">
+    <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:2;padding:0;overflow:hidden;border-top:6px solid var(--terracotta);justify-content:space-between;">
       <div style="background:var(--terracotta);color:#FFFFFF;padding:20px 22px;text-align:center;">
         <div style="width:68px;height:68px;margin:0 auto 10px auto;border-radius:50%;background:rgba(255,255,255,0.18);border:2.5px solid #FAF7F2;color:#FAF7F2;display:flex;align-items:center;justify-content:center;">
           {icon("tablet", 34)}
@@ -2186,7 +2281,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
     </div>
 
     <!-- Column 04 -->
-    <div class="exhibit-card lift-card" data-anim="rise" style="--i:6;padding:0;overflow:hidden;border-top:6px solid var(--ink);justify-content:space-between;">
+    <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:3;padding:0;overflow:hidden;border-top:6px solid var(--ink);justify-content:space-between;">
       <div style="background:var(--ink);color:#FFFFFF;padding:20px 22px;text-align:center;">
         <div style="width:68px;height:68px;margin:0 auto 10px auto;border-radius:50%;background:rgba(217,167,106,0.18);border:2.5px solid var(--clay-gold);color:var(--clay-gold);display:flex;align-items:center;justify-content:center;">
           {icon("stethoscope", 34)}
@@ -2216,7 +2311,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 ====================================================================== -->
 <section class="slide" data-slide="09" data-title="เส้นทางผู้ใช้ Kotter และตัวชี้วัด OECD">
   <div class="mag-kicker">{icon("compass", 18)} END-TO-END USER JOURNEY · KOTTER CHANGE · OECD KPIs</div>
-  <h2 class="mag-title">เส้นทาง 5 ขั้นพร้อมแผนลดแรงต้านทีมดูแลและเกณฑ์ ขยาย / ปรับ / พัก โครงการ</h2>
+  <h2 class="mag-title">เส้นทาง <span class="kw-mark">5 ขั้น</span> พร้อมแผนลดแรงต้านทีมดูแลและเกณฑ์ <span class="kw-mark-terra">ขยาย / ปรับ / พัก</span> โครงการ</h2>
   <div class="mag-rule"></div>
 
   <div style="flex:1;display:flex;flex-direction:column;gap:16px;min-height:0;">
@@ -2399,7 +2494,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
         <div>
           <div class="mag-kicker">{icon("ruler", 18)} ARCHITECTURAL PLAN · 1:1 SYNCED WITH 3D MODEL (SLIDE 11)</div>
-          <h2 class="mag-title" style="font-size:31px;white-space:nowrap;">ผังบริเวณ &amp; แปลน 2 ชั้น (ตรง 3 มิติ 1:1) · คลิกโซนดู 3D</h2>
+          <h2 class="mag-title" style="font-size:31px;white-space:nowrap;">ผังบริเวณ &amp; <span class="kw-mark-gold">แปลน 2 ชั้น</span> (ตรง 3 มิติ 1:1) · คลิกโซนดู 3D</h2>
         </div>
         <div class="tab-bar">
           <button type="button" class="tab-btn active" data-plan-tab="site">{icon("map_pin", 17)} 1. ผังบริเวณ</button>
@@ -3011,9 +3106,9 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;">
         <div style="min-width:0;">
           <div class="mag-kicker">{icon("cube", 18)} LIVING 3D KHON KAEN WORLD · 34 NPCS · 6 FAUNA · UD PARKING</div>
-          <h2 class="mag-title" style="font-size:23.5px;white-space:nowrap;">โมเดล 3 มิติเมืองขอนแก่น (ตรงหน้า 10 · 1:1)</h2>
+          <h2 class="mag-title" style="font-size:23.5px;white-space:nowrap;">โมเดล <span class="kw-mark-gold">3 มิติเมืองขอนแก่น</span> (ตรงหน้า 10 · 1:1)</h2>
         </div>
-        <div class="tab-bar" style="flex-wrap:nowrap;gap:4px;padding:4px;flex-shrink:0;">
+        <div class="tab-bar" data-anim="right" style="--i:0;flex-wrap:nowrap;gap:4px;padding:4px;flex-shrink:0;">
           <button type="button" class="tab-btn active" id="btn-3d-day" style="font-size:12.5px;padding:6px 7px;">{icon("sun", 13)} กลางวัน</button>
           <button type="button" class="tab-btn" id="btn-3d-sunset" style="font-size:12.5px;padding:6px 7px;">{icon("sunset", 13)} ยามเย็น</button>
           <button type="button" class="tab-btn" id="btn-3d-night" style="font-size:12.5px;padding:6px 7px;">{icon("moon", 13)} กลางคืน</button>
@@ -3025,7 +3120,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
       <div class="mag-rule" style="margin:10px 0 12px 0;"></div>
 
-      <div class="exhibit-card" style="flex:1;padding:10px;position:relative;overflow:hidden;background:#102520;min-height:0;">
+      <div class="exhibit-card" data-anim="curtain" style="--i:1;flex:1;padding:10px;position:relative;overflow:hidden;background:#102520;min-height:0;">
         <div id="sculta-3d-wrap" style="position:relative;flex:1 1 0;min-height:0;width:100%;overflow:hidden;border-radius:4px;">
           <canvas id="sculta-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;"></canvas>
           <img id="sculta-3d-fallback" src="./assets/3d/aunjai_building_iso.png" alt="Sculta 3D Building Isometric" style="display:none;width:100%;height:100%;object-fit:contain;"/>
@@ -3053,7 +3148,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 
     <!-- Right Deep Forest Interactive Zone Focus Panel (COMPLETE 16 SYNCED ZONES · 4 TABS · ZERO SCROLL) -->
     <div id="slide-11-right" class="forest-panel" style="gap:9px;padding:24px 26px 38px 26px;">
-      <div>
+      <div data-anim="right" style="--i:1;">
         <div class="mag-kicker">{icon("layers", 17)} ZONE FOCUS · 16 ZONES (1:1 SLIDE 10)</div>
         <h3 style="font-family:var(--font-display);font-size:24px;color:#FFFFFF;margin-top:4px;">คลิกโฟกัสครบทั้ง 16 โซน หรือหมุนอิสระ</h3>
         <div id="zone-cat-bar" style="margin-top:8px;" role="tablist" aria-label="หมวดโซน 3 มิติ">
@@ -3136,12 +3231,12 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
         </button>
       </div>
 
-      <div id="zone-live-card">
+      <div id="zone-live-card" data-anim="rise" style="--i:5;">
         <div id="zone-live-title">ภาพรวมเมืองขอนแก่น &amp; อาคาร 2 ชั้น (30 เตียง)</div>
         <div id="zone-live-desc">คลิกเลือกได้ครบทั้ง 16 โซนด้านบน หรือลากซ้ายหมุน 360° / ลากขวาแพน / สกรอลล์ซูมอิสระ</div>
       </div>
 
-      <button type="button" id="btn-back-slide10">
+      <button type="button" id="btn-back-slide10" data-anim="rise" style="--i:6;">
         {icon("chevron_left", 16)} กลับแปลน 2 มิติ หน้า 10 <span id="back-s10-tab-lbl">(ผังบริเวณ)</span>
       </button>
     </div>
@@ -3153,7 +3248,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 ====================================================================== -->
 <section class="slide" data-slide="12" data-title="เงินลงทุน CAPEX 2D และ OPEX">
   <div class="mag-kicker">{icon("wallet", 18)} CAPITAL EXPENDITURE &amp; OPERATING CASH EXPENSES</div>
-  <h2 class="mag-title">แยกเงินลงทุนเริ่มต้น 7.755 ลบ. ออกจากค่าใช้จ่ายดำเนินงานคงที่ 401,500 บ./ด.</h2>
+  <h2 class="mag-title">แยกเงินลงทุนเริ่มต้น <span class="kw-mark-terra">7.755 ลบ.</span> ออกจากค่าใช้จ่ายคงที่ <span class="kw-mark-gold">401,500 บ./ด.</span></h2>
   <div class="mag-rule"></div>
 
   <div style="flex:1;display:grid;grid-template-columns:1.06fr 0.94fr;gap:24px;min-height:0;">
@@ -3224,7 +3319,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 ====================================================================== -->
 <section class="slide" data-slide="13" data-title="ผลประกอบการ 5 ปีและตัวเลขวิ่ง">
   <div class="mag-kicker">{icon("trending", 18)} 5-YEAR PROJECTION · BASE VS LOW-OCCUPANCY STRESS TEST</div>
-  <h2 class="mag-title">กรณีฐาน (80.6%) คืนทุนใน {base['payback_years']:.2f} ปี (ROI {base['roi_pct']:.2f}%) · กรณีเข้าพักต่ำ (61%) เงินสดยังบวก</h2>
+  <h2 class="mag-title">กรณีฐาน (80.6%) คืนทุนใน <span class="kw-mark-gold">{base['payback_years']:.2f} ปี</span> (<span class="kw-mark-terra">ROI {base['roi_pct']:.2f}%</span>) · เข้าพักต่ำ (61%) เงินสดยังบวก</h2>
   <div class="mag-rule"></div>
 
   <div style="flex:1;display:flex;flex-direction:column;gap:16px;min-height:0;">
@@ -3255,7 +3350,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 
     <!-- Bottom Dual 2D Animated Charts (Zero 3D, Zero Whitespace!) -->
     <div style="flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:22px;min-height:0;">
-      <div class="exhibit-card" data-anim="rise" style="--i:3;padding:16px 20px;gap:8px;">
+      <div class="exhibit-card" data-anim="spring3d" style="--i:2;padding:16px 20px;gap:8px;">
         <div class="exhibit-head" style="margin-bottom:2px;">
           <span class="exhibit-title">{icon("chart_bar", 22)} รายได้ Cash OPEX และกำไรสุทธิ (ปี 1–5)</span>
           <span class="exhibit-unit">ล้านบาท (BASE)</span>
@@ -3265,7 +3360,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
         </div>
       </div>
 
-      <div class="exhibit-card" data-anim="rise" style="--i:5;padding:16px 20px;gap:8px;">
+      <div class="exhibit-card" data-anim="spring3d" style="--i:3;padding:16px 20px;gap:8px;">
         <div class="exhibit-head" style="margin-bottom:2px;">
           <span class="exhibit-title">{icon("trending", 22)} กระแสเงินสดสุทธิสะสม &amp; ตัวเลขวิ่งรายปี</span>
           <div style="display:flex;align-items:center;gap:6px;">
@@ -3311,7 +3406,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       <div style="display:flex;justify-content:space-between;align-items:flex-end;">
         <div>
           <div class="mag-kicker" style="color:var(--clay-gold);">{icon("award", 18)} ONE-PAGE EXECUTIVE INFOGRAPHIC</div>
-          <h2 style="font-family:var(--font-display);font-size:40px;color:#FFFFFF;margin-top:4px;">สรุป 1 หน้า: อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น · ทุน 7.755 ล้านบาท</h2>
+          <h2 style="font-family:var(--font-display);font-size:40px;color:#FFFFFF;margin-top:4px;">สรุป 1 หน้า: <span class="kw-mark-dark">อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น</span> · ทุน 7.755 ล้านบาท</h2>
         </div>
         <span style="font-family:var(--font-mono);font-size:16px;font-weight:800;color:var(--clay-gold);">AUNJAI KHON KAEN</span>
       </div>
@@ -3343,7 +3438,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
     <!-- Bottom 3 Full-Height Zero-Gap Columns -->
     <div style="flex:1;padding:22px 68px 54px 68px;display:flex;flex-direction:column;gap:14px;min-height:0;">
       <div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;min-height:0;">
-        <div class="exhibit-card lift-card" data-anim="rise" style="--i:4;justify-content:space-between;gap:12px;">
+        <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:1;justify-content:space-between;gap:12px;">
           <div class="exhibit-head" style="margin-bottom:0;"><span class="exhibit-title">{icon("map_pin", 22)} 1. ตลาดเป้าหมายและทำเล</span></div>
           <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:19.5px;">
             <div style="flex:1;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--hairline);padding:6px 0;"><b class="forest-txt">ผู้ใช้หลัก</b><span>Active Senior 60+ (395,680 คน)</span></div>
@@ -3356,7 +3451,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
           </div>
         </div>
 
-        <div class="exhibit-card lift-card" data-anim="rise" style="--i:6;justify-content:space-between;gap:12px;">
+        <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:2;justify-content:space-between;gap:12px;">
           <div class="exhibit-head" style="margin-bottom:0;"><span class="exhibit-title">{icon("heart_pulse", 22)} 2. จุดเด่น Wellness &amp; พื้นที่</span></div>
           <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:19.5px;">
             <div style="flex:1;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--hairline);padding:6px 0;"><b class="forest-txt">Wellness 4</b><span>กาย-สมอง-อาหาร-สังคม + DC</span></div>
@@ -3369,7 +3464,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
           </div>
         </div>
 
-        <div class="exhibit-card lift-card" data-anim="rise" style="--i:8;justify-content:space-between;gap:12px;border-top:5px solid var(--terracotta);">
+        <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:3;justify-content:space-between;gap:12px;border-top:5px solid var(--terracotta);">
           <div class="exhibit-head" style="margin-bottom:0;border-bottom-color:var(--terracotta);"><span class="exhibit-title" style="color:var(--terracotta);">{icon("chart_bar", 22)} 3. ความคุ้มค่า &amp; ความเสี่ยง</span></div>
           <table class="mag-table" style="flex:1;font-size:19.5px;">
             <thead><tr><th>ตัวชี้วัด 5 ปี</th><th class="num">Base (80.6%)</th><th class="num">Low (61%)</th></tr></thead>
@@ -3398,14 +3493,14 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   <div style="display:flex;justify-content:space-between;align-items:flex-end;">
     <div>
       <div class="mag-kicker">{icon("users", 18)} PROJECT TEAM ROSTER · HS 001-004 SMART CITIZEN</div>
-      <h2 class="mag-title">คณะผู้จัดทำ (5 คน) · อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น</h2>
+      <h2 class="mag-title">คณะผู้จัดทำ (5 คน) · <span class="kw-mark-gold">อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น</span></h2>
     </div>
     <div style="font-family:var(--font-serif-num);font-size:26px;font-style:italic;color:var(--terracotta);font-weight:700;">Presentation · 15 Dec 2569</div>
   </div>
   <div class="mag-rule"></div>
 
   <div class="team-grid">
-    <article class="member-v-card" data-anim="rise" style="--i:0;">
+    <article class="member-v-card" data-anim="spring3d" style="--i:0;">
       <div class="member-photo-box">
         <img src="./assets/team/11_kim.jpg" alt="11 คิม นายธนชาติ แสงแสน"/>
         <span class="member-stamp">01 / #11</span>
@@ -3419,7 +3514,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </article>
 
-    <article class="member-v-card" data-anim="rise" style="--i:1;">
+    <article class="member-v-card" data-anim="spring3d" style="--i:1;">
       <div class="member-photo-box">
         <img src="./assets/team/20_hi.jpg" alt="20 ฮาย นายรามณรงค์ชัย จันต๊ะภา"/>
         <span class="member-stamp">02 / #20</span>
@@ -3433,7 +3528,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </article>
 
-    <article class="member-v-card" data-anim="rise" style="--i:2;">
+    <article class="member-v-card" data-anim="spring3d" style="--i:2;">
       <div class="member-photo-box">
         <img src="./assets/team/24_boat.jpg" alt="24 โบ้ท นายสิทธิเทพ สุธี"/>
         <span class="member-stamp">03 / #24</span>
@@ -3447,7 +3542,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </article>
 
-    <article class="member-v-card" data-anim="rise" style="--i:3;">
+    <article class="member-v-card" data-anim="spring3d" style="--i:3;">
       <div class="member-photo-box">
         <img src="./assets/team/32_phum.jpg" alt="32 ภูมิ นายกิติภูมิ ชุ่มใจ"/>
         <span class="member-stamp">04 / #32</span>
@@ -3461,7 +3556,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
     </article>
 
-    <article class="member-v-card" data-anim="rise" style="--i:4;">
+    <article class="member-v-card" data-anim="spring3d" style="--i:4;">
       <div class="member-photo-box">
         <img src="./assets/team/44_fah.jpg" alt="44 ฟ้า นางสาวศุมินท์ตา บำรุง"/>
         <span class="member-stamp">05 / #44</span>
@@ -3726,18 +3821,40 @@ window.addEventListener('mousemove', (e) => {{
   }}
 }});
 
-const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Always-On Full Motion by Default (Opt-in ?reduced=1 only — never blocked by Windows Animation Effects=Off!) */
+const prefersReducedMotion = () => /(?:^|[?&])reduced=1(?:&|$)/i.test(window.location.search || '');
+if (prefersReducedMotion()) document.documentElement.dataset.motion = 'reduced';
 
-/* Choreograph Organic Shrinking Stagger Ladder (Non-Uniform Exponential Wave · Never a metronome!) */
+/* Opus 5.5 Two-Stage Organic Shrinking Wave (+285ms Post-Open so every card lands clearly in view!) */
 (function initOrganicStaggerDelays() {{
   document.querySelectorAll('[data-anim], .focal-pop, .gauge-fill-anim').forEach((el) => {{
     const raw = getComputedStyle(el).getPropertyValue('--i').trim() || el.style.getPropertyValue('--i').trim() || '0';
     const idx = Math.max(0, parseFloat(raw) || 0);
-    // Exponentially shrinking intervals: 60ms, 132ms (+72), 184ms (+52), 222ms (+38), 249ms (+27), capped ~310ms
-    const ms = Math.round(60 + 255 * (1 - Math.exp(-0.33 * idx)));
+    // Two-stage shrinking curve: 285ms -> 416ms -> 510ms -> 576ms -> 624ms -> 657ms -> 681ms (capped ~730ms)
+    const ms = Math.round(285 + 455 * (1 - Math.exp(-0.34 * idx)));
     el.style.setProperty('--d', `${{ms}}ms`);
   }});
+  document.querySelectorAll('#zone-grid-16 .zone-focus-btn').forEach((btn, idx) => {{
+    const ms = Math.round(330 + 350 * (1 - Math.exp(-0.22 * idx)));
+    btn.style.setProperty('--zd11', `${{ms}}ms`);
+  }});
 }})();
+
+const cinemaVfEl = document.getElementById('cinema-vf');
+const wipeFlashEl = document.getElementById('slide-wipe-flash');
+function triggerCinemaTransitionFX(goingBack) {{
+  if (prefersReducedMotion()) return;
+  if (cinemaVfEl) {{
+    cinemaVfEl.classList.remove('vf-pulse');
+    void cinemaVfEl.offsetWidth;
+    cinemaVfEl.classList.add('vf-pulse');
+  }}
+  if (wipeFlashEl) {{
+    wipeFlashEl.classList.remove('wipe-next', 'wipe-prev');
+    void wipeFlashEl.offsetWidth;
+    wipeFlashEl.classList.add(goingBack ? 'wipe-prev' : 'wipe-next');
+  }}
+}}
 
 function animateCountElement(el, fromZero = false) {{
   const target = parseFloat(el.dataset.count);
@@ -3749,8 +3866,8 @@ function animateCountElement(el, fromZero = false) {{
     el._rafId = 0;
     return;
   }}
-  const startVal = fromZero ? 0 : target * 0.68;
-  const dur = fromZero ? 680 : 520;
+  const startVal = fromZero ? 0 : target * 0.42;
+  const dur = fromZero ? 860 : 760;
   const start = performance.now();
   function step(now) {{
     const t = Math.min((now - start) / dur, 1);
@@ -3762,16 +3879,26 @@ function animateCountElement(el, fromZero = false) {{
   el._rafId = requestAnimationFrame(step);
 }}
 
-function runSlideCounters(slideEl, fromZero = false) {{
-  slideEl.querySelectorAll('.count-val').forEach(el => animateCountElement(el, fromZero));
+let slideCounterTimer = null;
+function runSlideCounters(slideEl, fromZero = false, delayMs = 0) {{
+  if (slideCounterTimer) {{ clearTimeout(slideCounterTimer); slideCounterTimer = null; }}
+  if (delayMs > 0 && !prefersReducedMotion()) {{
+    slideCounterTimer = setTimeout(() => {{
+      slideEl.querySelectorAll('.count-val').forEach(el => animateCountElement(el, fromZero));
+      slideCounterTimer = null;
+    }}, delayMs);
+  }} else {{
+    slideEl.querySelectorAll('.count-val').forEach(el => animateCountElement(el, fromZero));
+  }}
 }}
 
 function replaySlideMotion(slideEl) {{
   if (!slideEl) return;
+  triggerCinemaTransitionFX(false);
   slideEl.classList.remove('active');
   void slideEl.offsetWidth;
   slideEl.classList.add('active');
-  runSlideCounters(slideEl, true);
+  runSlideCounters(slideEl, true, 220);
   if (slideEl.dataset.slide === '11' && window.__play3DEstablishingSweep) window.__play3DEstablishingSweep(true);
   if (slideEl.dataset.slide === '13' && window.__playOdometer) window.__playOdometer();
 }}
@@ -3807,6 +3934,7 @@ function goToSlide(idx, skipPersist = false) {{
   void nextSlide.offsetWidth;
   nextSlide.classList.remove('dir-prev', 'dir-next');
   nextSlide.classList.add('active');
+  triggerCinemaTransitionFX(goingBack);
 
   slideExitCleanupTimer = setTimeout(() => {{
     slides.forEach((s) => {{
@@ -3826,7 +3954,7 @@ function goToSlide(idx, skipPersist = false) {{
     try {{ localStorage.setItem('aunjai_last_slide', String(currentIdx)); }} catch (err) {{}}
   }}
 
-  runSlideCounters(nextSlide, false);
+  runSlideCounters(nextSlide, true, 240);
   if (nextSlide.dataset.slide === '07' && window.__ensureLeafletMap) window.__ensureLeafletMap();
   const isSlide11 = nextSlide.dataset.slide === '11';
   if (isSlide11 && window.__ensureSculta3D) window.__ensureSculta3D();
@@ -4198,7 +4326,7 @@ window.addEventListener('keydown', (e) => {{
      while outer 44px left/right edge swipes or header swipes still turn slides */
 (function initDeckTouchSwipe() {{
   const deckEl = document.getElementById('deck-scale');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = prefersReducedMotion();
   let sx = 0, sy = 0, tracking = false, swipeTarget = 'deck', movedHoriz = false;
 
   function applySwipeOffset(px) {{
@@ -4573,7 +4701,7 @@ import {{ OutputPass }} from 'three/addons/postprocessing/OutputPass.js';
 {living_world_js}
 
 const IS_MOBILE_3D = !!window.__MOBILE_3D_APP;
-const prefersReducedMotion3D = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const prefersReducedMotion3D = () => /(?:^|[?&])reduced=1(?:&|$)/i.test(window.location.search || '');
 let scultaInit = false;
 let scultaActive = true;
 let scultaTickFn = null;

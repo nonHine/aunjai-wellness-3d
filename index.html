@@ -12,6 +12,9 @@
 // Preserve instant 0ms deep-link redirects when QR or links carry 3D query parameters (?mood=, ?zone=, ?view=, ?pins=)
 (function () {
   var qs = window.location.search || '';
+  if (/(?:^|[?&])reduced=1(?:&|$)/i.test(qs)) {
+    document.documentElement.dataset.motion = 'reduced';
+  }
   if (/(mood|zone|view|pins)=/i.test(qs) && qs.indexOf('portal=1') === -1) {
     window.location.replace('./aunjai_mobile_3d.html' + qs);
   }
@@ -31,6 +34,7 @@
   --font-mono: 'JetBrains Mono', monospace;
   --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-opus-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
   --ease-exit: cubic-bezier(0.32, 0.72, 0, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,27 +45,60 @@ body {
   background: var(--forest-deep); color: var(--travertine);
   font-family: var(--font-body);
 }
+/* Subtle Opus 5.5 Cinema Viewfinder Corner Crop Marks */
+.portal-vf {
+  position: fixed; inset: 16px; z-index: 3; pointer-events: none;
+  animation: portalVfLock 680ms var(--ease-opus-spring) 80ms backwards;
+}
+.portal-vf span {
+  position: absolute; width: 20px; height: 20px;
+  border-color: rgba(217, 167, 106, 0.5); border-style: solid;
+}
+.portal-vf .tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.portal-vf .tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.portal-vf .bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.portal-vf .br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+@keyframes portalVfLock {
+  0% { opacity: 0; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
 @keyframes portalBgDrift {
-  0% { transform: scale(1.11) translate3d(0.8%, 0, 0); opacity: 0.25; }
+  0% { transform: scale(1.13) translate3d(1.0%, 0, 0); opacity: 0.22; }
   8% { transform: scale(1.06) translate3d(0, 0, 0); opacity: 0.42; }
-  100% { transform: scale(1.10) translate3d(-0.9%, -0.4%, 0); opacity: 0.42; }
+  100% { transform: scale(1.11) translate3d(-1.0%, -0.4%, 0); opacity: 0.42; }
 }
 @keyframes portalSealDraw {
   0% { stroke-dashoffset: 102; opacity: 0.2; }
   100% { stroke-dashoffset: 0; opacity: 1; }
 }
 @keyframes portalHeartPop {
-  0% { opacity: 0; transform: scale(0.5); }
-  75% { opacity: 1; transform: scale(1.12); }
+  0% { opacity: 0; transform: scale(0.45); }
+  75% { opacity: 1; transform: scale(1.18); }
   100% { opacity: 1; transform: scale(1); }
 }
 @keyframes portalTitleReveal {
-  0% { opacity: 0.01; transform: translate3d(0, 20px, 0); clip-path: inset(-10% -6% 105% -6%); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); clip-path: inset(-28% -6% -24% -6%); }
+  0% { opacity: 0.01; transform: translate3d(0, 32px, 0) scale(0.97); clip-path: inset(-10% -6% 105% -6%); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(-28% -6% -24% -6%); }
+}
+@keyframes portalKwWipe {
+  0% { transform: scaleX(0); opacity: 0.35; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+@keyframes portalSpring3D {
+  0% { opacity: 0; transform: perspective(1200px) translate3d(0, 48px, 0) rotateX(10deg) scale(0.91); }
+  100% { opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1); }
 }
 @keyframes portalRise {
-  0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.985); }
+  0% { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.97); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.portal-kw {
+  position: relative; display: inline-block; z-index: 1; padding: 0 10px; border-radius: 7px;
+}
+.portal-kw::before {
+  content: ''; position: absolute; inset: 4px 0 2px 0; z-index: -1; border-radius: 7px;
+  background: rgba(194, 89, 58, 0.88); transform-origin: left center; transform: scaleX(0);
+  animation: portalKwWipe 600ms var(--ease-out-expo) 360ms forwards;
 }
 .hero-bg {
   position: fixed; inset: 0; z-index: 0;
@@ -121,10 +158,10 @@ h1 {
   border-radius: 16px; padding: 24px 24px 22px 24px;
   display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
   box-shadow: 0 20px 54px rgba(0, 0, 0, 0.48);
-  transition: transform 240ms var(--ease-flow), border-color 180ms var(--ease-flow), box-shadow 240ms var(--ease-flow);
-  animation: portalRise 560ms var(--ease-flow) 260ms backwards;
+  transition: transform 260ms var(--ease-opus-spring), border-color 180ms var(--ease-flow), box-shadow 260ms var(--ease-flow);
+  animation: portalSpring3D 680ms var(--ease-opus-spring) 340ms backwards;
 }
-.portal-card.card-3d { border-top-color: var(--terracotta); animation-delay: 335ms; }
+.portal-card.card-3d { border-top-color: var(--terracotta); animation-delay: 460ms; }
 .portal-card:active { transform: scale(0.985); }
 @media (hover: hover) and (pointer: fine) {
   .portal-card:hover {
@@ -186,16 +223,19 @@ h1 {
   .lead { display: none; }
   .portal-card { padding: 14px 16px; gap: 10px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: opacity 180ms ease !important; }
-  .portal-seal .seal-ring, .portal-seal .seal-roof, .portal-seal .seal-frame { stroke-dashoffset: 0 !important; }
-  .hero-bg { transform: scale(1.06) !important; }
-}
+/* Opt-in Reduced Motion ONLY via ?reduced=1 (Always-on full motion by default!) */
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation: none !important; transition: opacity 180ms ease !important; }
+html[data-motion="reduced"] .portal-seal .seal-ring,
+html[data-motion="reduced"] .portal-seal .seal-roof,
+html[data-motion="reduced"] .portal-seal .seal-frame { stroke-dashoffset: 0 !important; }
+html[data-motion="reduced"] .portal-kw::before { transform: scaleX(1) !important; }
+html[data-motion="reduced"] .hero-bg { transform: scale(1.06) !important; }
 </style>
 </head>
 <body>
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="portal-vf" aria-hidden="true"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
 
   <main class="portal-wrap">
     <header class="portal-head">
@@ -206,7 +246,7 @@ h1 {
         <path class="seal-heart" d="M32 39.5C32 39.5 26 35.8 26 31.6C26 29.6 27.5 28.2 29.2 28.2C30.5 28.2 31.5 29 32 29.9C32.5 29 33.5 28.2 34.8 28.2C36.5 28.2 38 29.6 38 31.6C38 35.8 32 39.5 32 39.5Z" fill="#C2593A"/>
       </svg>
       <div class="kicker">HS 001-004 SMART CITIZEN · INVESTMENT PROPOSAL · 15 ธันวาคม 2569</div>
-      <h1><span style="white-space:nowrap;">อุ่นใจ เวลเนส</span> <span style="white-space:nowrap;">เนอร์สซิ่งโฮม ขอนแก่น</span></h1>
+      <h1><span class="portal-kw" style="white-space:nowrap;">อุ่นใจ เวลเนส</span> <span style="white-space:nowrap;">เนอร์สซิ่งโฮม ขอนแก่น</span></h1>
       <div class="sub-en">AunJai Wellness Residence Khon Kaen</div>
       <p class="lead">
         โครงการที่พักผู้สูงอายุเชิงป้องกัน 30 เตียง + 6 Day-Care ริมบึงแก่นนคร (CAPEX 7.755 ลบ. · ROI 15.97% · คืนทุน 3.41 ปี)

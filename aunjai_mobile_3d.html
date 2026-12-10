@@ -35,10 +35,11 @@
   --font-mono: 'JetBrains Mono', monospace;
   --dur-micro: 90ms;
   --dur-quick: 170ms;
-  --dur-fast: 280ms;
-  --dur-slow: 460ms;
+  --dur-fast: 300ms;
+  --dur-slow: 520ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-opus-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
   --ease-exit: cubic-bezier(0.32, 0.72, 0, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -74,16 +75,16 @@ html, body {
   display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
 }
 
-/* Splash Progress Loading Screen (Silky Depth Exit) */
+/* Splash Progress Loading Screen (Opus 5.5 Cinema Depth Zoom-Out Exit) */
 #mobile-splash {
   position: fixed; inset: 0; z-index: 900;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
   padding: 28px;
   background: radial-gradient(circle at 50% 35%, #183E34 0%, #0B1F1A 82%);
-  transform: scale(1);
-  transition: opacity 420ms var(--ease-exit), transform 420ms var(--ease-exit), visibility 0s linear 420ms;
+  transform: scale(1); filter: blur(0px);
+  transition: opacity 480ms var(--ease-exit), transform 480ms var(--ease-exit), filter 480ms var(--ease-exit), visibility 0s linear 480ms;
 }
-#mobile-splash.hidden { opacity: 0; transform: scale(1.03); visibility: hidden; pointer-events: none; }
+#mobile-splash.hidden { opacity: 0; transform: scale(1.07); filter: blur(6px); visibility: hidden; pointer-events: none; }
 .splash-bar {
   width: min(260px, 72vw); height: 6px; border-radius: 999px; overflow: hidden;
   background: rgba(217,167,106,0.2); border: 1px solid rgba(217,167,106,0.35);
@@ -108,19 +109,19 @@ html, body {
   display: flex; flex-direction: column; gap: 7px;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(8,22,19,0.76) 0%, rgba(8,22,19,0.34) 76%, rgba(8,22,19,0) 100%);
-  animation: hudSlideDown 520ms var(--ease-out-expo) 90ms backwards;
+  animation: hudSlideDown 620ms var(--ease-opus-spring) 140ms backwards;
 }
 @keyframes hudSlideDown {
-  0% { opacity: 0; transform: translate3d(0, -18px, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  0% { opacity: 0; transform: translate3d(0, -28px, 0) scale(0.97); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes sheetGlideUp {
-  0% { opacity: 0; transform: translate3d(0, 26px, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  0% { opacity: 0; transform: translate3d(0, 44px, 0) scale(0.96); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes zoneChipWave {
-  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  0% { opacity: 0; transform: perspective(900px) translate3d(0, 18px, 0) rotateX(8deg) scale(0.93); }
+  100% { opacity: 1; transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1); }
 }
 .hud-bar-inner {
   display: flex; flex-direction: column; gap: 7px; width: 100%;
@@ -219,7 +220,7 @@ html, body {
   display: flex; flex-direction: column; gap: 9px;
   max-height: 76dvh;
   transition: transform var(--dur-fast) var(--ease-out), width var(--dur-fast) var(--ease-out);
-  animation: sheetGlideUp 540ms var(--ease-out-expo) 160ms backwards;
+  animation: sheetGlideUp 640ms var(--ease-opus-spring) 220ms backwards;
 }
 .sheet-handle {
   width: 40px; height: 4px; border-radius: 999px; background: rgba(217,167,106,0.55);
@@ -275,7 +276,7 @@ html, body {
   transition: max-height 320ms var(--ease-out), opacity 260ms var(--ease-out), transform 280ms var(--ease-out);
 }
 #mobile-sheet.expanded .m-zone-btn {
-  animation: zoneChipWave 320ms var(--ease-out) var(--zd, 0ms) backwards;
+  animation: zoneChipWave 420ms var(--ease-opus-spring) var(--zd, 0ms) backwards;
 }
 #zone-cat-bar {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
@@ -441,15 +442,16 @@ html, body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; }
-  #mobile-splash, #sheet-drawer, #gesture-hint {
-    transform: none !important;
-    transition: opacity 180ms ease, visibility 0s linear 180ms !important;
-  }
-  #mobile-sheet.expanded #sheet-drawer {
-    transition: opacity 180ms ease !important;
-  }
+/* Opt-in Reduced Motion ONLY via ?reduced=1 (Always-on full motion by default!) */
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation: none !important; }
+html[data-motion="reduced"] #mobile-splash,
+html[data-motion="reduced"] #sheet-drawer,
+html[data-motion="reduced"] #gesture-hint {
+  transform: none !important; filter: none !important;
+  transition: opacity 180ms ease, visibility 0s linear 180ms !important;
+}
+html[data-motion="reduced"] #mobile-sheet.expanded #sheet-drawer {
+  transition: opacity 180ms ease !important;
 }
 </style>
 </head>
@@ -565,6 +567,9 @@ html, body {
 
 <script>
 window.__MOBILE_3D_APP = true;
+if (/(?:^|[?&])reduced=1(?:&|$)/i.test(window.location.search || '')) {
+  document.documentElement.dataset.motion = 'reduced';
+}
 
 (function initResponsiveShell() {
   const sheet = document.getElementById('mobile-sheet');
@@ -1875,7 +1880,7 @@ function createAunjaiLivingWorld(ctx) {
 
 
 const IS_MOBILE_3D = !!window.__MOBILE_3D_APP;
-const prefersReducedMotion3D = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const prefersReducedMotion3D = () => /(?:^|[?&])reduced=1(?:&|$)/i.test(window.location.search || '');
 let scultaInit = false;
 let scultaActive = true;
 let scultaTickFn = null;

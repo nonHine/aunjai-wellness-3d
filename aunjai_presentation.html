@@ -37,15 +37,16 @@
   --font-serif-num: 'Cormorant Garamond', 'Noto Serif Thai', serif;
   --font-body: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  /* Choreographed Architectural Luxury Motion Token Scale (Zero ease-in!) */
-  --duration-stagger: 40ms;
+  /* Opus 5.5 Cinema Motion Token Scale (Zero ease-in · Tactile Spring Overshoot!) */
+  --duration-stagger: 55ms;
   --duration-micro: 90ms;
   --duration-quick: 170ms;
-  --duration-fast: 260ms;
-  --duration-medium: 420ms;
-  --duration-slow: 560ms;
+  --duration-fast: 280ms;
+  --duration-medium: 400ms;
+  --duration-slow: 460ms;
   --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-opus-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
   --ease-spring-ui: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit-smooth: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -67,8 +68,47 @@ html, body {
   min-width: 1920px; min-height: 1080px;
   flex-shrink: 0;
   transform-origin: center center;
+  perspective: 1600px;
   box-shadow: 0 32px 96px rgba(0,0,0,0.65);
   background: var(--travertine); overflow: hidden;
+}
+/* Subtle Opus 5.5 Cinema Viewfinder Crop Marks + Directional Transition Sheen */
+#cinema-vf {
+  position: absolute; inset: 14px; z-index: 62; pointer-events: none;
+  opacity: 0.52;
+}
+#cinema-vf.vf-pulse {
+  animation: vfLockPulse 480ms var(--ease-opus-spring) both;
+}
+@keyframes vfLockPulse {
+  0% { transform: scale(1.018); opacity: 0.92; }
+  100% { transform: scale(1); opacity: 0.52; }
+}
+.vf-corner {
+  position: absolute; width: 20px; height: 20px;
+  border-color: rgba(217, 167, 106, 0.78); border-style: solid;
+  filter: drop-shadow(0 1px 2px rgba(11, 31, 26, 0.35));
+}
+.vf-tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.vf-tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.vf-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.vf-br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+#slide-wipe-flash {
+  position: absolute; inset: 0; z-index: 61; pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(102deg, transparent 0%, rgba(217,167,106,0.20) 44%, rgba(194,89,58,0.14) 55%, transparent 100%);
+  will-change: transform, opacity;
+}
+#slide-wipe-flash.wipe-next { animation: lightWipeNext 420ms var(--ease-out-expo) both; }
+#slide-wipe-flash.wipe-prev { animation: lightWipePrev 420ms var(--ease-out-expo) both; }
+@keyframes lightWipeNext {
+  0% { opacity: 0.95; transform: translate3d(80%, 0, 0); }
+  100% { opacity: 0; transform: translate3d(-110%, 0, 0); }
+}
+@keyframes lightWipePrev {
+  0% { opacity: 0.95; transform: translate3d(-80%, 0, 0); }
+  100% { opacity: 0; transform: translate3d(110%, 0, 0); }
 }
 #paper-grain {
   position: absolute; inset: 0; pointer-events: none; z-index: 50; opacity: 0.028;
@@ -87,14 +127,14 @@ html, body {
   transition: width var(--duration-slow) var(--ease-out-expo);
 }
 
-/* Architectural Depth Flow Slide Transition (Smooth Glide In + Depth Recession Out · Zero ease-in!) */
+/* Opus 5.5 Cinema Camera Push Slide Transition (Depth Scale + 3D Yaw Recession · Zero ease-in!) */
 .slide {
   position: absolute; inset: 0; width: 1920px; height: 1080px;
   background: var(--travertine);
   padding: 40px 68px 54px 68px;
   display: flex; flex-direction: column;
   opacity: 0; pointer-events: none; visibility: hidden; z-index: 1;
-  transform: translate3d(7.5%, 0, 0) scale(0.988);
+  transform: translate3d(9.5%, 0, 0) scale(1.045);
   filter: brightness(1);
   transition:
     opacity var(--duration-slow) var(--ease-flow),
@@ -104,17 +144,17 @@ html, body {
   will-change: transform, opacity;
 }
 .slide.dir-prev {
-  transform: translate3d(-7.5%, 0, 0) scale(0.988);
+  transform: translate3d(-9.5%, 0, 0) scale(1.045);
   transition: none;
 }
 .slide.dir-next {
-  transform: translate3d(7.5%, 0, 0) scale(0.988);
+  transform: translate3d(9.5%, 0, 0) scale(1.045);
   transition: none;
 }
 .slide.slide-exit-next {
   z-index: 2; visibility: visible; pointer-events: none;
-  transform: translate3d(-4.2%, 0, 0) scale(0.968);
-  opacity: 0; filter: brightness(0.90);
+  transform: translate3d(-6.5%, 0, 0) scale(0.925) rotateY(2.4deg);
+  opacity: 0; filter: brightness(0.84);
   transition:
     opacity var(--duration-medium) var(--ease-exit-smooth),
     transform var(--duration-medium) var(--ease-exit-smooth),
@@ -123,8 +163,8 @@ html, body {
 }
 .slide.slide-exit-prev {
   z-index: 2; visibility: visible; pointer-events: none;
-  transform: translate3d(4.2%, 0, 0) scale(0.968);
-  opacity: 0; filter: brightness(0.90);
+  transform: translate3d(6.5%, 0, 0) scale(0.925) rotateY(-2.4deg);
+  opacity: 0; filter: brightness(0.84);
   transition:
     opacity var(--duration-medium) var(--ease-exit-smooth),
     transform var(--duration-medium) var(--ease-exit-smooth),
@@ -134,9 +174,9 @@ html, body {
 .slide.active {
   z-index: 3;
   opacity: 1; pointer-events: auto; visibility: visible;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
   filter: brightness(1);
-  box-shadow: -18px 0 48px rgba(8, 22, 18, 0.22);
+  box-shadow: -24px 0 64px rgba(8, 22, 18, 0.28);
   transition:
     opacity var(--duration-slow) var(--ease-flow),
     transform var(--duration-slow) var(--ease-flow),
@@ -687,7 +727,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   100% { transform: scaleX(1); }
 }
 .slide.active .capex-fill {
-  animation: barGrowX 0.68s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: barGrowX 740ms var(--ease-out-expo) backwards;
 }
 
 /* Slide 13 Animated 2D Vertical Grouped Bars */
@@ -696,10 +736,10 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   100% { transform: scaleY(1); }
 }
 .slide.active .anim-bar {
-  animation: barGrowY 0.68s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: barGrowY 720ms var(--ease-opus-spring) backwards;
 }
 .slide.active .anim-bar-lbl {
-  animation: pbFadeIn 0.36s ease backwards;
+  animation: pbFadeIn 420ms var(--ease-flow) backwards;
 }
 
 /* Slide 15 Editorial Portrait Frame Cards (Role Removed · Taller Balanced Portraits) */
@@ -749,91 +789,141 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 .member-email { font-family: var(--font-mono); font-size: 12.8px; color: var(--muted); word-break: break-all; }
 
 /* =========================================================================
-   CHOREOGRAPHED ARCHITECTURAL LUXURY MOTION ENGINE
-   (animate + impeccable-animate + choreograph · Non-Uniform Shrinking Wave)
+   OPUS 5.5 EDITORIAL KINETIC + VOX DATA + 3D SPRING MOTION ENGINE
+   (Two-Stage Cinema Beat · Always-On by Default · Opt-in ?reduced=1 Only)
 ========================================================================== */
 .count-val { font-variant-numeric: lining-nums; display: inline; }
 
-/* Lead Beat: Headline Clip-Path Baseline Reveal (Negative top/bottom margin protects Thai tone marks!) */
+/* Opus 5.5 Highlighter Marker Wipe (OIAWkkSO4WY 7:37 Style · Dark Ink Readable at t=0!) */
+.kw-mark, .kw-mark-terra, .kw-mark-gold, .kw-mark-dark {
+  position: relative; display: inline-block; z-index: 1;
+  padding: 0 9px; margin: 0 2px; border-radius: 6px;
+}
+.kw-mark::before, .kw-mark-terra::before, .kw-mark-gold::before, .kw-mark-dark::before {
+  content: ''; position: absolute; inset: 3px 0 1px 0; z-index: -1; border-radius: 6px;
+  transform-origin: left center; transform: scaleX(0);
+}
+.kw-mark::before { background: rgba(58, 107, 87, 0.22); }
+.kw-mark-terra::before { background: rgba(224, 114, 74, 0.34); }
+.kw-mark-gold::before { background: rgba(217, 167, 106, 0.42); }
+.kw-mark-dark::before { background: rgba(194, 89, 58, 0.88); }
+@keyframes kwWipeIn {
+  0% { transform: scaleX(0); opacity: 0.4; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+.slide.active .kw-mark::before,
+.slide.active .kw-mark-terra::before,
+.slide.active .kw-mark-gold::before,
+.slide.active .kw-mark-dark::before {
+  animation: kwWipeIn 580ms var(--ease-out-expo) 410ms forwards;
+}
+
+/* Vox Documentary Multiplier / KPI Spring Badge (OIAWkkSO4WY 11:20 Style) */
+@keyframes voxBadgePop {
+  0% { opacity: 0; transform: scale(0.58) rotate(-4deg) translate3d(0, 16px, 0); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg) translate3d(0, 0, 0); }
+}
+.vox-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 11px; border-radius: 5px;
+  background: var(--clay-gold); color: var(--forest-deep);
+  font-family: var(--font-mono); font-weight: 800; font-size: 0.72em;
+  box-shadow: 0 4px 12px rgba(20, 51, 43, 0.22);
+}
+.slide.active .vox-badge {
+  animation: voxBadgePop 560ms var(--ease-opus-spring) 520ms backwards;
+}
+
+/* Beat 1 (+160ms Post-Open): Kinetic Headline Reveal + Sweeping Rule */
 @keyframes kickerGlide {
-  0% { opacity: 0; transform: translate3d(0, 10px, 0); }
+  0% { opacity: 0; transform: translate3d(-24px, 0, 0); }
   100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes titleBaselineReveal {
-  0% { opacity: 0.01; transform: translate3d(0, 22px, 0); clip-path: inset(-10% -6% 105% -6%); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); clip-path: inset(-28% -6% -24% -6%); }
+  0% { opacity: 0.01; transform: translate3d(0, 34px, 0) scale(0.98); clip-path: inset(-10% -6% 105% -6%); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(-28% -6% -24% -6%); }
 }
 .slide.active .mag-kicker {
-  animation: kickerGlide 400ms var(--ease-flow) 25ms backwards;
+  animation: kickerGlide 460ms var(--ease-flow) 150ms backwards;
 }
 .slide.active h2.mag-title,
 .slide.active h1.mag-h1 {
-  animation: titleBaselineReveal 560ms var(--ease-out-expo) 40ms backwards;
+  animation: titleBaselineReveal 620ms var(--ease-opus-spring) 185ms backwards;
 }
 
-/* Organic Flowing Wave Primitives (Driven by JS exponential shrinking delay var(--d)) */
+/* Beat 2 (+290ms Post-Open): Expressive 3D Perspective Spring & Kinetic Primitives */
+@keyframes srSpring3D {
+  0% { opacity: 0; transform: perspective(1200px) translate3d(0, 48px, 0) rotateX(10deg) scale(0.92); }
+  100% { opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1); }
+}
 @keyframes srRise {
-  0% { opacity: 0; transform: translate3d(0, 24px, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  0% { opacity: 0; transform: translate3d(0, 42px, 0) scale(0.96); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes srLeft {
-  0% { opacity: 0; transform: translate3d(-32px, 0, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  0% { opacity: 0; transform: translate3d(-56px, 0, 0) scale(0.97); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes srRight {
-  0% { opacity: 0; transform: translate3d(32px, 0, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  0% { opacity: 0; transform: translate3d(56px, 0, 0) scale(0.97); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 @keyframes srPop {
-  0% { opacity: 0; transform: scale(0.94) translate3d(0, 14px, 0); }
+  0% { opacity: 0; transform: scale(0.85) translate3d(0, 26px, 0); }
   100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
 }
 @keyframes srCurtain {
-  0% { opacity: 0.01; clip-path: inset(100% 0 0 0); transform: scale(1.045); }
+  0% { opacity: 0.01; clip-path: inset(100% 0 0 0); transform: scale(1.07); }
   100% { opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1); }
 }
 @keyframes towsTL {
-  0% { opacity: 0; transform: translate3d(-22px, -16px, 0) scale(0.96); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  0% { opacity: 0; transform: perspective(1200px) translate3d(-40px, -28px, 0) rotateY(8deg) rotateX(-6deg) scale(0.90); }
+  100% { opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1); }
 }
 @keyframes towsTR {
-  0% { opacity: 0; transform: translate3d(22px, -16px, 0) scale(0.96); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  0% { opacity: 0; transform: perspective(1200px) translate3d(40px, -28px, 0) rotateY(-8deg) rotateX(-6deg) scale(0.90); }
+  100% { opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1); }
 }
 @keyframes towsBL {
-  0% { opacity: 0; transform: translate3d(-22px, 16px, 0) scale(0.96); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  0% { opacity: 0; transform: perspective(1200px) translate3d(-40px, 28px, 0) rotateY(8deg) rotateX(6deg) scale(0.90); }
+  100% { opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1); }
 }
 @keyframes towsBR {
-  0% { opacity: 0; transform: translate3d(22px, 16px, 0) scale(0.96); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  0% { opacity: 0; transform: perspective(1200px) translate3d(40px, 28px, 0) rotateY(-8deg) rotateX(6deg) scale(0.90); }
+  100% { opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1); }
 }
 @keyframes ruleExpandX {
   0% { transform: scaleX(0); opacity: 0.35; }
   100% { transform: scaleX(1); opacity: 1; }
 }
 @keyframes focalGalleryGlide {
-  0% { opacity: 0; transform: translate3d(26px, 0, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+  0% { opacity: 0; transform: perspective(1200px) translate3d(52px, 12px, 0) rotateY(-6deg) scale(0.95); }
+  100% { opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) scale(1); }
 }
-.slide.active .focal-pop { animation: focalGalleryGlide 520ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 80ms)) backwards; }
-.slide.active [data-anim="rise"] { animation: srRise 500ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 70ms)) backwards; }
-.slide.active [data-anim="left"] { animation: srLeft 520ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 70ms)) backwards; }
-.slide.active [data-anim="right"] { animation: srRight 520ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 70ms)) backwards; }
-.slide.active [data-anim="pop"] { animation: srPop 480ms var(--ease-flow) var(--d, calc(var(--i, 0) * 34ms + 75ms)) backwards; }
-.slide.active [data-anim="curtain"] { animation: srCurtain 640ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 40ms + 110ms)) backwards; }
-.slide.active [data-anim="tows-tl"] { animation: towsTL 540ms var(--ease-flow) var(--d, 80ms) backwards; }
-.slide.active [data-anim="tows-tr"] { animation: towsTR 540ms var(--ease-flow) var(--d, 155ms) backwards; }
-.slide.active [data-anim="tows-bl"] { animation: towsBL 540ms var(--ease-flow) var(--d, 155ms) backwards; }
-.slide.active [data-anim="tows-br"] { animation: towsBR 540ms var(--ease-flow) var(--d, 225ms) backwards; }
-.slide.active .mag-rule::before { transform-origin: left center; animation: ruleExpandX 480ms var(--ease-out-expo) 60ms backwards; }
-.slide.active .mag-rule::after { transform-origin: left center; animation: ruleExpandX 580ms var(--ease-out-expo) 115ms backwards; }
+.slide.active .focal-pop { animation: focalGalleryGlide 600ms var(--ease-opus-spring) var(--d, calc(var(--i, 0) * 65ms + 290ms)) backwards; }
+.slide.active [data-anim="spring3d"] { animation: srSpring3D 640ms var(--ease-opus-spring) var(--d, calc(var(--i, 0) * 65ms + 290ms)) backwards; }
+.slide.active [data-anim="rise"] { animation: srRise 580ms var(--ease-opus-spring) var(--d, calc(var(--i, 0) * 60ms + 280ms)) backwards; }
+.slide.active [data-anim="left"] { animation: srLeft 580ms var(--ease-opus-spring) var(--d, calc(var(--i, 0) * 60ms + 280ms)) backwards; }
+.slide.active [data-anim="right"] { animation: srRight 580ms var(--ease-opus-spring) var(--d, calc(var(--i, 0) * 60ms + 280ms)) backwards; }
+.slide.active [data-anim="pop"] { animation: srPop 560ms var(--ease-opus-spring) var(--d, calc(var(--i, 0) * 60ms + 290ms)) backwards; }
+.slide.active [data-anim="curtain"] { animation: srCurtain 720ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 65ms + 300ms)) backwards; }
+.slide.active [data-anim="tows-tl"] { animation: towsTL 650ms var(--ease-opus-spring) var(--d, 290ms) backwards; }
+.slide.active [data-anim="tows-tr"] { animation: towsTR 650ms var(--ease-opus-spring) var(--d, 415ms) backwards; }
+.slide.active [data-anim="tows-bl"] { animation: towsBL 650ms var(--ease-opus-spring) var(--d, 415ms) backwards; }
+.slide.active [data-anim="tows-br"] { animation: towsBR 650ms var(--ease-opus-spring) var(--d, 520ms) backwards; }
+.slide.active .mag-rule::before { transform-origin: left center; animation: ruleExpandX 500ms var(--ease-out-expo) 230ms backwards; }
+.slide.active .mag-rule::after { transform-origin: left center; animation: ruleExpandX 620ms var(--ease-out-expo) 295ms backwards; }
+
+/* Slide 11 Dedicated 2D + 3D Synchronized Zone Grid Wave */
+.slide[data-slide="11"].active #zone-grid-16 .zone-focus-btn {
+  animation: srPop 460ms var(--ease-opus-spring) var(--zd11, 340ms) backwards;
+}
 
 /* Slide 01 Signature: Opening Curtain Drift + Seal SVG Draw + Gold Shimmer Line */
 @keyframes coverCinemaDrift {
-  0% { transform: scale(1.09) translate3d(1.2%, 0, 0); }
-  6% { transform: scale(1.015) translate3d(0, 0, 0); }
-  100% { transform: scale(1.065) translate3d(-0.9%, -0.45%, 0); }
+  0% { transform: scale(1.12) translate3d(1.5%, 0, 0); }
+  7% { transform: scale(1.02) translate3d(0, 0, 0); }
+  100% { transform: scale(1.075) translate3d(-1.0%, -0.5%, 0); }
 }
 .slide.active .cover-full-bg {
   animation: coverCinemaDrift 22s var(--ease-flow) forwards;
@@ -844,18 +934,18 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   100% { stroke-dashoffset: 0; opacity: 1; }
 }
 @keyframes heartPop {
-  0% { opacity: 0; transform: scale(0.52); }
-  72% { opacity: 1; transform: scale(1.12); }
+  0% { opacity: 0; transform: scale(0.45); }
+  72% { opacity: 1; transform: scale(1.18); }
   100% { opacity: 1; transform: scale(1); }
 }
 .aunjai-seal-svg .seal-ring,
 .aunjai-seal-svg .seal-roof,
 .aunjai-seal-svg .seal-frame { stroke-dasharray: 102; stroke-dashoffset: 102; }
 .aunjai-seal-svg .seal-heart { transform-origin: 32px 34px; opacity: 0; }
-.slide.active .aunjai-seal-svg .seal-ring { animation: sealStrokeDraw 680ms var(--ease-out-expo) 70ms forwards; }
-.slide.active .aunjai-seal-svg .seal-roof { animation: sealStrokeDraw 520ms var(--ease-out-expo) 230ms forwards; }
-.slide.active .aunjai-seal-svg .seal-frame { animation: sealStrokeDraw 520ms var(--ease-out-expo) 350ms forwards; }
-.slide.active .aunjai-seal-svg .seal-heart { animation: heartPop 440ms var(--ease-flow) 490ms forwards; }
+.slide.active .aunjai-seal-svg .seal-ring { animation: sealStrokeDraw 700ms var(--ease-out-expo) 150ms forwards; }
+.slide.active .aunjai-seal-svg .seal-roof { animation: sealStrokeDraw 540ms var(--ease-out-expo) 310ms forwards; }
+.slide.active .aunjai-seal-svg .seal-frame { animation: sealStrokeDraw 540ms var(--ease-out-expo) 430ms forwards; }
+.slide.active .aunjai-seal-svg .seal-heart { animation: heartPop 480ms var(--ease-opus-spring) 560ms forwards; }
 
 @keyframes coverBarDraw {
   0% { transform: scaleX(0); opacity: 0.4; }
@@ -871,29 +961,29 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   background-size: 240% 100%;
 }
 .slide.active .cover-terra-bar {
-  animation: coverBarDraw 580ms var(--ease-out-expo) 90ms backwards, goldBarSheen 3.6s ease-in-out 0.9s infinite;
+  animation: coverBarDraw 620ms var(--ease-out-expo) 210ms backwards, goldBarSheen 3.4s ease-in-out 1.0s infinite;
 }
 
 /* Slide 03 Signature: White Space Row Subtle Warm Gold Sweep */
 @keyframes rowHighlightGlow {
   0%, 100% { box-shadow: inset 0 0 0 0 rgba(217, 167, 106, 0); }
-  50% { box-shadow: inset 7px 0 0 0 var(--clay-gold); }
+  50% { box-shadow: inset 8px 0 0 0 var(--clay-gold); }
 }
-.slide.active .aunjai-highlight-row { animation: srPop 500ms var(--ease-flow) 260ms backwards, rowHighlightGlow 3.2s ease-in-out 0.95s infinite; }
+.slide.active .aunjai-highlight-row { animation: srPop 580ms var(--ease-opus-spring) 560ms backwards, rowHighlightGlow 3.0s ease-in-out 1.2s infinite; }
 
-/* Slide 04 Signature: Live Zero-Tech Data Flow Pulse Sequence (Zero transform/opacity collision!) */
+/* Slide 04 Signature: Live Zero-Tech Data Flow Pulse Sequence (Beat 2 Post-Open!) */
 @keyframes flowStepPulse {
   0%, 70%, 100% { box-shadow: 0 0 0 0 rgba(194, 89, 58, 0); }
-  18%, 36% { box-shadow: 0 8px 22px rgba(20, 51, 43, 0.22), 0 0 0 2px rgba(217, 167, 106, 0.55); }
+  18%, 36% { box-shadow: 0 10px 26px rgba(20, 51, 43, 0.25), 0 0 0 2.5px rgba(217, 167, 106, 0.72); }
 }
 @keyframes flowArrowBob {
   0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.78; }
-  50% { transform: translate3d(0, 4px, 0); opacity: 1; }
+  50% { transform: translate3d(0, 5px, 0); opacity: 1; }
 }
-.slide.active .flow-step-1 { animation: srRise 480ms var(--ease-flow) 110ms backwards, flowStepPulse 4.2s ease-in-out 0.9s infinite; }
-.slide.active .flow-step-2 { animation: srRise 480ms var(--ease-flow) 205ms backwards, flowStepPulse 4.2s ease-in-out 2.3s infinite; }
-.slide.active .flow-step-3 { animation: srRise 480ms var(--ease-flow) 285ms backwards, flowStepPulse 4.2s ease-in-out 3.7s infinite; }
-.slide.active .flow-arrow-anim { animation: flowArrowBob 1.6s ease-in-out infinite; }
+.slide.active .flow-step-1 { animation: srSpring3D 580ms var(--ease-opus-spring) 340ms backwards, flowStepPulse 4.0s ease-in-out 1.2s infinite; }
+.slide.active .flow-step-2 { animation: srSpring3D 580ms var(--ease-opus-spring) 470ms backwards, flowStepPulse 4.0s ease-in-out 2.5s infinite; }
+.slide.active .flow-step-3 { animation: srSpring3D 580ms var(--ease-opus-spring) 590ms backwards, flowStepPulse 4.0s ease-in-out 3.8s infinite; }
+.slide.active .flow-arrow-anim { animation: flowArrowBob 1.5s ease-in-out infinite; }
 .photo-zoom-card img { transition: transform 420ms var(--ease-flow); }
 @media (hover: hover) and (pointer: fine) {
   .photo-zoom-card:hover img { transform: scale(1.045); }
@@ -904,10 +994,10 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   0% { stroke-dashoffset: 52; }
   100% { stroke-dashoffset: 0; }
 }
-.slide.active .road-flow-dash { animation: roadDashFlow 2.2s linear infinite; }
+.slide.active .road-flow-dash { animation: roadDashFlow 2.0s linear infinite; }
 
-/* Slide 08 Signature: Vertical Research Flow Arrow Bounce */
-.slide.active .need-arrow { animation: flowArrowBob 2.0s ease-in-out infinite; }
+/* Slide 08 Signature: Vertical Research Flow Arrow Bounce + Top Badge Pop */
+.slide.active .need-arrow { animation: flowArrowBob 1.9s ease-in-out infinite; }
 
 /* Slide 09 Signature: Explorer Trail Draw-In + Centered SVG Pin Pops + Animated OECD/Kotter Gauges */
 @keyframes trailDraw {
@@ -924,11 +1014,11 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 }
 @keyframes breakevenPulse {
   0%, 100% { transform: scaleY(1); box-shadow: 0 0 0 0 rgba(194,89,58,0.55); }
-  50% { transform: scaleY(1.16); box-shadow: 0 0 10px 2px rgba(194,89,58,0.72); }
+  50% { transform: scaleY(1.2); box-shadow: 0 0 12px 2px rgba(194,89,58,0.8); }
 }
 .trail-halo-path { stroke-dasharray: 102; stroke-dashoffset: 102; }
-.slide.active .trail-halo-path { animation: trailDraw 920ms var(--ease-out-expo) 80ms forwards; }
-.slide.active .trail-dash-path { animation: trailDashMarch 2.4s linear infinite; }
+.slide.active .trail-halo-path { animation: trailDraw 980ms var(--ease-out-expo) 260ms forwards; }
+.slide.active .trail-dash-path { animation: trailDashMarch 2.2s linear infinite; }
 .trail-pin-g {
   cursor: pointer;
   transform-box: fill-box; transform-origin: center center;
@@ -948,40 +1038,40 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   transition: border-color var(--duration-quick) var(--ease-flow), background-color var(--duration-quick) var(--ease-flow);
 }
 .gauge-fill-anim { transform-origin: left center; }
-.slide.active .gauge-fill-anim { animation: gaugeFillX 680ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 65ms + 160ms)) backwards; }
-.slide.active .breakeven-marker { animation: breakevenPulse 2.2s ease-in-out 0.8s infinite; }
+.slide.active .gauge-fill-anim { animation: gaugeFillX 760ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 75ms + 380ms)) backwards; }
+.slide.active .breakeven-marker { animation: breakevenPulse 2.0s ease-in-out 1.0s infinite; }
 
-/* Slide 13 Signature: Payback SVG Stroke Draw-In + Pulsing Ring */
+/* Slide 13 Signature: Payback SVG Stroke Draw-In + Pulsing Ring (Beat 2 Post-Open!) */
 @keyframes pbLineDraw {
   0% { stroke-dashoffset: 102; }
   100% { stroke-dashoffset: 0; }
 }
 @keyframes pbHaloPulse {
-  0%, 100% { transform: scale(1); opacity: 0.25; }
-  50% { transform: scale(1.42); opacity: 0.55; }
+  0%, 100% { transform: scale(1); opacity: 0.28; }
+  50% { transform: scale(1.48); opacity: 0.62; }
 }
 @keyframes pbFadeIn {
-  0% { opacity: 0; transform: translate3d(0, 8px, 0); }
+  0% { opacity: 0; transform: translate3d(0, 10px, 0); }
   100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .pb-draw-base { stroke-dasharray: 102; stroke-dashoffset: 102; }
-.slide.active .pb-draw-base { animation: pbLineDraw 880ms var(--ease-out-expo) 90ms forwards; }
-.slide.active .pb-draw-low { animation: pbFadeIn 540ms var(--ease-flow) 240ms backwards; }
-.slide.active .pb-pos-area { animation: pbFadeIn 520ms var(--ease-flow) 400ms backwards; }
-.slide.active .pb-callout-group { animation: pbFadeIn 420ms var(--ease-flow) 420ms backwards; }
-.slide.active .pb-pulse-ring { animation: pbHaloPulse 2.2s ease-in-out 0.9s infinite; }
+.slide.active .pb-draw-base { animation: pbLineDraw 960ms var(--ease-out-expo) 360ms forwards; }
+.slide.active .pb-draw-low { animation: pbFadeIn 560ms var(--ease-flow) 520ms backwards; }
+.slide.active .pb-pos-area { animation: pbFadeIn 540ms var(--ease-flow) 680ms backwards; }
+.slide.active .pb-callout-group { animation: voxBadgePop 560ms var(--ease-opus-spring) 720ms backwards; }
+.slide.active .pb-pulse-ring { animation: pbHaloPulse 2.0s ease-in-out 1.1s infinite; }
 #pb-active-ring { transition: cx 340ms var(--ease-flow), cy 340ms var(--ease-flow); }
 
-/* Slide 15 Signature: Upward Architectural Portrait Curtain Reveal */
+/* Slide 15 Signature: Upward Architectural Portrait Curtain Reveal (Beat 2 Post-Open!) */
 @keyframes portraitCurtain {
-  0% { clip-path: inset(100% 0 0 0); transform: scale(1.07); }
+  0% { clip-path: inset(100% 0 0 0); transform: scale(1.09); }
   100% { clip-path: inset(0 0 0 0); transform: scale(1); }
 }
 .slide.active .member-v-card .member-photo-box img {
-  animation: portraitCurtain 680ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 50ms + 110ms)) backwards;
+  animation: portraitCurtain 760ms var(--ease-out-expo) var(--d, calc(var(--i, 0) * 75ms + 340ms)) backwards;
 }
 .slide.active .member-v-card .member-stamp {
-  animation: pbFadeIn 380ms var(--ease-flow) calc(var(--d, 140ms) + 210ms) backwards;
+  animation: voxBadgePop 520ms var(--ease-opus-spring) calc(var(--d, 340ms) + 260ms) backwards;
 }
 
 /* AUTO-HIDE PRESENTER DOCK (Asymmetric Open 260ms / Close 170ms · Zero ease-in!) */
@@ -1060,40 +1150,42 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   border-radius: 3px; padding: 1px 6px; font-family: var(--font-mono); font-size: 12px; font-weight: 700;
 }
 
-/* Accessible Gentle Opacity-Only Reduced Motion (No spatial sweeps · Keeps calm state clarity!) */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-  }
-  .slide, .slide.dir-prev, .slide.dir-next, .slide.slide-exit-next, .slide.slide-exit-prev, .slide.active {
-    transform: none !important;
-    filter: none !important;
-    transition: opacity 200ms ease, visibility 0s linear 200ms !important;
-  }
-  .slide.active {
-    transition: opacity 200ms ease, visibility 0s linear 0s !important;
-  }
-  #bmc-modal, #whatif-modal, #qr-modal, #slide-drawer, #presenter-hud {
-    transition: opacity 180ms ease, visibility 0s linear 180ms !important;
-  }
-  #bmc-modal.open, #whatif-modal.open, #qr-modal.open, #slide-drawer.open, #presenter-hud.revealed, #presenter-hud.pinned {
-    transition: opacity 180ms ease, visibility 0s linear 0s !important;
-  }
-  #bmc-modal-card, #whatif-modal-card, #qr-modal-card {
-    transform: none !important;
-    transition: opacity 180ms ease !important;
-  }
-  .aunjai-seal-svg .seal-ring, .aunjai-seal-svg .seal-roof, .aunjai-seal-svg .seal-frame,
-  .trail-halo-path, .pb-draw-base { stroke-dashoffset: 0 !important; }
-  .aunjai-seal-svg .seal-heart { opacity: 1 !important; }
-  .cover-full-bg { transform: none !important; }
+/* Opt-In Reduced Motion ONLY via ?reduced=1 (Never blocked by Windows SPI_GETCLIENTAREAANIMATION=False!) */
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+  animation: none !important;
 }
+html[data-motion="reduced"] .slide,
+html[data-motion="reduced"] .slide.dir-prev,
+html[data-motion="reduced"] .slide.dir-next,
+html[data-motion="reduced"] .slide.slide-exit-next,
+html[data-motion="reduced"] .slide.slide-exit-prev,
+html[data-motion="reduced"] .slide.active {
+  transform: none !important;
+  filter: none !important;
+  transition: opacity 200ms ease, visibility 0s linear 200ms !important;
+}
+html[data-motion="reduced"] .slide.active {
+  transition: opacity 200ms ease, visibility 0s linear 0s !important;
+}
+html[data-motion="reduced"] .kw-mark::before,
+html[data-motion="reduced"] .kw-mark-terra::before,
+html[data-motion="reduced"] .kw-mark-gold::before,
+html[data-motion="reduced"] .kw-mark-dark::before { transform: scaleX(1) !important; }
+html[data-motion="reduced"] .aunjai-seal-svg .seal-ring,
+html[data-motion="reduced"] .aunjai-seal-svg .seal-roof,
+html[data-motion="reduced"] .aunjai-seal-svg .seal-frame,
+html[data-motion="reduced"] .trail-halo-path,
+html[data-motion="reduced"] .pb-draw-base { stroke-dashoffset: 0 !important; }
+html[data-motion="reduced"] .aunjai-seal-svg .seal-heart { opacity: 1 !important; }
+html[data-motion="reduced"] .cover-full-bg { transform: none !important; }
 </style>
 </head>
 <body>
 <div id="stage-root">
 <div id="deck-scale">
 <div id="paper-grain"></div>
+<div id="slide-wipe-flash" aria-hidden="true"></div>
+<div id="cinema-vf" aria-hidden="true"><span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span></div>
 <div id="deck-progress-track" aria-hidden="true"><div id="deck-progress-fill"></div></div>
 
 <!-- =====================================================================
@@ -1135,7 +1227,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
     <!-- Center Hero Typography (No Box, Floating Over Feathered Blur + Shadow) -->
     <div style="max-width:1040px;">
       <div class="cover-terra-bar" style="width:92px;height:5px;background:var(--terracotta);margin-bottom:22px;box-shadow:0 2px 12px rgba(0,0,0,0.6);"></div>
-      <h1 class="mag-h1" data-anim="rise" style="--i:1;color:#FFFFFF;">อุ่นใจ เวลเนส<br/>เนอร์สซิ่งโฮม ขอนแก่น</h1>
+      <h1 class="mag-h1" data-anim="rise" style="--i:0;color:#FFFFFF;"><span class="kw-mark-dark">อุ่นใจ เวลเนส</span><br/>เนอร์สซิ่งโฮม ขอนแก่น</h1>
       <div data-anim="rise" style="--i:3;font-family:var(--font-serif-num);font-size:42px;font-style:italic;font-weight:700;color:var(--clay-gold);margin-top:8px;">
         AunJai Wellness Residence Khon Kaen
       </div>
@@ -1206,7 +1298,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 
     <div class="trav-panel">
       <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> 5 ประเด็นตัดสินใจลงทุน</div>
-      <h2 class="mag-title">คืนทุนไวใน 3.41 ปี พร้อมแผนคุมความเสี่ยงกรณีเข้าพักต่ำชัดเจน</h2>
+      <h2 class="mag-title">คืนทุนไวใน <span class="kw-mark-terra">3.41 ปี</span> พร้อมแผนคุมความเสี่ยงกรณีเข้าพักต่ำชัดเจน</h2>
       <div class="mag-rule"></div>
 
       <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;">
@@ -1290,7 +1382,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 
     <div class="trav-panel">
       <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> COMPETITIVE LANDSCAPE IN KHON KAEN</div>
-      <h2 class="mag-title">คู่แข่งขอนแก่นเน้นผู้ป่วยติดเตียง — เปิดช่องว่างชัดเจนให้ Active Wellness</h2>
+      <h2 class="mag-title">คู่แข่งขอนแก่นเน้นผู้ป่วยติดเตียง — เปิดช่องว่างชัดเจนให้ <span class="kw-mark-gold">Active Wellness</span></h2>
       <div class="mag-rule"></div>
 
       <div class="exhibit-card" style="flex:1;justify-content:space-between;gap:14px;">
@@ -1360,12 +1452,12 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 ====================================================================== -->
 <section class="slide" data-slide="04" data-title="กลุ่มเป้าหมาย Wellness และ Zero-Tech">
   <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l1.5-3 2 6 1.5-3h5.27"/></svg> TARGET PERSONA · WELLNESS 4 DIMENSIONS · CAREGIVER-FIRST TECH</div>
-  <h2 class="mag-title">แยกบทบาท "ผู้ใช้" ออกจาก "ผู้จ่าย" และออกแบบเทคโนโลยีให้อยู่ฝั่งผู้ดูแลทั้งหมด</h2>
+  <h2 class="mag-title">แยกบทบาท <span class="kw-mark">"ผู้ใช้"</span> ออกจาก <span class="kw-mark-terra">"ผู้จ่าย"</span> และออกแบบเทคโนโลยีให้อยู่ฝั่งผู้ดูแลทั้งหมด</h2>
   <div class="mag-rule"></div>
 
   <div style="flex:1;display:flex;flex-direction:column;gap:18px;min-height:0;">
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;">
-      <div class="exhibit-card lift-card" data-anim="rise" style="--i:0;border-top:5px solid var(--forest);padding:18px 22px;justify-content:space-between;">
+      <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:0;border-top:5px solid var(--forest);padding:18px 22px;justify-content:space-between;">
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
           <span class="exhibit-title"><svg class="svg-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> ผู้ใช้ &amp; ผู้จ่ายเงิน</span>
           <span class="hero-num terra" style="font-size:40px;">I</span>
@@ -1376,7 +1468,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
         </div>
       </div>
 
-      <div class="exhibit-card lift-card" data-anim="rise" style="--i:2;border-top:5px solid var(--terracotta);padding:18px 22px;justify-content:space-between;">
+      <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:1;border-top:5px solid var(--terracotta);padding:18px 22px;justify-content:space-between;">
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
           <span class="exhibit-title" style="color:var(--terracotta);"><svg class="svg-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Wellness 4 มิติ</span>
           <span class="hero-num terra" style="font-size:40px;">II</span>
@@ -1388,7 +1480,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
         </div>
       </div>
 
-      <div class="exhibit-card lift-card" data-anim="rise" style="--i:4;background:var(--forest);color:var(--travertine);border-color:var(--forest);border-top:5px solid var(--clay-gold);padding:18px 22px;justify-content:space-between;">
+      <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:2;background:var(--forest);color:var(--travertine);border-color:var(--forest);border-top:5px solid var(--clay-gold);padding:18px 22px;justify-content:space-between;">
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
           <span class="exhibit-title" style="color:var(--clay-gold);"><svg class="svg-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg> Caregiver-First Tech</span>
           <span class="hero-num gold-txt" style="font-size:40px;">III</span>
@@ -1465,7 +1557,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
     <!-- Left Full-Size 2x2 Bold TOWS Matrix (Zero 3D, Huge Projector Fonts) -->
     <div class="trav-panel" style="padding-right:38px;">
       <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> STRATEGIC FORMULATION · TOWS MATRIX (WEEK 5)</div>
-      <h2 class="mag-title">กลยุทธ์ TOWS 4 ด้าน: เจาะตลาด มข. ด้วย Day-Care และคุมความเสี่ยงจุดคุ้มทุน</h2>
+      <h2 class="mag-title">กลยุทธ์ <span class="kw-mark-terra">TOWS 4 ด้าน</span>: เจาะตลาด มข. ด้วย <span class="kw-mark-gold">Day-Care</span> และคุมความเสี่ยงจุดคุ้มทุน</h2>
       <div class="mag-rule"></div>
 
       <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px;min-height:0;">
@@ -1565,7 +1657,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   <div style="display:flex;justify-content:space-between;align-items:flex-end;">
     <div>
       <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> THAI SME BUSINESS MODEL CANVAS (1 PAGE · CLICK ANY BLOCK TO ZOOM)</div>
-      <h2 class="mag-title">BMC 9 ช่องเชื่อมโยงตรงกับโมเดล 30 เตียง + Day-Care และโครงสร้างภาษี SME ไทย</h2>
+      <h2 class="mag-title"><span class="kw-mark">BMC 9 ช่อง</span> เชื่อมโยงตรงกับโมเดล <span class="kw-mark-gold">30 เตียง + Day-Care</span> และโครงสร้างภาษี SME ไทย</h2>
     </div>
     <span style="font-family:var(--font-mono);font-size:15px;color:var(--terracotta);font-weight:800;white-space:nowrap;flex-shrink:0;">CAPEX 7.755M · 100% EQUITY · คลิกช่องเพื่อขยาย</span>
   </div>
@@ -1785,15 +1877,18 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
     <div class="trav-panel" style="padding:38px 48px 52px 44px;justify-content:space-between;gap:14px;">
       <div>
         <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> SITE SELECTION · REAL ROADS &amp; ESRI SATELLITE</div>
-        <h2 class="mag-title" style="font-size:33px;">เลือกรอบบึงแก่นนคร — อาคาร 820 ตร.ม. สงบและคุ้มค่าเช่า</h2>
+        <h2 class="mag-title" style="font-size:33px;">เลือก <span class="kw-mark-gold">รอบบึงแก่นนคร</span> — อาคาร 820 ตร.ม. สงบและคุ้มค่าเช่า</h2>
         <div class="mag-rule" style="margin:10px 0 14px 0;"></div>
 
-        <div data-anim="pop" style="--i:1;display:flex;align-items:center;justify-content:space-between;background:var(--cream-card);border:1.5px solid var(--hairline);border-left:6px solid var(--terracotta);padding:14px 20px;margin-bottom:14px;border-radius:5px;">
+        <div data-anim="spring3d" style="--i:0;display:flex;align-items:center;justify-content:space-between;background:var(--cream-card);border:1.5px solid var(--hairline);border-left:6px solid var(--terracotta);padding:14px 20px;margin-bottom:14px;border-radius:5px;">
           <div>
-            <div style="font-family:var(--font-mono);font-size:14px;color:var(--terracotta);font-weight:800;">WEIGHTED DECISION SCORE</div>
+            <div style="font-family:var(--font-mono);font-size:14px;color:var(--terracotta);font-weight:800;">WEIGHTED DECISION SCORE · VOX COMPARE</div>
             <div style="font-size:20px;font-weight:800;color:var(--ink);">โซน 2 รอบบึงแก่นนคร ชนะ โซน 1 กังสดาล</div>
           </div>
-          <div class="hero-num forest-txt" style="font-size:60px;"><span class="count-val" data-count="4.44" data-decimals="2">4.44</span> <span style="font-size:26px;color:var(--muted);">vs 3.40</span></div>
+          <div style="display:flex;align-items:baseline;gap:8px;">
+            <div class="hero-num forest-txt" style="font-size:60px;"><span class="count-val" data-count="4.44" data-decimals="2">4.44</span></div>
+            <span class="vox-badge">VS 3.40</span>
+          </div>
         </div>
       </div>
 
@@ -1831,12 +1926,12 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 ====================================================================== -->
 <section class="slide" data-slide="08" data-title="ความต้องการผู้ใช้เชื่อมบริการและพื้นที่">
   <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> EVIDENCE-BASED USER NEEDS · GRAPHIC TRANSLATION MAP</div>
-  <h2 class="mag-title">4 ความต้องการจากงานวิจัยไทย ถูกแปลงตรงสู่ "บริการ" และ "พื้นที่อาคาร"</h2>
+  <h2 class="mag-title">4 ความต้องการจากงานวิจัยไทย ถูกแปลงตรงสู่ <span class="kw-mark">"บริการ"</span> และ <span class="kw-mark-terra">"พื้นที่อาคาร"</span></h2>
   <div class="mag-rule"></div>
 
   <div style="flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;min-height:0;">
     <!-- Column 01 -->
-    <div class="exhibit-card lift-card" data-anim="rise" style="--i:0;padding:0;overflow:hidden;border-top:6px solid var(--forest);justify-content:space-between;">
+    <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:0;padding:0;overflow:hidden;border-top:6px solid var(--forest);justify-content:space-between;">
       <div style="background:var(--forest);color:#FFFFFF;padding:20px 22px;text-align:center;">
         <div style="width:68px;height:68px;margin:0 auto 10px auto;border-radius:50%;background:rgba(217,167,106,0.18);border:2.5px solid var(--clay-gold);color:var(--clay-gold);display:flex;align-items:center;justify-content:center;">
           <svg class="svg-ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
@@ -1858,7 +1953,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
     </div>
 
     <!-- Column 02 -->
-    <div class="exhibit-card lift-card" data-anim="rise" style="--i:2;padding:0;overflow:hidden;border-top:6px solid var(--moss);justify-content:space-between;">
+    <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:1;padding:0;overflow:hidden;border-top:6px solid var(--moss);justify-content:space-between;">
       <div style="background:var(--moss);color:#FFFFFF;padding:20px 22px;text-align:center;">
         <div style="width:68px;height:68px;margin:0 auto 10px auto;border-radius:50%;background:rgba(255,255,255,0.16);border:2.5px solid #FAF7F2;color:#FAF7F2;display:flex;align-items:center;justify-content:center;">
           <svg class="svg-ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
@@ -1880,7 +1975,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
     </div>
 
     <!-- Column 03 -->
-    <div class="exhibit-card lift-card" data-anim="rise" style="--i:4;padding:0;overflow:hidden;border-top:6px solid var(--terracotta);justify-content:space-between;">
+    <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:2;padding:0;overflow:hidden;border-top:6px solid var(--terracotta);justify-content:space-between;">
       <div style="background:var(--terracotta);color:#FFFFFF;padding:20px 22px;text-align:center;">
         <div style="width:68px;height:68px;margin:0 auto 10px auto;border-radius:50%;background:rgba(255,255,255,0.18);border:2.5px solid #FAF7F2;color:#FAF7F2;display:flex;align-items:center;justify-content:center;">
           <svg class="svg-ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
@@ -1902,7 +1997,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
     </div>
 
     <!-- Column 04 -->
-    <div class="exhibit-card lift-card" data-anim="rise" style="--i:6;padding:0;overflow:hidden;border-top:6px solid var(--ink);justify-content:space-between;">
+    <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:3;padding:0;overflow:hidden;border-top:6px solid var(--ink);justify-content:space-between;">
       <div style="background:var(--ink);color:#FFFFFF;padding:20px 22px;text-align:center;">
         <div style="width:68px;height:68px;margin:0 auto 10px auto;border-radius:50%;background:rgba(217,167,106,0.18);border:2.5px solid var(--clay-gold);color:var(--clay-gold);display:flex;align-items:center;justify-content:center;">
           <svg class="svg-ico" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
@@ -1932,7 +2027,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 ====================================================================== -->
 <section class="slide" data-slide="09" data-title="เส้นทางผู้ใช้ Kotter และตัวชี้วัด OECD">
   <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> END-TO-END USER JOURNEY · KOTTER CHANGE · OECD KPIs</div>
-  <h2 class="mag-title">เส้นทาง 5 ขั้นพร้อมแผนลดแรงต้านทีมดูแลและเกณฑ์ ขยาย / ปรับ / พัก โครงการ</h2>
+  <h2 class="mag-title">เส้นทาง <span class="kw-mark">5 ขั้น</span> พร้อมแผนลดแรงต้านทีมดูแลและเกณฑ์ <span class="kw-mark-terra">ขยาย / ปรับ / พัก</span> โครงการ</h2>
   <div class="mag-rule"></div>
 
   <div style="flex:1;display:flex;flex-direction:column;gap:16px;min-height:0;">
@@ -2115,7 +2210,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
         <div>
           <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg> ARCHITECTURAL PLAN · 1:1 SYNCED WITH 3D MODEL (SLIDE 11)</div>
-          <h2 class="mag-title" style="font-size:31px;white-space:nowrap;">ผังบริเวณ &amp; แปลน 2 ชั้น (ตรง 3 มิติ 1:1) · คลิกโซนดู 3D</h2>
+          <h2 class="mag-title" style="font-size:31px;white-space:nowrap;">ผังบริเวณ &amp; <span class="kw-mark-gold">แปลน 2 ชั้น</span> (ตรง 3 มิติ 1:1) · คลิกโซนดู 3D</h2>
         </div>
         <div class="tab-bar">
           <button type="button" class="tab-btn active" data-plan-tab="site"><svg class="svg-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> 1. ผังบริเวณ</button>
@@ -2727,9 +2822,9 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;">
         <div style="min-width:0;">
           <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> LIVING 3D KHON KAEN WORLD · 34 NPCS · 6 FAUNA · UD PARKING</div>
-          <h2 class="mag-title" style="font-size:23.5px;white-space:nowrap;">โมเดล 3 มิติเมืองขอนแก่น (ตรงหน้า 10 · 1:1)</h2>
+          <h2 class="mag-title" style="font-size:23.5px;white-space:nowrap;">โมเดล <span class="kw-mark-gold">3 มิติเมืองขอนแก่น</span> (ตรงหน้า 10 · 1:1)</h2>
         </div>
-        <div class="tab-bar" style="flex-wrap:nowrap;gap:4px;padding:4px;flex-shrink:0;">
+        <div class="tab-bar" data-anim="right" style="--i:0;flex-wrap:nowrap;gap:4px;padding:4px;flex-shrink:0;">
           <button type="button" class="tab-btn active" id="btn-3d-day" style="font-size:12.5px;padding:6px 7px;"><svg class="svg-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> กลางวัน</button>
           <button type="button" class="tab-btn" id="btn-3d-sunset" style="font-size:12.5px;padding:6px 7px;"><svg class="svg-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="M16 18a4 4 0 0 0-8 0"/></svg> ยามเย็น</button>
           <button type="button" class="tab-btn" id="btn-3d-night" style="font-size:12.5px;padding:6px 7px;"><svg class="svg-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> กลางคืน</button>
@@ -2741,7 +2836,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       </div>
       <div class="mag-rule" style="margin:10px 0 12px 0;"></div>
 
-      <div class="exhibit-card" style="flex:1;padding:10px;position:relative;overflow:hidden;background:#102520;min-height:0;">
+      <div class="exhibit-card" data-anim="curtain" style="--i:1;flex:1;padding:10px;position:relative;overflow:hidden;background:#102520;min-height:0;">
         <div id="sculta-3d-wrap" style="position:relative;flex:1 1 0;min-height:0;width:100%;overflow:hidden;border-radius:4px;">
           <canvas id="sculta-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;"></canvas>
           <img id="sculta-3d-fallback" src="./assets/3d/aunjai_building_iso.png" alt="Sculta 3D Building Isometric" style="display:none;width:100%;height:100%;object-fit:contain;"/>
@@ -2769,7 +2864,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 
     <!-- Right Deep Forest Interactive Zone Focus Panel (COMPLETE 16 SYNCED ZONES · 4 TABS · ZERO SCROLL) -->
     <div id="slide-11-right" class="forest-panel" style="gap:9px;padding:24px 26px 38px 26px;">
-      <div>
+      <div data-anim="right" style="--i:1;">
         <div class="mag-kicker"><svg class="svg-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> ZONE FOCUS · 16 ZONES (1:1 SLIDE 10)</div>
         <h3 style="font-family:var(--font-display);font-size:24px;color:#FFFFFF;margin-top:4px;">คลิกโฟกัสครบทั้ง 16 โซน หรือหมุนอิสระ</h3>
         <div id="zone-cat-bar" style="margin-top:8px;" role="tablist" aria-label="หมวดโซน 3 มิติ">
@@ -2852,12 +2947,12 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
         </button>
       </div>
 
-      <div id="zone-live-card">
+      <div id="zone-live-card" data-anim="rise" style="--i:5;">
         <div id="zone-live-title">ภาพรวมเมืองขอนแก่น &amp; อาคาร 2 ชั้น (30 เตียง)</div>
         <div id="zone-live-desc">คลิกเลือกได้ครบทั้ง 16 โซนด้านบน หรือลากซ้ายหมุน 360° / ลากขวาแพน / สกรอลล์ซูมอิสระ</div>
       </div>
 
-      <button type="button" id="btn-back-slide10">
+      <button type="button" id="btn-back-slide10" data-anim="rise" style="--i:6;">
         <svg class="svg-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg> กลับแปลน 2 มิติ หน้า 10 <span id="back-s10-tab-lbl">(ผังบริเวณ)</span>
       </button>
     </div>
@@ -2869,7 +2964,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 ====================================================================== -->
 <section class="slide" data-slide="12" data-title="เงินลงทุน CAPEX 2D และ OPEX">
   <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg> CAPITAL EXPENDITURE &amp; OPERATING CASH EXPENSES</div>
-  <h2 class="mag-title">แยกเงินลงทุนเริ่มต้น 7.755 ลบ. ออกจากค่าใช้จ่ายดำเนินงานคงที่ 401,500 บ./ด.</h2>
+  <h2 class="mag-title">แยกเงินลงทุนเริ่มต้น <span class="kw-mark-terra">7.755 ลบ.</span> ออกจากค่าใช้จ่ายคงที่ <span class="kw-mark-gold">401,500 บ./ด.</span></h2>
   <div class="mag-rule"></div>
 
   <div style="flex:1;display:grid;grid-template-columns:1.06fr 0.94fr;gap:24px;min-height:0;">
@@ -2888,7 +2983,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
           <span style="font-family:var(--font-mono);font-size:20px;font-weight:800;color:#14332B;">3,690,000 บ. <span style="font-size:15.5px;color:var(--muted);">(47.6%)</span></span>
         </div>
         <div class="capex-track">
-          <div class="capex-fill" style="--w:47.6%;background:#14332B;animation-delay:0.00s;"></div>
+          <div class="capex-fill" style="--w:47.6%;background:#14332B;animation-delay:0.34s;"></div>
         </div>
       </div>
       <div class="capex-row">
@@ -2897,7 +2992,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
           <span style="font-family:var(--font-mono);font-size:20px;font-weight:800;color:#3A6B57;">1,700,000 บ. <span style="font-size:15.5px;color:var(--muted);">(21.9%)</span></span>
         </div>
         <div class="capex-track">
-          <div class="capex-fill" style="--w:21.9%;background:#3A6B57;animation-delay:0.07s;"></div>
+          <div class="capex-fill" style="--w:21.9%;background:#3A6B57;animation-delay:0.42s;"></div>
         </div>
       </div>
       <div class="capex-row">
@@ -2906,7 +3001,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
           <span style="font-family:var(--font-mono);font-size:20px;font-weight:800;color:#4A5552;">1,200,000 บ. <span style="font-size:15.5px;color:var(--muted);">(15.5%)</span></span>
         </div>
         <div class="capex-track">
-          <div class="capex-fill" style="--w:15.5%;background:#4A5552;animation-delay:0.14s;"></div>
+          <div class="capex-fill" style="--w:15.5%;background:#4A5552;animation-delay:0.49s;"></div>
         </div>
       </div>
       <div class="capex-row">
@@ -2915,7 +3010,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
           <span style="font-family:var(--font-mono);font-size:20px;font-weight:800;color:#C2593A;">560,000 บ. <span style="font-size:15.5px;color:var(--muted);">(7.2%)</span></span>
         </div>
         <div class="capex-track">
-          <div class="capex-fill" style="--w:7.2%;background:#C2593A;animation-delay:0.21s;"></div>
+          <div class="capex-fill" style="--w:7.2%;background:#C2593A;animation-delay:0.56s;"></div>
         </div>
       </div>
       <div class="capex-row">
@@ -2924,7 +3019,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
           <span style="font-family:var(--font-mono);font-size:20px;font-weight:800;color:#C98B4B;">350,000 บ. <span style="font-size:15.5px;color:var(--muted);">(4.5%)</span></span>
         </div>
         <div class="capex-track">
-          <div class="capex-fill" style="--w:4.5%;background:#C98B4B;animation-delay:0.28s;"></div>
+          <div class="capex-fill" style="--w:4.5%;background:#C98B4B;animation-delay:0.64s;"></div>
         </div>
       </div>
       <div class="capex-row">
@@ -2933,7 +3028,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
           <span style="font-family:var(--font-mono);font-size:20px;font-weight:800;color:#8C8275;">255,000 บ. <span style="font-size:15.5px;color:var(--muted);">(3.3%)</span></span>
         </div>
         <div class="capex-track">
-          <div class="capex-fill" style="--w:3.3%;background:#8C8275;animation-delay:0.35s;"></div>
+          <div class="capex-fill" style="--w:3.3%;background:#8C8275;animation-delay:0.72s;"></div>
         </div>
       </div>
       </div>
@@ -2994,7 +3089,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 ====================================================================== -->
 <section class="slide" data-slide="13" data-title="ผลประกอบการ 5 ปีและตัวเลขวิ่ง">
   <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> 5-YEAR PROJECTION · BASE VS LOW-OCCUPANCY STRESS TEST</div>
-  <h2 class="mag-title">กรณีฐาน (80.6%) คืนทุนใน 3.41 ปี (ROI 15.97%) · กรณีเข้าพักต่ำ (61%) เงินสดยังบวก</h2>
+  <h2 class="mag-title">กรณีฐาน (80.6%) คืนทุนใน <span class="kw-mark-gold">3.41 ปี</span> (<span class="kw-mark-terra">ROI 15.97%</span>) · เข้าพักต่ำ (61%) เงินสดยังบวก</h2>
   <div class="mag-rule"></div>
 
   <div style="flex:1;display:flex;flex-direction:column;gap:16px;min-height:0;">
@@ -3025,7 +3120,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 
     <!-- Bottom Dual 2D Animated Charts (Zero 3D, Zero Whitespace!) -->
     <div style="flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:22px;min-height:0;">
-      <div class="exhibit-card" data-anim="rise" style="--i:3;padding:16px 20px;gap:8px;">
+      <div class="exhibit-card" data-anim="spring3d" style="--i:2;padding:16px 20px;gap:8px;">
         <div class="exhibit-head" style="margin-bottom:2px;">
           <span class="exhibit-title"><svg class="svg-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg> รายได้ Cash OPEX และกำไรสุทธิ (ปี 1–5)</span>
           <span class="exhibit-unit">ล้านบาท (BASE)</span>
@@ -3038,11 +3133,11 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       <text x="246" y="15" font-size="15" font-weight="700" fill="#7C5225">Cash OPEX (6.12→7.16M)</text>
       <rect x="456" y="2" width="16" height="16" rx="3" fill="#C2593A"/>
       <text x="478" y="15" font-size="15" font-weight="700" fill="#C2593A">กำไรสุทธิ (0.40→1.58M)</text>
-    </g><line x1="62" y1="358.0" x2="760" y2="358.0" stroke="#1C1917" stroke-width="2"/><text x="52" y="363.0" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">0M</text><line x1="62" y1="303.4" x2="760" y2="303.4" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="308.4" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">2M</text><line x1="62" y1="248.8" x2="760" y2="248.8" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="253.8" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">4M</text><line x1="62" y1="194.2" x2="760" y2="194.2" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="199.2" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">6M</text><line x1="62" y1="139.6" x2="760" y2="139.6" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="144.6" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">8M</text><line x1="62" y1="85.0" x2="760" y2="85.0" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="90.0" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">10M</text><rect class="anim-bar" x="73.8" y="147.0" width="34" height="211.0" rx="4" fill="#14332B" style="transform-origin:90.8px 358.0px;animation-delay:0.00s;"/><text class="anim-bar-lbl" x="90.8" y="140.0" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.18s;">7.73</text><rect class="anim-bar" x="114.8" y="190.9" width="34" height="167.1" rx="4" fill="#B8844C" style="transform-origin:131.8px 358.0px;animation-delay:0.06s;"/><text class="anim-bar-lbl" x="131.8" y="183.9" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.24s;">6.12</text><rect class="anim-bar" x="155.8" y="347.1" width="34" height="10.9" rx="4" fill="#C2593A" style="transform-origin:172.8px 358.0px;animation-delay:0.12s;"/><text class="anim-bar-lbl" x="172.8" y="340.1" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.30s;">0.40</text><text x="131.8" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 1</text><text x="131.8" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 68%</text><rect class="anim-bar" x="213.4" y="113.7" width="34" height="244.3" rx="4" fill="#14332B" style="transform-origin:230.4px 358.0px;animation-delay:0.08s;"/><text class="anim-bar-lbl" x="230.4" y="106.7" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.26s;">8.95</text><rect class="anim-bar" x="254.4" y="181.6" width="34" height="176.4" rx="4" fill="#B8844C" style="transform-origin:271.4px 358.0px;animation-delay:0.14s;"/><text class="anim-bar-lbl" x="271.4" y="174.6" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.32s;">6.46</text><rect class="anim-bar" x="295.4" y="326.7" width="34" height="31.3" rx="4" fill="#C2593A" style="transform-origin:312.4px 358.0px;animation-delay:0.20s;"/><text class="anim-bar-lbl" x="312.4" y="319.7" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.38s;">1.15</text><text x="271.4" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 2</text><text x="271.4" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 78%</text><rect class="anim-bar" x="353.0" y="95.3" width="34" height="262.7" rx="4" fill="#14332B" style="transform-origin:370.0px 358.0px;animation-delay:0.16s;"/><text class="anim-bar-lbl" x="370.0" y="88.3" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.34s;">9.62</text><rect class="anim-bar" x="394.0" y="174.6" width="34" height="183.4" rx="4" fill="#B8844C" style="transform-origin:411.0px 358.0px;animation-delay:0.22s;"/><text class="anim-bar-lbl" x="411.0" y="167.6" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.40s;">6.72</text><rect class="anim-bar" x="435.0" y="317.0" width="34" height="41.0" rx="4" fill="#C2593A" style="transform-origin:452.0px 358.0px;animation-delay:0.28s;"/><text class="anim-bar-lbl" x="452.0" y="310.0" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.46s;">1.50</text><text x="411.0" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 3</text><text x="411.0" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 83%</text><rect class="anim-bar" x="492.6" y="86.5" width="34" height="271.5" rx="4" fill="#14332B" style="transform-origin:509.6px 358.0px;animation-delay:0.24s;"/><text class="anim-bar-lbl" x="509.6" y="79.5" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.42s;">9.94</text><rect class="anim-bar" x="533.6" y="167.7" width="34" height="190.3" rx="4" fill="#B8844C" style="transform-origin:550.6px 358.0px;animation-delay:0.30s;"/><text class="anim-bar-lbl" x="550.6" y="160.7" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.48s;">6.97</text><rect class="anim-bar" x="574.6" y="315.4" width="34" height="42.6" rx="4" fill="#C2593A" style="transform-origin:591.6px 358.0px;animation-delay:0.36s;"/><text class="anim-bar-lbl" x="591.6" y="308.4" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.54s;">1.56</text><text x="550.6" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 4</text><text x="550.6" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 86%</text><rect class="anim-bar" x="632.2" y="80.6" width="34" height="277.4" rx="4" fill="#14332B" style="transform-origin:649.2px 358.0px;animation-delay:0.32s;"/><text class="anim-bar-lbl" x="649.2" y="73.6" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.50s;">10.16</text><rect class="anim-bar" x="673.2" y="162.6" width="34" height="195.4" rx="4" fill="#B8844C" style="transform-origin:690.2px 358.0px;animation-delay:0.38s;"/><text class="anim-bar-lbl" x="690.2" y="155.6" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.56s;">7.16</text><rect class="anim-bar" x="714.2" y="314.7" width="34" height="43.3" rx="4" fill="#C2593A" style="transform-origin:731.2px 358.0px;animation-delay:0.44s;"/><text class="anim-bar-lbl" x="731.2" y="307.7" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.62s;">1.58</text><text x="690.2" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 5</text><text x="690.2" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 88%</text></svg>
+    </g><line x1="62" y1="358.0" x2="760" y2="358.0" stroke="#1C1917" stroke-width="2"/><text x="52" y="363.0" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">0M</text><line x1="62" y1="303.4" x2="760" y2="303.4" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="308.4" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">2M</text><line x1="62" y1="248.8" x2="760" y2="248.8" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="253.8" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">4M</text><line x1="62" y1="194.2" x2="760" y2="194.2" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="199.2" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">6M</text><line x1="62" y1="139.6" x2="760" y2="139.6" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="144.6" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">8M</text><line x1="62" y1="85.0" x2="760" y2="85.0" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="90.0" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">10M</text><rect class="anim-bar" x="73.8" y="147.0" width="34" height="211.0" rx="4" fill="#14332B" style="transform-origin:90.8px 358.0px;animation-delay:0.34s;"/><text class="anim-bar-lbl" x="90.8" y="140.0" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.52s;">7.73</text><rect class="anim-bar" x="114.8" y="190.9" width="34" height="167.1" rx="4" fill="#B8844C" style="transform-origin:131.8px 358.0px;animation-delay:0.40s;"/><text class="anim-bar-lbl" x="131.8" y="183.9" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.58s;">6.12</text><rect class="anim-bar" x="155.8" y="347.1" width="34" height="10.9" rx="4" fill="#C2593A" style="transform-origin:172.8px 358.0px;animation-delay:0.46s;"/><text class="anim-bar-lbl" x="172.8" y="340.1" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.64s;">0.40</text><text x="131.8" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 1</text><text x="131.8" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 68%</text><rect class="anim-bar" x="213.4" y="113.7" width="34" height="244.3" rx="4" fill="#14332B" style="transform-origin:230.4px 358.0px;animation-delay:0.43s;"/><text class="anim-bar-lbl" x="230.4" y="106.7" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.60s;">8.95</text><rect class="anim-bar" x="254.4" y="181.6" width="34" height="176.4" rx="4" fill="#B8844C" style="transform-origin:271.4px 358.0px;animation-delay:0.49s;"/><text class="anim-bar-lbl" x="271.4" y="174.6" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.67s;">6.46</text><rect class="anim-bar" x="295.4" y="326.7" width="34" height="31.3" rx="4" fill="#C2593A" style="transform-origin:312.4px 358.0px;animation-delay:0.55s;"/><text class="anim-bar-lbl" x="312.4" y="319.7" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.73s;">1.15</text><text x="271.4" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 2</text><text x="271.4" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 78%</text><rect class="anim-bar" x="353.0" y="95.3" width="34" height="262.7" rx="4" fill="#14332B" style="transform-origin:370.0px 358.0px;animation-delay:0.51s;"/><text class="anim-bar-lbl" x="370.0" y="88.3" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.69s;">9.62</text><rect class="anim-bar" x="394.0" y="174.6" width="34" height="183.4" rx="4" fill="#B8844C" style="transform-origin:411.0px 358.0px;animation-delay:0.57s;"/><text class="anim-bar-lbl" x="411.0" y="167.6" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.75s;">6.72</text><rect class="anim-bar" x="435.0" y="317.0" width="34" height="41.0" rx="4" fill="#C2593A" style="transform-origin:452.0px 358.0px;animation-delay:0.63s;"/><text class="anim-bar-lbl" x="452.0" y="310.0" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.81s;">1.50</text><text x="411.0" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 3</text><text x="411.0" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 83%</text><rect class="anim-bar" x="492.6" y="86.5" width="34" height="271.5" rx="4" fill="#14332B" style="transform-origin:509.6px 358.0px;animation-delay:0.59s;"/><text class="anim-bar-lbl" x="509.6" y="79.5" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.77s;">9.94</text><rect class="anim-bar" x="533.6" y="167.7" width="34" height="190.3" rx="4" fill="#B8844C" style="transform-origin:550.6px 358.0px;animation-delay:0.66s;"/><text class="anim-bar-lbl" x="550.6" y="160.7" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.83s;">6.97</text><rect class="anim-bar" x="574.6" y="315.4" width="34" height="42.6" rx="4" fill="#C2593A" style="transform-origin:591.6px 358.0px;animation-delay:0.71s;"/><text class="anim-bar-lbl" x="591.6" y="308.4" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.90s;">1.56</text><text x="550.6" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 4</text><text x="550.6" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 86%</text><rect class="anim-bar" x="632.2" y="80.6" width="34" height="277.4" rx="4" fill="#14332B" style="transform-origin:649.2px 358.0px;animation-delay:0.68s;"/><text class="anim-bar-lbl" x="649.2" y="73.6" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.86s;">10.16</text><rect class="anim-bar" x="673.2" y="162.6" width="34" height="195.4" rx="4" fill="#B8844C" style="transform-origin:690.2px 358.0px;animation-delay:0.74s;"/><text class="anim-bar-lbl" x="690.2" y="155.6" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.92s;">7.16</text><rect class="anim-bar" x="714.2" y="314.7" width="34" height="43.3" rx="4" fill="#C2593A" style="transform-origin:731.2px 358.0px;animation-delay:0.80s;"/><text class="anim-bar-lbl" x="731.2" y="307.7" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.98s;">1.58</text><text x="690.2" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 5</text><text x="690.2" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 88%</text></svg>
         </div>
       </div>
 
-      <div class="exhibit-card" data-anim="rise" style="--i:5;padding:16px 20px;gap:8px;">
+      <div class="exhibit-card" data-anim="spring3d" style="--i:3;padding:16px 20px;gap:8px;">
         <div class="exhibit-head" style="margin-bottom:2px;">
           <span class="exhibit-title"><svg class="svg-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> กระแสเงินสดสุทธิสะสม &amp; ตัวเลขวิ่งรายปี</span>
           <div style="display:flex;align-items:center;gap:6px;">
@@ -3091,7 +3186,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       <div style="display:flex;justify-content:space-between;align-items:flex-end;">
         <div>
           <div class="mag-kicker" style="color:var(--clay-gold);"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> ONE-PAGE EXECUTIVE INFOGRAPHIC</div>
-          <h2 style="font-family:var(--font-display);font-size:40px;color:#FFFFFF;margin-top:4px;">สรุป 1 หน้า: อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น · ทุน 7.755 ล้านบาท</h2>
+          <h2 style="font-family:var(--font-display);font-size:40px;color:#FFFFFF;margin-top:4px;">สรุป 1 หน้า: <span class="kw-mark-dark">อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น</span> · ทุน 7.755 ล้านบาท</h2>
         </div>
         <span style="font-family:var(--font-mono);font-size:16px;font-weight:800;color:var(--clay-gold);">AUNJAI KHON KAEN</span>
       </div>
@@ -3123,7 +3218,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
     <!-- Bottom 3 Full-Height Zero-Gap Columns -->
     <div style="flex:1;padding:22px 68px 54px 68px;display:flex;flex-direction:column;gap:14px;min-height:0;">
       <div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;min-height:0;">
-        <div class="exhibit-card lift-card" data-anim="rise" style="--i:4;justify-content:space-between;gap:12px;">
+        <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:1;justify-content:space-between;gap:12px;">
           <div class="exhibit-head" style="margin-bottom:0;"><span class="exhibit-title"><svg class="svg-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> 1. ตลาดเป้าหมายและทำเล</span></div>
           <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:19.5px;">
             <div style="flex:1;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--hairline);padding:6px 0;"><b class="forest-txt">ผู้ใช้หลัก</b><span>Active Senior 60+ (395,680 คน)</span></div>
@@ -3136,7 +3231,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
           </div>
         </div>
 
-        <div class="exhibit-card lift-card" data-anim="rise" style="--i:6;justify-content:space-between;gap:12px;">
+        <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:2;justify-content:space-between;gap:12px;">
           <div class="exhibit-head" style="margin-bottom:0;"><span class="exhibit-title"><svg class="svg-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l1.5-3 2 6 1.5-3h5.27"/></svg> 2. จุดเด่น Wellness &amp; พื้นที่</span></div>
           <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:19.5px;">
             <div style="flex:1;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--hairline);padding:6px 0;"><b class="forest-txt">Wellness 4</b><span>กาย-สมอง-อาหาร-สังคม + DC</span></div>
@@ -3149,7 +3244,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
           </div>
         </div>
 
-        <div class="exhibit-card lift-card" data-anim="rise" style="--i:8;justify-content:space-between;gap:12px;border-top:5px solid var(--terracotta);">
+        <div class="exhibit-card lift-card" data-anim="spring3d" style="--i:3;justify-content:space-between;gap:12px;border-top:5px solid var(--terracotta);">
           <div class="exhibit-head" style="margin-bottom:0;border-bottom-color:var(--terracotta);"><span class="exhibit-title" style="color:var(--terracotta);"><svg class="svg-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg> 3. ความคุ้มค่า &amp; ความเสี่ยง</span></div>
           <table class="mag-table" style="flex:1;font-size:19.5px;">
             <thead><tr><th>ตัวชี้วัด 5 ปี</th><th class="num">Base (80.6%)</th><th class="num">Low (61%)</th></tr></thead>
@@ -3178,14 +3273,14 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   <div style="display:flex;justify-content:space-between;align-items:flex-end;">
     <div>
       <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> PROJECT TEAM ROSTER · HS 001-004 SMART CITIZEN</div>
-      <h2 class="mag-title">คณะผู้จัดทำ (5 คน) · อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น</h2>
+      <h2 class="mag-title">คณะผู้จัดทำ (5 คน) · <span class="kw-mark-gold">อุ่นใจ เวลเนส เนอร์สซิ่งโฮม ขอนแก่น</span></h2>
     </div>
     <div style="font-family:var(--font-serif-num);font-size:26px;font-style:italic;color:var(--terracotta);font-weight:700;">Presentation · 15 Dec 2569</div>
   </div>
   <div class="mag-rule"></div>
 
   <div class="team-grid">
-    <article class="member-v-card" data-anim="rise" style="--i:0;">
+    <article class="member-v-card" data-anim="spring3d" style="--i:0;">
       <div class="member-photo-box">
         <img src="./assets/team/11_kim.jpg" alt="11 คิม นายธนชาติ แสงแสน"/>
         <span class="member-stamp">01 / #11</span>
@@ -3199,7 +3294,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       </div>
     </article>
 
-    <article class="member-v-card" data-anim="rise" style="--i:1;">
+    <article class="member-v-card" data-anim="spring3d" style="--i:1;">
       <div class="member-photo-box">
         <img src="./assets/team/20_hi.jpg" alt="20 ฮาย นายรามณรงค์ชัย จันต๊ะภา"/>
         <span class="member-stamp">02 / #20</span>
@@ -3213,7 +3308,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       </div>
     </article>
 
-    <article class="member-v-card" data-anim="rise" style="--i:2;">
+    <article class="member-v-card" data-anim="spring3d" style="--i:2;">
       <div class="member-photo-box">
         <img src="./assets/team/24_boat.jpg" alt="24 โบ้ท นายสิทธิเทพ สุธี"/>
         <span class="member-stamp">03 / #24</span>
@@ -3227,7 +3322,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       </div>
     </article>
 
-    <article class="member-v-card" data-anim="rise" style="--i:3;">
+    <article class="member-v-card" data-anim="spring3d" style="--i:3;">
       <div class="member-photo-box">
         <img src="./assets/team/32_phum.jpg" alt="32 ภูมิ นายกิติภูมิ ชุ่มใจ"/>
         <span class="member-stamp">04 / #32</span>
@@ -3241,7 +3336,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       </div>
     </article>
 
-    <article class="member-v-card" data-anim="rise" style="--i:4;">
+    <article class="member-v-card" data-anim="spring3d" style="--i:4;">
       <div class="member-photo-box">
         <img src="./assets/team/44_fah.jpg" alt="44 ฟ้า นางสาวศุมินท์ตา บำรุง"/>
         <span class="member-stamp">05 / #44</span>
@@ -3872,18 +3967,40 @@ window.addEventListener('mousemove', (e) => {
   }
 });
 
-const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Always-On Full Motion by Default (Opt-in ?reduced=1 only — never blocked by Windows Animation Effects=Off!) */
+const prefersReducedMotion = () => /(?:^|[?&])reduced=1(?:&|$)/i.test(window.location.search || '');
+if (prefersReducedMotion()) document.documentElement.dataset.motion = 'reduced';
 
-/* Choreograph Organic Shrinking Stagger Ladder (Non-Uniform Exponential Wave · Never a metronome!) */
+/* Opus 5.5 Two-Stage Organic Shrinking Wave (+285ms Post-Open so every card lands clearly in view!) */
 (function initOrganicStaggerDelays() {
   document.querySelectorAll('[data-anim], .focal-pop, .gauge-fill-anim').forEach((el) => {
     const raw = getComputedStyle(el).getPropertyValue('--i').trim() || el.style.getPropertyValue('--i').trim() || '0';
     const idx = Math.max(0, parseFloat(raw) || 0);
-    // Exponentially shrinking intervals: 60ms, 132ms (+72), 184ms (+52), 222ms (+38), 249ms (+27), capped ~310ms
-    const ms = Math.round(60 + 255 * (1 - Math.exp(-0.33 * idx)));
+    // Two-stage shrinking curve: 285ms -> 416ms -> 510ms -> 576ms -> 624ms -> 657ms -> 681ms (capped ~730ms)
+    const ms = Math.round(285 + 455 * (1 - Math.exp(-0.34 * idx)));
     el.style.setProperty('--d', `${ms}ms`);
   });
+  document.querySelectorAll('#zone-grid-16 .zone-focus-btn').forEach((btn, idx) => {
+    const ms = Math.round(330 + 350 * (1 - Math.exp(-0.22 * idx)));
+    btn.style.setProperty('--zd11', `${ms}ms`);
+  });
 })();
+
+const cinemaVfEl = document.getElementById('cinema-vf');
+const wipeFlashEl = document.getElementById('slide-wipe-flash');
+function triggerCinemaTransitionFX(goingBack) {
+  if (prefersReducedMotion()) return;
+  if (cinemaVfEl) {
+    cinemaVfEl.classList.remove('vf-pulse');
+    void cinemaVfEl.offsetWidth;
+    cinemaVfEl.classList.add('vf-pulse');
+  }
+  if (wipeFlashEl) {
+    wipeFlashEl.classList.remove('wipe-next', 'wipe-prev');
+    void wipeFlashEl.offsetWidth;
+    wipeFlashEl.classList.add(goingBack ? 'wipe-prev' : 'wipe-next');
+  }
+}
 
 function animateCountElement(el, fromZero = false) {
   const target = parseFloat(el.dataset.count);
@@ -3895,8 +4012,8 @@ function animateCountElement(el, fromZero = false) {
     el._rafId = 0;
     return;
   }
-  const startVal = fromZero ? 0 : target * 0.68;
-  const dur = fromZero ? 680 : 520;
+  const startVal = fromZero ? 0 : target * 0.42;
+  const dur = fromZero ? 860 : 760;
   const start = performance.now();
   function step(now) {
     const t = Math.min((now - start) / dur, 1);
@@ -3908,16 +4025,26 @@ function animateCountElement(el, fromZero = false) {
   el._rafId = requestAnimationFrame(step);
 }
 
-function runSlideCounters(slideEl, fromZero = false) {
-  slideEl.querySelectorAll('.count-val').forEach(el => animateCountElement(el, fromZero));
+let slideCounterTimer = null;
+function runSlideCounters(slideEl, fromZero = false, delayMs = 0) {
+  if (slideCounterTimer) { clearTimeout(slideCounterTimer); slideCounterTimer = null; }
+  if (delayMs > 0 && !prefersReducedMotion()) {
+    slideCounterTimer = setTimeout(() => {
+      slideEl.querySelectorAll('.count-val').forEach(el => animateCountElement(el, fromZero));
+      slideCounterTimer = null;
+    }, delayMs);
+  } else {
+    slideEl.querySelectorAll('.count-val').forEach(el => animateCountElement(el, fromZero));
+  }
 }
 
 function replaySlideMotion(slideEl) {
   if (!slideEl) return;
+  triggerCinemaTransitionFX(false);
   slideEl.classList.remove('active');
   void slideEl.offsetWidth;
   slideEl.classList.add('active');
-  runSlideCounters(slideEl, true);
+  runSlideCounters(slideEl, true, 220);
   if (slideEl.dataset.slide === '11' && window.__play3DEstablishingSweep) window.__play3DEstablishingSweep(true);
   if (slideEl.dataset.slide === '13' && window.__playOdometer) window.__playOdometer();
 }
@@ -3953,6 +4080,7 @@ function goToSlide(idx, skipPersist = false) {
   void nextSlide.offsetWidth;
   nextSlide.classList.remove('dir-prev', 'dir-next');
   nextSlide.classList.add('active');
+  triggerCinemaTransitionFX(goingBack);
 
   slideExitCleanupTimer = setTimeout(() => {
     slides.forEach((s) => {
@@ -3972,7 +4100,7 @@ function goToSlide(idx, skipPersist = false) {
     try { localStorage.setItem('aunjai_last_slide', String(currentIdx)); } catch (err) {}
   }
 
-  runSlideCounters(nextSlide, false);
+  runSlideCounters(nextSlide, true, 240);
   if (nextSlide.dataset.slide === '07' && window.__ensureLeafletMap) window.__ensureLeafletMap();
   const isSlide11 = nextSlide.dataset.slide === '11';
   if (isSlide11 && window.__ensureSculta3D) window.__ensureSculta3D();
@@ -4344,7 +4472,7 @@ window.addEventListener('keydown', (e) => {
      while outer 44px left/right edge swipes or header swipes still turn slides */
 (function initDeckTouchSwipe() {
   const deckEl = document.getElementById('deck-scale');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = prefersReducedMotion();
   let sx = 0, sy = 0, tracking = false, swipeTarget = 'deck', movedHoriz = false;
 
   function applySwipeOffset(px) {
@@ -5920,7 +6048,7 @@ function createAunjaiLivingWorld(ctx) {
 
 
 const IS_MOBILE_3D = !!window.__MOBILE_3D_APP;
-const prefersReducedMotion3D = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const prefersReducedMotion3D = () => /(?:^|[?&])reduced=1(?:&|$)/i.test(window.location.search || '');
 let scultaInit = false;
 let scultaActive = true;
 let scultaTickFn = null;
