@@ -152,8 +152,8 @@ def build_5yr_grouped_bar_svg() -> str:
                 f'fill="{fill}" style="transform-origin:{bx + bar_w/2:.1f}px {base_y:.1f}px;animation-delay:{delay:.2f}s;"/>'
             )
             els.append(
-                f'<text x="{bx + bar_w/2:.1f}" y="{top_y - 7:.1f}" font-size="13.5" font-weight="700" '
-                f'fill="{txt_col}" text-anchor="middle">{val:.2f}</text>'
+                f'<text class="anim-bar-lbl" x="{bx + bar_w/2:.1f}" y="{top_y - 7:.1f}" font-size="13.5" font-weight="700" '
+                f'fill="{txt_col}" text-anchor="middle" style="animation-delay:{delay + 0.18:.2f}s;">{val:.2f}</text>'
             )
 
         els.append(f'<text x="{cx_g:.1f}" y="{base_y + 24:.1f}" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี {y["year"]}</text>')
@@ -818,9 +818,9 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   transition: opacity var(--duration-fast) var(--ease-out-expo), visibility 0s linear 0s;
 }}
 #bmc-modal-card, #whatif-modal-card, #qr-modal-card {{
-  width: 960px; max-width: 92vw; background: var(--cream-card);
+  width: 960px; max-width: 92vw; max-height: 92dvh; overflow-y: auto; background: var(--cream-card);
   border: 2px solid var(--clay-gold); border-top: 8px solid var(--terracotta);
-  border-radius: 8px; padding: 30px 38px; color: var(--ink);
+  border-radius: 8px; padding: 24px 32px; color: var(--ink);
   box-shadow: 0 32px 84px rgba(0,0,0,0.6);
   transform: translateY(16px) scale(0.965);
   transition: transform var(--duration-quick) var(--ease-exit-crisp);
@@ -830,8 +830,8 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   transition: transform var(--duration-fast) var(--ease-out-expo);
 }}
 #qr-modal-card {{
-  width: 980px; max-width: 94vw; max-height: 92dvh; overflow-y: auto;
-  border-top: 7px solid var(--forest); padding: 26px 32px;
+  width: 960px; max-width: 94vw; max-height: 92dvh; overflow-y: auto;
+  border-top: 7px solid var(--forest); padding: 20px 28px;
   background: linear-gradient(180deg, #FCF9F4 0%, #F6F1E7 100%);
 }}
 .qr-btn-gold {{
@@ -844,25 +844,25 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   filter: brightness(1.08);
 }}
 .qr-pass-grid {{
-  display: grid; grid-template-columns: 332px minmax(0, 1fr); gap: 30px;
-  margin-top: 18px; align-items: center;
+  display: grid; grid-template-columns: 306px minmax(0, 1fr); gap: 24px;
+  margin-top: 14px; align-items: center;
 }}
 .qr-pass-left {{
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
   background: var(--travertine); border: 1.5px solid var(--hairline);
-  border-radius: 12px; padding: 18px 16px 14px 16px;
+  border-radius: 12px; padding: 14px 14px 12px 14px;
 }}
 .qr-viewfinder {{
-  position: relative; padding: 10px;
+  position: relative; padding: 8px;
 }}
 .qr-viewfinder::before, .qr-viewfinder::after {{
-  content: ''; position: absolute; width: 22px; height: 22px;
+  content: ''; position: absolute; width: 20px; height: 20px;
   border-color: var(--clay-gold); border-style: solid; pointer-events: none;
 }}
 .qr-viewfinder::before {{ top: 0; left: 0; border-width: 3px 0 0 3px; border-top-left-radius: 6px; }}
 .qr-viewfinder::after {{ bottom: 0; right: 0; border-width: 0 3px 3px 0; border-bottom-right-radius: 6px; }}
 .qr-svg-frame {{
-  width: 276px; height: 276px; padding: 10px; background: #FFFFFF;
+  width: 244px; height: 244px; padding: 9px; background: #FFFFFF;
   border: 2px solid var(--forest); border-radius: 10px;
   box-shadow: 0 12px 30px rgba(20,51,43,0.12);
   display: flex; align-items: center; justify-content: center;
@@ -928,8 +928,8 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 #bmc-modal-card.dark-mode .bmc-step-btn:hover {{ background: var(--terracotta); color: #FFFFFF; }}
 
 /* Slide 13 Q&A What-If Sensitivity Controls */
-.wi-slider-row {{ display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }}
-.wi-slider-head {{ display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; }}
+.wi-slider-row {{ display: flex; flex-direction: column; justify-content: space-between; gap: 6px; margin-bottom: 0; min-height: 76px; }}
+.wi-slider-head {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 700; white-space: nowrap; }}
 .wi-range {{
   width: 100%; accent-color: var(--terracotta); height: 8px; cursor: pointer;
 }}
@@ -1020,7 +1020,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   100% {{ transform: scaleX(1); }}
 }}
 .slide.active .capex-fill {{
-  animation: barGrowX 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: barGrowX 0.68s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }}
 
 /* Slide 13 Animated 2D Vertical Grouped Bars */
@@ -1029,7 +1029,10 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   100% {{ transform: scaleY(1); }}
 }}
 .slide.active .anim-bar {{
-  animation: barGrowY 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: barGrowY 0.68s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}}
+.slide.active .anim-bar-lbl {{
+  animation: pbFadeIn 0.36s ease backwards;
 }}
 
 /* Slide 15 Editorial Portrait Frame Cards (Role Removed · Taller Balanced Portraits) */
@@ -1106,13 +1109,13 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   0% {{ opacity: 0; transform: translate3d(0, 14px, 0); }}
   100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
 }}
-.slide.active .focal-pop {{ animation: focalPop 0.48s var(--ease-out-expo) calc(var(--i, 0) * 55ms + 80ms) both; }}
-.slide.active [data-anim="rise"] {{ animation: srRise 0.50s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 60ms) both; }}
-.slide.active [data-anim="left"] {{ animation: srLeft 0.52s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 60ms) both; }}
-.slide.active [data-anim="right"] {{ animation: srRight 0.52s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 60ms) both; }}
-.slide.active [data-anim="pop"] {{ animation: srPop 0.46s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 70ms) both; }}
-.slide.active .mag-rule::before {{ transform-origin: left center; animation: ruleExpandX 0.55s var(--ease-out-expo) 60ms both; }}
-.slide.active .mag-rule::after {{ transform-origin: left center; animation: ruleExpandX 0.65s var(--ease-out-expo) 120ms both; }}
+.slide.active .focal-pop {{ animation: focalPop 0.44s var(--ease-out-expo) calc(var(--i, 0) * 45ms + 50ms) backwards; }}
+.slide.active [data-anim="rise"] {{ animation: srRise 0.46s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 40ms) backwards; }}
+.slide.active [data-anim="left"] {{ animation: srLeft 0.48s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 40ms) backwards; }}
+.slide.active [data-anim="right"] {{ animation: srRight 0.48s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 40ms) backwards; }}
+.slide.active [data-anim="pop"] {{ animation: srPop 0.42s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 50ms) backwards; }}
+.slide.active .mag-rule::before {{ transform-origin: left center; animation: ruleExpandX 0.50s var(--ease-out-expo) 40ms backwards; }}
+.slide.active .mag-rule::after {{ transform-origin: left center; animation: ruleExpandX 0.58s var(--ease-out-expo) 90ms backwards; }}
 
 /* Slide 01 Signature: Slow Ken Burns + Seal SVG Draw + Gold Shimmer Line */
 @keyframes kenBurnsSlow {{
@@ -1155,18 +1158,18 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 }}
 .slide.active .aunjai-highlight-row {{ animation: rowHighlightGlow 3.2s ease-in-out 0.9s infinite; }}
 
-/* Slide 04 Signature: Live Zero-Tech Data Flow Pulse Sequence */
+/* Slide 04 Signature: Live Zero-Tech Data Flow Pulse Sequence (Zero transform/opacity collision!) */
 @keyframes flowStepPulse {{
-  0%, 70%, 100% {{ box-shadow: 0 0 0 0 rgba(194, 89, 58, 0); transform: translateX(0); }}
-  16%, 34% {{ box-shadow: 0 6px 20px rgba(20, 51, 43, 0.18); transform: translateX(4px); }}
+  0%, 70%, 100% {{ box-shadow: 0 0 0 0 rgba(194, 89, 58, 0); }}
+  18%, 36% {{ box-shadow: 0 8px 22px rgba(20, 51, 43, 0.22), 0 0 0 2px rgba(217, 167, 106, 0.55); }}
 }}
 @keyframes flowArrowBob {{
-  0%, 100% {{ transform: translateY(0); opacity: 0.72; }}
+  0%, 100% {{ transform: translateY(0); opacity: 0.78; }}
   50% {{ transform: translateY(4px); opacity: 1; }}
 }}
-.slide.active .flow-step-1 {{ animation: srRise 0.45s var(--ease-out-expo) 140ms both, flowStepPulse 4.2s ease-in-out 1.1s infinite; }}
-.slide.active .flow-step-2 {{ animation: srRise 0.45s var(--ease-out-expo) 240ms both, flowStepPulse 4.2s ease-in-out 2.5s infinite; }}
-.slide.active .flow-step-3 {{ animation: srRise 0.45s var(--ease-out-expo) 340ms both, flowStepPulse 4.2s ease-in-out 3.9s infinite; }}
+.slide.active .flow-step-1 {{ animation: srRise 0.46s var(--ease-out-expo) 100ms backwards, flowStepPulse 4.2s ease-in-out 0.9s infinite; }}
+.slide.active .flow-step-2 {{ animation: srRise 0.46s var(--ease-out-expo) 210ms backwards, flowStepPulse 4.2s ease-in-out 2.3s infinite; }}
+.slide.active .flow-step-3 {{ animation: srRise 0.46s var(--ease-out-expo) 320ms backwards, flowStepPulse 4.2s ease-in-out 3.7s infinite; }}
 .slide.active .flow-arrow-anim {{ animation: flowArrowBob 1.6s ease-in-out infinite; }}
 .photo-zoom-card img {{ transition: transform var(--duration-slow) var(--ease-out-expo); }}
 .photo-zoom-card:hover img {{ transform: scale(1.045); }}
@@ -1212,8 +1215,8 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   transition: border-color var(--duration-quick) ease, background var(--duration-quick) ease;
 }}
 .gauge-fill-anim {{ transform-origin: left center; }}
-.slide.active .gauge-fill-anim {{ animation: gaugeFillX 0.78s var(--ease-out-expo) calc(var(--i, 0) * 80ms + 240ms) both; }}
-.slide.active .breakeven-marker {{ animation: breakevenPulse 2.2s ease-in-out 0.9s infinite; }}
+.slide.active .gauge-fill-anim {{ animation: gaugeFillX 0.72s var(--ease-out-expo) calc(var(--i, 0) * 70ms + 160ms) backwards; }}
+.slide.active .breakeven-marker {{ animation: breakevenPulse 2.2s ease-in-out 0.8s infinite; }}
 
 /* Slide 13 Signature: Payback SVG Stroke Draw-In + Pulsing Ring */
 @keyframes pbLineDraw {{
@@ -1229,10 +1232,10 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
   100% {{ opacity: 1; transform: translateY(0); }}
 }}
 .pb-draw-base {{ stroke-dasharray: 102; stroke-dashoffset: 102; }}
-.slide.active .pb-draw-base {{ animation: pbLineDraw 0.95s var(--ease-out-expo) 120ms forwards; }}
-.slide.active .pb-draw-low {{ animation: pbFadeIn 0.65s var(--ease-out-expo) 320ms both; }}
-.slide.active .pb-pos-area {{ animation: pbFadeIn 0.65s ease 550ms both; }}
-.slide.active .pb-callout-group {{ animation: pbFadeIn 0.45s var(--ease-out-expo) 520ms both; }}
+.slide.active .pb-draw-base {{ animation: pbLineDraw 0.88s var(--ease-out-expo) 90ms forwards; }}
+.slide.active .pb-draw-low {{ animation: pbFadeIn 0.55s var(--ease-out-expo) 240ms backwards; }}
+.slide.active .pb-pos-area {{ animation: pbFadeIn 0.55s ease 420ms backwards; }}
+.slide.active .pb-callout-group {{ animation: pbFadeIn 0.42s var(--ease-out-expo) 420ms backwards; }}
 .slide.active .pb-pulse-ring {{ animation: pbHaloPulse 2.2s ease-in-out 0.9s infinite; }}
 #pb-active-ring {{ transition: cx 0.34s var(--ease-out-expo), cy 0.34s var(--ease-out-expo); }}
 
@@ -1349,7 +1352,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
           </div>
         </div>
       </div>
-      <div style="text-align:right;">
+      <div style="text-align:right;background:rgba(11,31,26,0.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:9px 16px;border-radius:8px;border:1px solid rgba(217,167,106,0.42);">
         <div style="font-family:var(--font-mono);font-size:18px;font-weight:800;letter-spacing:0.12em;color:var(--clay-gold);">BUENG KAEN NAKHON</div>
         <div style="font-size:19px;font-weight:600;color:#FAF7F2;margin-top:2px;">{icon("map_pin", 20)} เช่ารีโนเวท 2 ชั้น 820 ตร.ม. + สวนบำบัด 250 ตร.ม.</div>
       </div>
@@ -1370,22 +1373,22 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 
     <!-- Bottom 4 Giant Metrics Strip (No Box, Pure Hairline Divider) -->
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:2px solid rgba(217,167,106,0.55);padding-top:24px;">
-      <div data-anim="pop" style="--i:6;">
+      <div data-anim="pop" style="--i:3;">
         <div class="hero-num gold-txt" style="font-size:84px;"><span class="count-val" data-count="30" data-decimals="0">30</span></div>
         <div style="font-size:22px;font-weight:800;color:#FFFFFF;margin-top:4px;">เตียง + 6 Day-Care</div>
         <div style="font-size:18px;color:#E5DFD3;">เดี่ยว 12 / คู่ 9 ห้อง</div>
       </div>
-      <div data-anim="pop" style="--i:8;">
+      <div data-anim="pop" style="--i:4;">
         <div class="hero-num" style="font-size:84px;color:#FFFFFF;"><span class="count-val" data-count="7.755" data-decimals="3">7.755</span></div>
         <div style="font-size:22px;font-weight:800;color:#FFFFFF;margin-top:4px;">ล้านบาท (CAPEX)</div>
         <div style="font-size:18px;color:#E5DFD3;">ทุนผู้ลงทุน 100% · ดอกเบี้ย 0</div>
       </div>
-      <div data-anim="pop" style="--i:10;">
+      <div data-anim="pop" style="--i:5;">
         <div class="hero-num" style="font-size:84px;color:#F5957A;"><span class="count-val" data-count="{base['roi_pct']:.2f}" data-decimals="2">{base['roi_pct']:.2f}</span>%</div>
         <div style="font-size:22px;font-weight:800;color:#FFFFFF;margin-top:4px;">ROI เฉลี่ยต่อปี</div>
         <div style="font-size:18px;color:#E5DFD3;">เข้าพักฐานเฉลี่ย 80.6%</div>
       </div>
-      <div data-anim="pop" style="--i:12;">
+      <div data-anim="pop" style="--i:6;">
         <div class="hero-num gold-txt" style="font-size:84px;"><span class="count-val" data-count="{base['payback_years']:.2f}" data-decimals="2">{base['payback_years']:.2f}</span></div>
         <div style="font-size:22px;font-weight:800;color:#FFFFFF;margin-top:4px;">ปี (ระยะคืนทุน)</div>
         <div style="font-size:18px;color:#E5DFD3;">จุดคุ้มทุน {be['ebt_occ_pct']:.2f}% (~20 เตียง)</div>
@@ -1642,7 +1645,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       </div>
 
       <!-- Full-Height Zero-Gap Vertical Data Flow Graphic with Live Pulse Sequence -->
-      <div class="exhibit-card" data-anim="right" style="--i:6;padding:18px 22px;display:flex;flex-direction:column;gap:12px;">
+      <div class="exhibit-card" style="padding:18px 22px;display:flex;flex-direction:column;gap:12px;">
         <div class="exhibit-head" style="margin-bottom:2px;"><span class="exhibit-title">{icon("message", 22)} เส้นทางส่งข้อมูลสู่ครอบครัว</span><span class="exhibit-unit">ZERO-TECH FLOW</span></div>
 
         <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
@@ -1790,7 +1793,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       <div class="mag-kicker">{icon("layers", 18)} THAI SME BUSINESS MODEL CANVAS (1 PAGE · CLICK ANY BLOCK TO ZOOM)</div>
       <h2 class="mag-title">BMC 9 ช่องเชื่อมโยงตรงกับโมเดล 30 เตียง + Day-Care และโครงสร้างภาษี SME ไทย</h2>
     </div>
-    <span style="font-family:var(--font-mono);font-size:15.5px;color:var(--terracotta);font-weight:800;">CAPEX 7.755M · 100% EQUITY · คลิกช่องเพื่อขยาย</span>
+    <span style="font-family:var(--font-mono);font-size:15px;color:var(--terracotta);font-weight:800;white-space:nowrap;flex-shrink:0;">CAPEX 7.755M · 100% EQUITY · คลิกช่องเพื่อขยาย</span>
   </div>
   <div class="mag-rule"></div>
 
@@ -2093,8 +2096,8 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
             <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
         </defs>
-        <!-- Soft Trail Halo (Draw-In) + Animated Marching Dashed Path -->
-        <use href="#explorer-trail-path" class="trail-halo-path" pathLength="100" fill="none" stroke="#E5DAC6" stroke-width="20" stroke-linecap="round"/>
+        <!-- Soft Trail Halo (Draw-In: real <path> with pathLength="100" so full trail animates 0->100%) + Animated Marching Dashed Path -->
+        <path class="trail-halo-path" pathLength="100" d="M 150 88 C 325 88, 335 148, 510 148 C 685 148, 695 88, 860 88 C 1025 88, 1035 148, 1210 148 C 1385 148, 1395 88, 1570 88" fill="none" stroke="#E5DAC6" stroke-width="20" stroke-linecap="round"/>
         <use href="#explorer-trail-path" class="trail-dash-path" fill="none" stroke="#14332B" stroke-width="4" stroke-dasharray="12,8" stroke-linecap="round"/>
 
         <!-- Live Glowing Explorer Traveler Dot Moving Along Trail 01 -> 05 -->
@@ -2303,19 +2306,19 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
             <rect x="12" y="34" width="1004" height="40" rx="4" fill="#3D4245"/>
             <line x1="88" y1="54" x2="940" y2="54" stroke="#FAF7F2" stroke-width="2.5" stroke-dasharray="14,12"/>
             <text x="255" y="59" font-size="14.5" font-weight="800" fill="#FAF7F2" text-anchor="middle" style="paint-order:stroke;stroke:#3D4245;stroke-width:6px;stroke-linejoin:round;">ถนนด้านเหนือ (North Ave)</text>
-            <text x="780" y="59" font-size="14" font-weight="700" fill="#D9A76A" text-anchor="middle">รถส่งอาหาร/ขยะเข้าเฉพาะประตูเหนือ →</text>
+            <text x="780" y="59" font-size="14" font-weight="700" fill="#D9A76A" text-anchor="middle" style="paint-order:stroke;stroke:#3D4245;stroke-width:6px;stroke-linejoin:round;">รถส่งอาหาร/ขยะเข้าเฉพาะประตูเหนือ →</text>
 
             <rect x="12" y="628" width="1004" height="40" rx="4" fill="#3D4245"/>
             <line x1="88" y1="648" x2="940" y2="648" stroke="#FAF7F2" stroke-width="2.5" stroke-dasharray="14,12"/>
-            <text x="514" y="653" font-size="14.5" font-weight="800" fill="#FAF7F2" text-anchor="middle">ถนนด้านใต้ (South Ave) · เชื่อมต่อ รพ.ขอนแก่น / รพ.กรุงเทพฯ / รพ.ศรีนครินทร์ (10–25 นาที)</text>
+            <text x="514" y="653" font-size="14.5" font-weight="800" fill="#FAF7F2" text-anchor="middle" style="paint-order:stroke;stroke:#3D4245;stroke-width:6px;stroke-linejoin:round;">ถนนด้านใต้ (South Ave) · เชื่อมต่อ รพ.ขอนแก่น / รพ.กรุงเทพฯ / รพ.ศรีนครินทร์ (10–25 นาที)</text>
 
             <rect x="12" y="34" width="60" height="634" rx="4" fill="#3D4245"/>
             <line x1="42" y1="86" x2="42" y2="616" stroke="#FAF7F2" stroke-width="2.5" stroke-dasharray="14,12"/>
-            <text x="42" y="352" font-size="16" font-weight="800" fill="#FAF7F2" text-anchor="middle" transform="rotate(-90 42 352)">ถนนหลักฝั่งตะวันตก (West Ave)</text>
+            <text x="42" y="352" font-size="16" font-weight="800" fill="#FAF7F2" text-anchor="middle" transform="rotate(-90 42 352)" style="paint-order:stroke;stroke:#3D4245;stroke-width:6px;stroke-linejoin:round;">ถนนหลักฝั่งตะวันตก (West Ave)</text>
 
             <rect x="956" y="34" width="60" height="634" rx="4" fill="#3D4245"/>
             <line x1="986" y1="86" x2="986" y2="616" stroke="#FAF7F2" stroke-width="2.5" stroke-dasharray="14,12"/>
-            <text x="986" y="352" font-size="15.5" font-weight="800" fill="#FAF7F2" text-anchor="middle" transform="rotate(-90 986 352)">ถนนเลียบบึง (Lakeside Rd)</text>
+            <text x="986" y="352" font-size="15.5" font-weight="800" fill="#FAF7F2" text-anchor="middle" transform="rotate(-90 986 352)" style="paint-order:stroke;stroke:#3D4245;stroke-width:6px;stroke-linejoin:round;">ถนนเลียบบึง (Lakeside Rd)</text>
 
             <!-- Waterfront Promenade + Seawall + Bueng Kaen Nakhon Lake + Wooden Viewing Pier -->
             <g class="svg-jump-zone" data-jump-3d="pier_lake" data-zone-tip="ท่าน้ำไม้ &amp; บึงแก่นนคร (East Waterfront)">
@@ -2522,8 +2525,8 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
               <text x="451" y="180" font-size="13.5" font-weight="600" fill="#554E48" text-anchor="middle">เครื่องซัก-อบ + ถัง 3 สี</text>
               <text x="610" y="156" font-size="15" font-weight="800" fill="#14332B" text-anchor="middle">ครัวปรุงอาหาร</text>
               <text x="610" y="180" font-size="13.5" font-weight="600" fill="#554E48" text-anchor="middle">เตา+ฮูด+ตู้เย็น+ไอส์แลนด์</text>
-              <rect x="646" y="192" width="60" height="24" rx="4" fill="#C2593A"/>
-              <text x="676" y="209" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">ช่องเสิร์ฟ→</text>
+              <rect x="618" y="196" width="68" height="24" rx="4" fill="#C2593A"/>
+              <text x="652" y="212" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">ช่องเสิร์ฟ →</text>
             </g>
 
             <!-- G2 WELLNESS & DINING HALL (Full East Wing facing East Therapeutic Garden!) -->
@@ -2568,7 +2571,7 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
             <!-- EXACT CENTER CORE (1:1 WITH BLENDER): WC Behind Lift + Panoramic Lift + U-Turn Stairs -->
             <g class="svg-jump-zone" data-jump-3d="g8_wc" data-zone-tip="G8-WC ห้องน้ำส่วนกลาง UD 2 ห้อง (พื้นกันลื่น R10/R11 + ราวจับ)">
               <rect x="416" y="242" width="278" height="50" rx="5" fill="#DFEFEA" stroke="#3A6B57" stroke-width="2"/>
-              <text x="555" y="272" font-size="15.5" font-weight="800" fill="#14332B" text-anchor="middle">G8-WC ห้องน้ำส่วนกลาง UD 2 ห้อง (R10/R11)</text>
+              <text x="555" y="272" font-size="13.5" font-weight="800" fill="#14332B" text-anchor="middle">G8-WC ห้องน้ำกลาง UD 2 ห้อง (R10/R11)</text>
             </g>
 
             <g class="svg-jump-zone" data-jump-3d="lift_focus" data-zone-tip="G8/U5 ลิฟต์กระจก 2 ชั้น &amp; บันไดหนีไฟ U-Turn (ประตูเปิด-ปิด + รถเข็น)">
@@ -2603,70 +2606,70 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
                 <rect x="0" y="0" width="149" height="168" rx="6" fill="#E5EDE9" stroke="#14332B" stroke-width="2.2"/>
                 <rect x="6" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="37" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="26" y="88" width="96" height="54" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.8"/>
-                <rect x="26" y="88" width="22" height="54" rx="2" fill="#3A6B57"/>
-                <text x="74" y="74" font-size="16" font-weight="800" fill="#14332B" text-anchor="middle">G5-1 เดี่ยว</text>
-                <text x="74" y="158" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">1 เตียง · 20 ตร.ม.</text>
+                <rect x="26" y="82" width="96" height="48" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.8"/>
+                <rect x="26" y="82" width="22" height="48" rx="2" fill="#3A6B57"/>
+                <text x="74" y="70" font-size="15.5" font-weight="800" fill="#14332B" text-anchor="middle">G5-1 เดี่ยว</text>
+                <text x="74" y="156" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">1 เตียง · 20 ตร.ม.</text>
               </g>
               <!-- Bay 1: G5-2 Single (Featured Room Close-Up!) -->
               <g class="svg-jump-zone" data-jump-3d="room_closeup" data-zone-tip="G5-2 ห้องนอนตัวอย่าง (Close-Up: เตียงไม้สัก ทีวี แอร์ ตู้เย็น &amp; ห้องน้ำ UD)">
                 <rect x="157" y="0" width="149" height="168" rx="6" fill="#E5EDE9" stroke="#C2593A" stroke-width="2.8"/>
                 <rect x="163" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="194" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="183" y="88" width="96" height="54" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.8"/>
-                <rect x="183" y="88" width="22" height="54" rx="2" fill="#C2593A"/>
-                <text x="231" y="74" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">G5-2 ตัวอย่าง</text>
-                <text x="231" y="158" font-size="12.5" font-weight="800" fill="#C2593A" text-anchor="middle">คลิกดู Close-Up</text>
+                <rect x="183" y="82" width="96" height="48" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.8"/>
+                <rect x="183" y="82" width="22" height="48" rx="2" fill="#C2593A"/>
+                <text x="231" y="70" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">G5-2 ตัวอย่าง</text>
+                <text x="231" y="156" font-size="12.5" font-weight="800" fill="#C2593A" text-anchor="middle">คลิกดู Close-Up</text>
               </g>
               <!-- Bay 2: G5-3 Single -->
               <g class="svg-jump-zone" data-jump-3d="f1_rooms" data-zone-tip="ห้องพักชั้น 1 · 7 ห้องแถวใต้ (เดี่ยว 4 + คู่ 3 = 10 เตียง)">
                 <rect x="314" y="0" width="149" height="168" rx="6" fill="#E5EDE9" stroke="#14332B" stroke-width="2.2"/>
                 <rect x="320" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="351" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="340" y="88" width="96" height="54" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.8"/>
-                <rect x="340" y="88" width="22" height="54" rx="2" fill="#3A6B57"/>
-                <text x="388" y="74" font-size="16" font-weight="800" fill="#14332B" text-anchor="middle">G5-3 เดี่ยว</text>
-                <text x="388" y="158" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">1 เตียง · 20 ตร.ม.</text>
+                <rect x="340" y="82" width="96" height="48" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.8"/>
+                <rect x="340" y="82" width="22" height="48" rx="2" fill="#3A6B57"/>
+                <text x="388" y="70" font-size="15.5" font-weight="800" fill="#14332B" text-anchor="middle">G5-3 เดี่ยว</text>
+                <text x="388" y="156" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">1 เตียง · 20 ตร.ม.</text>
               </g>
               <!-- Bay 3: G5-4 Single -->
               <g class="svg-jump-zone" data-jump-3d="f1_rooms" data-zone-tip="ห้องพักชั้น 1 · 7 ห้องแถวใต้ (เดี่ยว 4 + คู่ 3 = 10 เตียง)">
                 <rect x="471" y="0" width="149" height="168" rx="6" fill="#E5EDE9" stroke="#14332B" stroke-width="2.2"/>
                 <rect x="477" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="508" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="497" y="88" width="96" height="54" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.8"/>
-                <rect x="497" y="88" width="22" height="54" rx="2" fill="#C2593A"/>
-                <text x="545" y="74" font-size="16" font-weight="800" fill="#14332B" text-anchor="middle">G5-4 เดี่ยว</text>
-                <text x="545" y="158" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">1 เตียง · 20 ตร.ม.</text>
+                <rect x="497" y="82" width="96" height="48" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.8"/>
+                <rect x="497" y="82" width="22" height="48" rx="2" fill="#C2593A"/>
+                <text x="545" y="70" font-size="15.5" font-weight="800" fill="#14332B" text-anchor="middle">G5-4 เดี่ยว</text>
+                <text x="545" y="156" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">1 เตียง · 20 ตร.ม.</text>
               </g>
               <!-- Bay 4: G6-1 Twin -->
               <g class="svg-jump-zone" data-jump-3d="f1_rooms" data-zone-tip="ห้องพักชั้น 1 · ห้องคู่ G6 (ห่าง 1.2 ม. · 26 ตร.ม. + ห้องน้ำ UD)">
                 <rect x="628" y="0" width="149" height="168" rx="6" fill="#F9EAE5" stroke="#C2593A" stroke-width="2.2"/>
                 <rect x="634" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="665" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="642" y="86" width="44" height="58" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.6"/>
-                <rect x="718" y="86" width="44" height="58" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.6"/>
-                <text x="702" y="74" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">G6-1 คู่ (2)</text>
-                <text x="702" y="158" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
+                <rect x="642" y="80" width="44" height="50" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.6"/>
+                <rect x="718" y="80" width="44" height="50" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.6"/>
+                <text x="702" y="70" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">G6-1 คู่ (2)</text>
+                <text x="702" y="156" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
               </g>
               <!-- Bay 5: G6-2 Twin -->
               <g class="svg-jump-zone" data-jump-3d="f1_rooms" data-zone-tip="ห้องพักชั้น 1 · ห้องคู่ G6 (ห่าง 1.2 ม. · 26 ตร.ม. + ห้องน้ำ UD)">
                 <rect x="785" y="0" width="149" height="168" rx="6" fill="#F9EAE5" stroke="#C2593A" stroke-width="2.2"/>
                 <rect x="791" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="822" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="799" y="86" width="44" height="58" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.6"/>
-                <rect x="875" y="86" width="44" height="58" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.6"/>
-                <text x="859" y="74" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">G6-2 คู่ (2)</text>
-                <text x="859" y="158" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
+                <rect x="799" y="80" width="44" height="50" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.6"/>
+                <rect x="875" y="80" width="44" height="50" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.6"/>
+                <text x="859" y="70" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">G6-2 คู่ (2)</text>
+                <text x="859" y="156" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
               </g>
               <!-- Bay 6: G6-3 Twin -->
               <g class="svg-jump-zone" data-jump-3d="f1_rooms" data-zone-tip="ห้องพักชั้น 1 · ห้องคู่ G6 (ห่าง 1.2 ม. · 26 ตร.ม. + ห้องน้ำ UD)">
                 <rect x="942" y="0" width="150" height="168" rx="6" fill="#F9EAE5" stroke="#C2593A" stroke-width="2.2"/>
                 <rect x="948" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="979" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="956" y="86" width="44" height="58" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.6"/>
-                <rect x="1032" y="86" width="44" height="58" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.6"/>
-                <text x="1017" y="74" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">G6-3 คู่ (2)</text>
-                <text x="1017" y="158" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
+                <rect x="956" y="80" width="44" height="50" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.6"/>
+                <rect x="1032" y="80" width="44" height="50" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.6"/>
+                <text x="1017" y="70" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">G6-3 คู่ (2)</text>
+                <text x="1017" y="156" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
               </g>
             </g>
             <text x="580" y="656" font-size="15" font-weight="800" fill="#14332B" text-anchor="middle">รวมชั้น 1 = 7 ห้องนอนเรียงแถวทิศใต้ (เดี่ยว 4 + คู่ 3 = 10 เตียง) · ทุกห้องมีทีวี แอร์ ตู้เย็น ผ้าม่าน &amp; ห้องน้ำ UD ในตัว</text>
@@ -2799,24 +2802,24 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
 
               <rect x="628" y="0" width="149" height="162" rx="6" fill="#F9EAE5" stroke="#C2593A" stroke-width="2.1"/>
               <rect x="634" y="6" width="62" height="42" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.3"/><text x="665" y="32" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-              <rect x="642" y="84" width="44" height="52" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.5"/>
-              <rect x="718" y="84" width="44" height="52" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.5"/>
-              <text x="702" y="72" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">U2-4 คู่ (2)</text>
-              <text x="702" y="152" font-size="12" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
+              <rect x="642" y="78" width="44" height="48" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.5"/>
+              <rect x="718" y="78" width="44" height="48" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.5"/>
+              <text x="702" y="68" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">U2-4 คู่ (2)</text>
+              <text x="702" y="151" font-size="12" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
 
               <rect x="785" y="0" width="149" height="162" rx="6" fill="#F9EAE5" stroke="#C2593A" stroke-width="2.1"/>
               <rect x="791" y="6" width="62" height="42" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.3"/><text x="822" y="32" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-              <rect x="799" y="84" width="44" height="52" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.5"/>
-              <rect x="875" y="84" width="44" height="52" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.5"/>
-              <text x="859" y="72" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">U2-5 คู่ (2)</text>
-              <text x="859" y="152" font-size="12" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
+              <rect x="799" y="78" width="44" height="48" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.5"/>
+              <rect x="875" y="78" width="44" height="48" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.5"/>
+              <text x="859" y="68" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">U2-5 คู่ (2)</text>
+              <text x="859" y="151" font-size="12" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
 
               <rect x="942" y="0" width="150" height="162" rx="6" fill="#F9EAE5" stroke="#C2593A" stroke-width="2.1"/>
               <rect x="948" y="6" width="62" height="42" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.3"/><text x="979" y="32" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-              <rect x="956" y="84" width="44" height="52" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.5"/>
-              <rect x="1032" y="84" width="44" height="52" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.5"/>
-              <text x="1017" y="72" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">U2-6 คู่ (2)</text>
-              <text x="1017" y="152" font-size="12" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
+              <rect x="956" y="78" width="44" height="48" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.5"/>
+              <rect x="1032" y="78" width="44" height="48" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.5"/>
+              <text x="1017" y="68" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">U2-6 คู่ (2)</text>
+              <text x="1017" y="151" font-size="12" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
             </g>
             <text x="580" y="655" font-size="15" font-weight="800" fill="#3A6B57" text-anchor="middle">รวมชั้น 2 = 14 ห้องนอน (เดี่ยว 8 + คู่ 6 = 20 เตียง) · รวมทั้งอาคาร 21 ห้อง (30 เตียง + 6 Day-Care) ตรงตามแบบ 3D 100%</text>
           </svg>
@@ -3382,19 +3385,19 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
       <button type="button" class="wi-preset-btn" data-wi-preset="demo">สาธิตโจทย์ (80% · 25,000 บ. · ไม่มี DC)</button>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;background:var(--travertine);border:1.5px solid var(--hairline);border-radius:6px;padding:14px 18px;">
-      <div class="wi-slider-row" style="margin-bottom:0;">
-        <div class="wi-slider-head"><span>อัตราเข้าพักเฉลี่ย 5 ปี</span><span class="terra" id="wi-occ-val" style="font-family:var(--font-mono);">80.6%</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;background:var(--travertine);border:1.5px solid var(--hairline);border-radius:6px;padding:14px 18px;align-items:stretch;">
+      <div class="wi-slider-row">
+        <div class="wi-slider-head"><span>อัตราเข้าพักเฉลี่ย</span><span class="terra" id="wi-occ-val" style="font-family:var(--font-mono);">80.6%</span></div>
         <input type="range" class="wi-range" id="wi-occ" min="50" max="95" step="0.2" value="80.6"/>
         <div style="font-size:13px;color:var(--muted);">เทียบเท่า <b id="wi-beds-val">24.2</b> / 30 เตียง</div>
       </div>
-      <div class="wi-slider-row" style="margin-bottom:0;">
-        <div class="wi-slider-head"><span>ค่าบริการเฉลี่ย/เตียง</span><span class="forest-txt" id="wi-fee-val" style="font-family:var(--font-mono);">29,800 บ.</span></div>
+      <div class="wi-slider-row">
+        <div class="wi-slider-head"><span>ค่าบริการ/เตียง</span><span class="forest-txt" id="wi-fee-val" style="font-family:var(--font-mono);">29,800 บ.</span></div>
         <input type="range" class="wi-range" id="wi-fee" min="22000" max="38000" step="200" value="29800"/>
         <div style="font-size:13px;color:var(--muted);">เดี่ยว 34k / คู่ 27k เฉลี่ย 29,800 บ.</div>
       </div>
-      <div class="wi-slider-row" style="margin-bottom:0;">
-        <div class="wi-slider-head"><span>Day-Care เฉลี่ย (12k/ด.)</span><span class="forest-txt" id="wi-dc-val" style="font-family:var(--font-mono);">4.4 / 6 คน</span></div>
+      <div class="wi-slider-row">
+        <div class="wi-slider-head"><span>Day-Care (12k/ด.)</span><span class="forest-txt" id="wi-dc-val" style="font-family:var(--font-mono);">4.4 / 6 คน</span></div>
         <input type="range" class="wi-range" id="wi-dc" min="0" max="6" step="0.2" value="4.4"/>
         <div style="font-size:13px;color:var(--muted);">ต้นทุนผันแปร 2,200 บ./คน/ด.</div>
       </div>
@@ -3403,29 +3406,29 @@ table.mag-table .ctr {{ text-align: center; font-family: var(--font-mono); font-
     <div class="wi-kpi-grid">
       <div class="wi-kpi-box accent">
         <div style="font-family:var(--font-mono);font-size:12.5px;color:var(--clay-gold);font-weight:700;">ROI เฉลี่ยต่อปี</div>
-        <div id="wi-out-roi" class="hero-num gold-txt" style="font-size:44px;margin-top:4px;">15.97%</div>
-        <div style="font-size:13.5px;color:#E5DFD3;margin-top:2px;">ฐานทุน 7.755 ลบ.</div>
+        <div id="wi-out-roi" class="hero-num gold-txt" style="font-size:40px;margin-top:4px;white-space:nowrap;">15.97%</div>
+        <div style="font-size:13px;color:#E5DFD3;margin-top:2px;">ฐานทุน 7.755 ลบ.</div>
       </div>
       <div class="wi-kpi-box">
         <div style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);font-weight:700;">ระยะคืนทุน (PAYBACK)</div>
-        <div id="wi-out-pb" class="hero-num forest-txt" style="font-size:42px;margin-top:4px;">3.41 ปี</div>
-        <div id="wi-out-pb-sub" style="font-size:13.5px;color:var(--muted);margin-top:2px;">คืนทุนครบใน 5 ปี</div>
+        <div id="wi-out-pb" class="hero-num forest-txt" style="font-size:38px;margin-top:4px;white-space:nowrap;">3.41 ปี</div>
+        <div id="wi-out-pb-sub" style="font-size:13px;color:var(--muted);margin-top:2px;">คืนทุนครบใน 5 ปี</div>
       </div>
       <div class="wi-kpi-box">
         <div style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);font-weight:700;">กำไรสุทธิเฉลี่ย/ปี</div>
-        <div id="wi-out-np" class="hero-num forest-txt" style="font-size:36px;margin-top:8px;">1,238,321</div>
-        <div id="wi-out-tax" style="font-size:13.5px;color:var(--muted);margin-top:4px;">ภาษี SME 5 ปี: 827,930 บ.</div>
+        <div id="wi-out-np" class="hero-num forest-txt" style="font-size:34px;margin-top:8px;white-space:nowrap;">1,238,321</div>
+        <div id="wi-out-tax" style="font-size:13px;color:var(--muted);margin-top:4px;">ภาษี SME 5 ปี: 827,930 บ.</div>
       </div>
       <div class="wi-kpi-box">
         <div style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);font-weight:700;">กระแสเงินสดสะสมปี 5</div>
-        <div id="wi-out-cf" class="hero-num forest-txt" style="font-size:36px;margin-top:8px;">+4,386,604</div>
-        <div id="wi-out-ebitda" style="font-size:13.5px;color:var(--muted);margin-top:4px;">EBITDA ปี 1: +1.61M</div>
+        <div id="wi-out-cf" class="hero-num forest-txt" style="font-size:34px;margin-top:8px;white-space:nowrap;">+4,386,604</div>
+        <div id="wi-out-ebitda" style="font-size:13px;color:var(--muted);margin-top:4px;">EBITDA ปี 1: +1.61M</div>
       </div>
     </div>
 
-    <div style="margin-top:14px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--hairline);padding-top:10px;">
-      <span>สมมติฐานคงเดิม 100%: CAPEX 7.755 ลบ. · ค่าเสื่อม 1.19 ลบ./ปี · ดอกเบี้ย 0 · เงินเฟ้อต้นทุน +2.5%/ปี · ค่าเช่า +5% ปี 4–5 · ภาษี SME 0/15/20%</span>
-      <span style="font-weight:800;color:var(--forest);">ไม่แก้ตัวเลขหลักบนสไลด์</span>
+    <div style="margin-top:12px;font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--hairline);padding-top:10px;">
+      <span style="min-width:0;line-height:1.4;">สมมติฐานคงเดิม 100%: CAPEX 7.755 ลบ. · ค่าเสื่อม 1.19 ลบ./ปี · ดอกเบี้ย 0 · เงินเฟ้อต้นทุน +2.5%/ปี · ค่าเช่า +5% ปี 4–5 · ภาษี SME 0/15/20%</span>
+      <span style="font-weight:800;color:var(--forest);white-space:nowrap;flex-shrink:0;background:var(--travertine);padding:4px 10px;border-radius:999px;border:1px solid var(--hairline);">ไม่แก้ตัวเลขหลักบนสไลด์</span>
     </div>
   </div>
 </div>
@@ -3531,6 +3534,7 @@ const hudEl = document.getElementById('presenter-hud');
 const progressFill = document.getElementById('deck-progress-fill');
 const hudSlideTitle = document.getElementById('hud-slide-title');
 let currentIdx = 0;
+let kkMap = null;
 
 const stageRoot = document.getElementById('stage-root');
 function getStageScale() {{
@@ -3546,6 +3550,7 @@ function fitStage() {{
   const scale = getStageScale();
   el.style.transform = `translate(-50%, -50%) scale(${{scale}})`;
   el.dataset.scale = `${{scale.toFixed(4)}}@${{Math.round(rect.width)}}x${{Math.round(rect.height)}}`;
+  if (typeof kkMap !== 'undefined' && kkMap && slides[currentIdx]?.dataset.slide === '07') kkMap.invalidateSize(true);
 }}
 window.addEventListener('resize', fitStage);
 window.addEventListener('load', fitStage);
@@ -3590,17 +3595,17 @@ window.addEventListener('mousemove', (e) => {{
 function animateCountElement(el, fromZero = false) {{
   const target = parseFloat(el.dataset.count);
   const decimals = parseInt(el.dataset.decimals || '0', 10);
-  const startVal = fromZero ? 0 : target * 0.82;
-  const dur = fromZero ? 780 : 420;
+  const startVal = fromZero ? 0 : target * 0.68;
+  const dur = fromZero ? 680 : 480;
   const start = performance.now();
   if (el._rafId) cancelAnimationFrame(el._rafId);
+  const fmtVal = (v) => decimals === 0 ? Math.round(v).toLocaleString('en-US') : v.toLocaleString('en-US', {{ minimumFractionDigits: decimals, maximumFractionDigits: decimals }});
   function step(now) {{
     const t = Math.min((now - start) / dur, 1);
     const eased = 1 - Math.pow(1 - t, 3);
-    const cur = startVal + (target - startVal) * eased;
-    el.textContent = decimals === 0 ? Math.round(cur).toLocaleString('en-US') : cur.toLocaleString('en-US', {{ minimumFractionDigits: decimals, maximumFractionDigits: decimals }});
+    el.textContent = fmtVal(startVal + (target - startVal) * eased);
     if (t < 1) el._rafId = requestAnimationFrame(step);
-    else el.textContent = decimals === 0 ? Math.round(target).toLocaleString('en-US') : target.toLocaleString('en-US', {{ minimumFractionDigits: decimals, maximumFractionDigits: decimals }});
+    else {{ el.textContent = fmtVal(target); el._rafId = 0; }}
   }}
   el._rafId = requestAnimationFrame(step);
 }}
@@ -4093,7 +4098,6 @@ window.addEventListener('keydown', (e) => {{
 -------------------------------------------------------------------------- */
 const MAP_INFO = {map_info_json};
 const KK_ROADS = {roads_json};
-let kkMap = null;
 let kkRouteLayers = {{}};
 let offlineZoom = 1.0;
 
@@ -4112,9 +4116,17 @@ document.querySelectorAll('.map-pin').forEach(pin => {{
   pin.addEventListener('keydown', (e) => {{ if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); selectPin(); }} }});
 }});
 
+function refreshLeafletSize() {{
+  if (!kkMap) return;
+  kkMap.invalidateSize(true);
+  setTimeout(() => {{ if (kkMap) kkMap.invalidateSize(true); }}, 140);
+  setTimeout(() => {{ if (kkMap) kkMap.invalidateSize(true); }}, 380);
+  setTimeout(() => {{ if (kkMap) kkMap.invalidateSize(true); }}, 640);
+}}
+
 window.__ensureLeafletMap = function() {{
   if (kkMap) {{
-    setTimeout(() => kkMap.invalidateSize(), 120);
+    refreshLeafletSize();
     return;
   }}
   if (typeof L === 'undefined') {{
@@ -4172,7 +4184,7 @@ window.__ensureLeafletMap = function() {{
       }});
     }});
 
-    setTimeout(() => kkMap.invalidateSize(), 150);
+    refreshLeafletSize();
   }} catch (e) {{
     console.warn('Leaflet fallback to offline zoomable satellite:', e);
     document.getElementById('kk-leaflet-map').style.display = 'none';
@@ -4203,6 +4215,7 @@ document.querySelectorAll('[data-route-focus]').forEach(btn => {{
     const key = btn.dataset.routeFocus;
     document.querySelectorAll('[data-route-focus]').forEach(b => b.classList.toggle('active', b === btn));
     if (!kkMap) return;
+    kkMap.invalidateSize(true);
     if (key === 'all') {{
       kkMap.flyTo([16.4405, 102.8305], 13.4, {{ duration: 0.65 }});
       Object.values(kkRouteLayers).forEach(o => {{ o.line.setStyle({{ opacity: 0.96, weight: 4.5 }}); o.outline.setStyle({{ opacity: 0.85 }}); }});
@@ -4267,8 +4280,12 @@ document.querySelectorAll('.svg-jump-zone[data-jump-3d]').forEach(el => {{
     if (!zKey) return;
     if (planHoverTip) planHoverTip.classList.remove('visible');
     window.__pending3DZone = zKey;
+    document.querySelectorAll('[data-zone-focus]').forEach(b => b.classList.toggle('active', b.getAttribute('data-zone-focus') === zKey));
     goToSlide(10);
-    if (window.__focusSculta3DZone) window.__focusSculta3DZone(zKey);
+    if (window.__focusSculta3DZone) {{
+      window.__focusSculta3DZone(zKey);
+      window.__pending3DZone = null;
+    }}
   }});
 }});
 
@@ -4337,7 +4354,7 @@ window.__playOdometer = function() {{
 }};
 document.getElementById('btn-play-odometer').addEventListener('click', window.__playOdometer);
 
-/* Restore saved slide from URL hash (#slide-XX) or localStorage, fallback to Slide 01 */
+/* Always start cleanly on Slide 01 (Cover) unless an explicit #slide-XX URL hash is provided */
 (function restoreInitialSlide() {{
   const h = window.location.hash || '';
   const m = h.match(/slide-([0-9]+)/i);
@@ -4346,16 +4363,6 @@ document.getElementById('btn-play-odometer').addEventListener('click', window.__
     goToSlide(target, true);
     return;
   }}
-  try {{
-    const saved = localStorage.getItem('aunjai_last_slide');
-    if (saved !== null) {{
-      const sIdx = parseInt(saved, 10);
-      if (!Number.isNaN(sIdx) && sIdx > 0 && sIdx < slides.length) {{
-        goToSlide(sIdx, true);
-        return;
-      }}
-    }}
-  }} catch (err) {{}}
   runSlideCounters(slides[0], false);
 }})();
 </script>
@@ -4399,7 +4406,13 @@ window.__setSculta3DActive = function(active) {{
 }};
 
 window.__ensureSculta3D = async function() {{
-  if (scultaInit) return;
+  if (scultaInit) {{
+    if (window.__pending3DZone && window.__focusSculta3DZone) {{
+      window.__focusSculta3DZone(window.__pending3DZone);
+      window.__pending3DZone = null;
+    }}
+    return;
+  }}
   scultaInit = true;
   const canvas = document.getElementById('sculta-3d-canvas');
   const wrap = document.getElementById('sculta-3d-wrap');
@@ -4779,19 +4792,21 @@ window.__ensureSculta3D = async function() {{
         varying vec3 vWPos;
         void main() {{
           vec2 p = vWPos.xz;
-          float w1 = sin(p.x * 0.55 + uTime * 1.45) * cos(p.y * 0.42 - uTime * 1.1);
-          float w2 = sin((p.x + p.y) * 0.85 - uTime * 1.9);
-          float dWave = cos(p.x * 0.55 + uTime * 1.45) * 0.07 + cos((p.x + p.y) * 0.85 - uTime * 1.9) * 0.05;
-          vec3 N = normalize(vec3(dWave, 1.0, (w1 + w2) * 0.06));
+          float ph1 = dot(p, vec2(0.46, 0.27)) + uTime * 1.15;
+          float ph2 = dot(p, vec2(-0.29, 0.58)) - uTime * 0.92;
+          float ph3 = dot(p, vec2(0.21, -0.44)) + uTime * 1.48;
+          float nx = cos(ph1) * 0.032 - cos(ph2) * 0.024 + cos(ph3) * 0.018;
+          float nz = sin(ph1) * 0.026 + cos(ph2) * 0.030 - cos(ph3) * 0.020;
+          vec3 N = normalize(vec3(nx, 1.0, nz));
           vec3 V = normalize(cameraPosition - vWPos);
-          float fresnel = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 3.0);
+          float fresnel = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 3.2);
           float shoreDist = clamp((vWPos.x - uShoreX) / 22.0, 0.0, 1.0);
           vec3 waterCol = mix(uShallowColor, uDeepColor, shoreDist);
-          waterCol = mix(waterCol, uSkyColor, clamp(fresnel * 0.65, 0.0, 0.72));
+          waterCol = mix(waterCol, uSkyColor, clamp(fresnel * 0.62, 0.0, 0.70));
           vec3 H = normalize(normalize(uSunDir) + V);
-          float spec = pow(max(dot(N, H), 0.0), 72.0);
-          waterCol += uSunColor * spec * 0.95;
-          float foamZone = 1.0 - smoothstep(0.0, 1.25, abs(vWPos.x - uShoreX - 0.35 + sin(p.y * 0.6 + uTime * 1.6) * 0.25));
+          float spec = pow(max(dot(N, H), 0.0), 48.0);
+          waterCol += uSunColor * spec * 0.55;
+          float foamZone = 1.0 - smoothstep(0.0, 1.25, abs(vWPos.x - uShoreX - 0.35 + sin(p.y * 0.55 + uTime * 1.4) * 0.25));
           waterCol = mix(waterCol, vec3(0.88, 0.96, 0.98), foamZone * 0.42);
           gl_FragColor = vec4(waterCol, 1.0);
         }}`
@@ -5682,7 +5697,7 @@ window.__ensureSculta3D = async function() {{
         const m = btn.getAttribute('data-3d-view');
         applyView(m);
         const vMap = {{
-          exterior: ['ภาพรวมเมืองขอนแก่น & อาคาร 2 ชั้น (30 เตียง)', 'ซุ้มประตู ป้อม รปภ. รถสัญจร รอบบึงแก่นนคร และอาคารสไตล์โมเดิร์นทรอปิคอล'],
+          exterior: ['ภาพรวมเมืองขอนแก่น & อาคาร 2 ชั้น (30 เตียง)', 'โรงจอดรถ UD มีหลังคา · ไม้กั้นอัตโนมัติ · 34 NPCs ทำงานจริง & 6 กลุ่มสัตว์บำบัดริมบึงแก่นนคร'],
           f2: ['เปิดหลังคาชั้น 2 (14 ห้อง · 20 เตียง)', 'U3 Care Desk + ห้องผ้าสะอาด (ตะวันตก), ลิฟต์กลาง U5 และ U4 มุมหนังสือ-ชงชา (ตะวันออก)'],
           f1: ['ผ่าดูชั้น 1 (7 ห้อง · 10 เตียง + G7 + G4 + WC)', 'ผ่าตัดคลีนไร้กันสาดลอย เห็นครบทุกห้องนอน โถง Wellness 100 ตร.ม. ครัวหลังบ้าน และกายภาพ'],
           garden: ['สวนบำบัด 250 ตร.ม. ศาลาไทย น้ำพุบัว & บึงแก่นนคร', 'ทางเดินวนกันลื่น 1.80 ม. ศาลาไทย NE บ่อน้ำพุบัว 2 ชั้น SE ท่าน้ำไม้ และริมบึง']

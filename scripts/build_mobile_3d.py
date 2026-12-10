@@ -248,10 +248,12 @@ html, body {{
 /* Gesture Hint Pill */
 #gesture-hint {{
   position: fixed; left: 50%; top: 104px; transform: translateX(-50%); z-index: 30;
-  background: rgba(11,31,26,0.80); backdrop-filter: blur(8px);
-  border: 1px solid var(--gold-line); border-radius: 999px;
-  padding: 5px 14px; font-size: 11.5px; font-weight: 600; color: #F3EFE6;
-  white-space: nowrap; pointer-events: none;
+  max-width: calc(100vw - 24px);
+  background: rgba(11,31,26,0.84); backdrop-filter: blur(8px);
+  border: 1px solid var(--gold-line); border-radius: 14px;
+  padding: 5px 14px; font-size: 11.2px; font-weight: 600; color: #F3EFE6;
+  white-space: normal; text-align: center; line-height: 1.35; word-break: keep-all;
+  pointer-events: none;
   transition: opacity 0.4s ease;
 }}
 #gesture-hint.faded {{ opacity: 0; }}

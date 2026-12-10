@@ -451,9 +451,9 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   transition: opacity var(--duration-fast) var(--ease-out-expo), visibility 0s linear 0s;
 }
 #bmc-modal-card, #whatif-modal-card, #qr-modal-card {
-  width: 960px; max-width: 92vw; background: var(--cream-card);
+  width: 960px; max-width: 92vw; max-height: 92dvh; overflow-y: auto; background: var(--cream-card);
   border: 2px solid var(--clay-gold); border-top: 8px solid var(--terracotta);
-  border-radius: 8px; padding: 30px 38px; color: var(--ink);
+  border-radius: 8px; padding: 24px 32px; color: var(--ink);
   box-shadow: 0 32px 84px rgba(0,0,0,0.6);
   transform: translateY(16px) scale(0.965);
   transition: transform var(--duration-quick) var(--ease-exit-crisp);
@@ -463,8 +463,8 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   transition: transform var(--duration-fast) var(--ease-out-expo);
 }
 #qr-modal-card {
-  width: 980px; max-width: 94vw; max-height: 92dvh; overflow-y: auto;
-  border-top: 7px solid var(--forest); padding: 26px 32px;
+  width: 960px; max-width: 94vw; max-height: 92dvh; overflow-y: auto;
+  border-top: 7px solid var(--forest); padding: 20px 28px;
   background: linear-gradient(180deg, #FCF9F4 0%, #F6F1E7 100%);
 }
 .qr-btn-gold {
@@ -477,25 +477,25 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   filter: brightness(1.08);
 }
 .qr-pass-grid {
-  display: grid; grid-template-columns: 332px minmax(0, 1fr); gap: 30px;
-  margin-top: 18px; align-items: center;
+  display: grid; grid-template-columns: 306px minmax(0, 1fr); gap: 24px;
+  margin-top: 14px; align-items: center;
 }
 .qr-pass-left {
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
   background: var(--travertine); border: 1.5px solid var(--hairline);
-  border-radius: 12px; padding: 18px 16px 14px 16px;
+  border-radius: 12px; padding: 14px 14px 12px 14px;
 }
 .qr-viewfinder {
-  position: relative; padding: 10px;
+  position: relative; padding: 8px;
 }
 .qr-viewfinder::before, .qr-viewfinder::after {
-  content: ''; position: absolute; width: 22px; height: 22px;
+  content: ''; position: absolute; width: 20px; height: 20px;
   border-color: var(--clay-gold); border-style: solid; pointer-events: none;
 }
 .qr-viewfinder::before { top: 0; left: 0; border-width: 3px 0 0 3px; border-top-left-radius: 6px; }
 .qr-viewfinder::after { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-bottom-right-radius: 6px; }
 .qr-svg-frame {
-  width: 276px; height: 276px; padding: 10px; background: #FFFFFF;
+  width: 244px; height: 244px; padding: 9px; background: #FFFFFF;
   border: 2px solid var(--forest); border-radius: 10px;
   box-shadow: 0 12px 30px rgba(20,51,43,0.12);
   display: flex; align-items: center; justify-content: center;
@@ -561,8 +561,8 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 #bmc-modal-card.dark-mode .bmc-step-btn:hover { background: var(--terracotta); color: #FFFFFF; }
 
 /* Slide 13 Q&A What-If Sensitivity Controls */
-.wi-slider-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-.wi-slider-head { display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; }
+.wi-slider-row { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; margin-bottom: 0; min-height: 76px; }
+.wi-slider-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 700; white-space: nowrap; }
 .wi-range {
   width: 100%; accent-color: var(--terracotta); height: 8px; cursor: pointer;
 }
@@ -653,7 +653,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   100% { transform: scaleX(1); }
 }
 .slide.active .capex-fill {
-  animation: barGrowX 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: barGrowX 0.68s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* Slide 13 Animated 2D Vertical Grouped Bars */
@@ -662,7 +662,10 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   100% { transform: scaleY(1); }
 }
 .slide.active .anim-bar {
-  animation: barGrowY 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: barGrowY 0.68s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.slide.active .anim-bar-lbl {
+  animation: pbFadeIn 0.36s ease backwards;
 }
 
 /* Slide 15 Editorial Portrait Frame Cards (Role Removed · Taller Balanced Portraits) */
@@ -739,13 +742,13 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   0% { opacity: 0; transform: translate3d(0, 14px, 0); }
   100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-.slide.active .focal-pop { animation: focalPop 0.48s var(--ease-out-expo) calc(var(--i, 0) * 55ms + 80ms) both; }
-.slide.active [data-anim="rise"] { animation: srRise 0.50s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 60ms) both; }
-.slide.active [data-anim="left"] { animation: srLeft 0.52s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 60ms) both; }
-.slide.active [data-anim="right"] { animation: srRight 0.52s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 60ms) both; }
-.slide.active [data-anim="pop"] { animation: srPop 0.46s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 70ms) both; }
-.slide.active .mag-rule::before { transform-origin: left center; animation: ruleExpandX 0.55s var(--ease-out-expo) 60ms both; }
-.slide.active .mag-rule::after { transform-origin: left center; animation: ruleExpandX 0.65s var(--ease-out-expo) 120ms both; }
+.slide.active .focal-pop { animation: focalPop 0.44s var(--ease-out-expo) calc(var(--i, 0) * 45ms + 50ms) backwards; }
+.slide.active [data-anim="rise"] { animation: srRise 0.46s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 40ms) backwards; }
+.slide.active [data-anim="left"] { animation: srLeft 0.48s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 40ms) backwards; }
+.slide.active [data-anim="right"] { animation: srRight 0.48s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 40ms) backwards; }
+.slide.active [data-anim="pop"] { animation: srPop 0.42s var(--ease-out-expo) calc(var(--i, 0) * var(--duration-stagger) + 50ms) backwards; }
+.slide.active .mag-rule::before { transform-origin: left center; animation: ruleExpandX 0.50s var(--ease-out-expo) 40ms backwards; }
+.slide.active .mag-rule::after { transform-origin: left center; animation: ruleExpandX 0.58s var(--ease-out-expo) 90ms backwards; }
 
 /* Slide 01 Signature: Slow Ken Burns + Seal SVG Draw + Gold Shimmer Line */
 @keyframes kenBurnsSlow {
@@ -788,18 +791,18 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 }
 .slide.active .aunjai-highlight-row { animation: rowHighlightGlow 3.2s ease-in-out 0.9s infinite; }
 
-/* Slide 04 Signature: Live Zero-Tech Data Flow Pulse Sequence */
+/* Slide 04 Signature: Live Zero-Tech Data Flow Pulse Sequence (Zero transform/opacity collision!) */
 @keyframes flowStepPulse {
-  0%, 70%, 100% { box-shadow: 0 0 0 0 rgba(194, 89, 58, 0); transform: translateX(0); }
-  16%, 34% { box-shadow: 0 6px 20px rgba(20, 51, 43, 0.18); transform: translateX(4px); }
+  0%, 70%, 100% { box-shadow: 0 0 0 0 rgba(194, 89, 58, 0); }
+  18%, 36% { box-shadow: 0 8px 22px rgba(20, 51, 43, 0.22), 0 0 0 2px rgba(217, 167, 106, 0.55); }
 }
 @keyframes flowArrowBob {
-  0%, 100% { transform: translateY(0); opacity: 0.72; }
+  0%, 100% { transform: translateY(0); opacity: 0.78; }
   50% { transform: translateY(4px); opacity: 1; }
 }
-.slide.active .flow-step-1 { animation: srRise 0.45s var(--ease-out-expo) 140ms both, flowStepPulse 4.2s ease-in-out 1.1s infinite; }
-.slide.active .flow-step-2 { animation: srRise 0.45s var(--ease-out-expo) 240ms both, flowStepPulse 4.2s ease-in-out 2.5s infinite; }
-.slide.active .flow-step-3 { animation: srRise 0.45s var(--ease-out-expo) 340ms both, flowStepPulse 4.2s ease-in-out 3.9s infinite; }
+.slide.active .flow-step-1 { animation: srRise 0.46s var(--ease-out-expo) 100ms backwards, flowStepPulse 4.2s ease-in-out 0.9s infinite; }
+.slide.active .flow-step-2 { animation: srRise 0.46s var(--ease-out-expo) 210ms backwards, flowStepPulse 4.2s ease-in-out 2.3s infinite; }
+.slide.active .flow-step-3 { animation: srRise 0.46s var(--ease-out-expo) 320ms backwards, flowStepPulse 4.2s ease-in-out 3.7s infinite; }
 .slide.active .flow-arrow-anim { animation: flowArrowBob 1.6s ease-in-out infinite; }
 .photo-zoom-card img { transition: transform var(--duration-slow) var(--ease-out-expo); }
 .photo-zoom-card:hover img { transform: scale(1.045); }
@@ -845,8 +848,8 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   transition: border-color var(--duration-quick) ease, background var(--duration-quick) ease;
 }
 .gauge-fill-anim { transform-origin: left center; }
-.slide.active .gauge-fill-anim { animation: gaugeFillX 0.78s var(--ease-out-expo) calc(var(--i, 0) * 80ms + 240ms) both; }
-.slide.active .breakeven-marker { animation: breakevenPulse 2.2s ease-in-out 0.9s infinite; }
+.slide.active .gauge-fill-anim { animation: gaugeFillX 0.72s var(--ease-out-expo) calc(var(--i, 0) * 70ms + 160ms) backwards; }
+.slide.active .breakeven-marker { animation: breakevenPulse 2.2s ease-in-out 0.8s infinite; }
 
 /* Slide 13 Signature: Payback SVG Stroke Draw-In + Pulsing Ring */
 @keyframes pbLineDraw {
@@ -862,10 +865,10 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
   100% { opacity: 1; transform: translateY(0); }
 }
 .pb-draw-base { stroke-dasharray: 102; stroke-dashoffset: 102; }
-.slide.active .pb-draw-base { animation: pbLineDraw 0.95s var(--ease-out-expo) 120ms forwards; }
-.slide.active .pb-draw-low { animation: pbFadeIn 0.65s var(--ease-out-expo) 320ms both; }
-.slide.active .pb-pos-area { animation: pbFadeIn 0.65s ease 550ms both; }
-.slide.active .pb-callout-group { animation: pbFadeIn 0.45s var(--ease-out-expo) 520ms both; }
+.slide.active .pb-draw-base { animation: pbLineDraw 0.88s var(--ease-out-expo) 90ms forwards; }
+.slide.active .pb-draw-low { animation: pbFadeIn 0.55s var(--ease-out-expo) 240ms backwards; }
+.slide.active .pb-pos-area { animation: pbFadeIn 0.55s ease 420ms backwards; }
+.slide.active .pb-callout-group { animation: pbFadeIn 0.42s var(--ease-out-expo) 420ms backwards; }
 .slide.active .pb-pulse-ring { animation: pbHaloPulse 2.2s ease-in-out 0.9s infinite; }
 #pb-active-ring { transition: cx 0.34s var(--ease-out-expo), cy 0.34s var(--ease-out-expo); }
 
@@ -989,7 +992,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
           </div>
         </div>
       </div>
-      <div style="text-align:right;">
+      <div style="text-align:right;background:rgba(11,31,26,0.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:9px 16px;border-radius:8px;border:1px solid rgba(217,167,106,0.42);">
         <div style="font-family:var(--font-mono);font-size:18px;font-weight:800;letter-spacing:0.12em;color:var(--clay-gold);">BUENG KAEN NAKHON</div>
         <div style="font-size:19px;font-weight:600;color:#FAF7F2;margin-top:2px;"><svg class="svg-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> เช่ารีโนเวท 2 ชั้น 820 ตร.ม. + สวนบำบัด 250 ตร.ม.</div>
       </div>
@@ -1010,22 +1013,22 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 
     <!-- Bottom 4 Giant Metrics Strip (No Box, Pure Hairline Divider) -->
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:2px solid rgba(217,167,106,0.55);padding-top:24px;">
-      <div data-anim="pop" style="--i:6;">
+      <div data-anim="pop" style="--i:3;">
         <div class="hero-num gold-txt" style="font-size:84px;"><span class="count-val" data-count="30" data-decimals="0">30</span></div>
         <div style="font-size:22px;font-weight:800;color:#FFFFFF;margin-top:4px;">เตียง + 6 Day-Care</div>
         <div style="font-size:18px;color:#E5DFD3;">เดี่ยว 12 / คู่ 9 ห้อง</div>
       </div>
-      <div data-anim="pop" style="--i:8;">
+      <div data-anim="pop" style="--i:4;">
         <div class="hero-num" style="font-size:84px;color:#FFFFFF;"><span class="count-val" data-count="7.755" data-decimals="3">7.755</span></div>
         <div style="font-size:22px;font-weight:800;color:#FFFFFF;margin-top:4px;">ล้านบาท (CAPEX)</div>
         <div style="font-size:18px;color:#E5DFD3;">ทุนผู้ลงทุน 100% · ดอกเบี้ย 0</div>
       </div>
-      <div data-anim="pop" style="--i:10;">
+      <div data-anim="pop" style="--i:5;">
         <div class="hero-num" style="font-size:84px;color:#F5957A;"><span class="count-val" data-count="15.97" data-decimals="2">15.97</span>%</div>
         <div style="font-size:22px;font-weight:800;color:#FFFFFF;margin-top:4px;">ROI เฉลี่ยต่อปี</div>
         <div style="font-size:18px;color:#E5DFD3;">เข้าพักฐานเฉลี่ย 80.6%</div>
       </div>
-      <div data-anim="pop" style="--i:12;">
+      <div data-anim="pop" style="--i:6;">
         <div class="hero-num gold-txt" style="font-size:84px;"><span class="count-val" data-count="3.41" data-decimals="2">3.41</span></div>
         <div style="font-size:22px;font-weight:800;color:#FFFFFF;margin-top:4px;">ปี (ระยะคืนทุน)</div>
         <div style="font-size:18px;color:#E5DFD3;">จุดคุ้มทุน 63.61% (~20 เตียง)</div>
@@ -1282,7 +1285,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       </div>
 
       <!-- Full-Height Zero-Gap Vertical Data Flow Graphic with Live Pulse Sequence -->
-      <div class="exhibit-card" data-anim="right" style="--i:6;padding:18px 22px;display:flex;flex-direction:column;gap:12px;">
+      <div class="exhibit-card" style="padding:18px 22px;display:flex;flex-direction:column;gap:12px;">
         <div class="exhibit-head" style="margin-bottom:2px;"><span class="exhibit-title"><svg class="svg-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg> เส้นทางส่งข้อมูลสู่ครอบครัว</span><span class="exhibit-unit">ZERO-TECH FLOW</span></div>
 
         <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
@@ -1430,7 +1433,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       <div class="mag-kicker"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> THAI SME BUSINESS MODEL CANVAS (1 PAGE · CLICK ANY BLOCK TO ZOOM)</div>
       <h2 class="mag-title">BMC 9 ช่องเชื่อมโยงตรงกับโมเดล 30 เตียง + Day-Care และโครงสร้างภาษี SME ไทย</h2>
     </div>
-    <span style="font-family:var(--font-mono);font-size:15.5px;color:var(--terracotta);font-weight:800;">CAPEX 7.755M · 100% EQUITY · คลิกช่องเพื่อขยาย</span>
+    <span style="font-family:var(--font-mono);font-size:15px;color:var(--terracotta);font-weight:800;white-space:nowrap;flex-shrink:0;">CAPEX 7.755M · 100% EQUITY · คลิกช่องเพื่อขยาย</span>
   </div>
   <div class="mag-rule"></div>
 
@@ -1809,8 +1812,8 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
             <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
         </defs>
-        <!-- Soft Trail Halo (Draw-In) + Animated Marching Dashed Path -->
-        <use href="#explorer-trail-path" class="trail-halo-path" pathLength="100" fill="none" stroke="#E5DAC6" stroke-width="20" stroke-linecap="round"/>
+        <!-- Soft Trail Halo (Draw-In: real <path> with pathLength="100" so full trail animates 0->100%) + Animated Marching Dashed Path -->
+        <path class="trail-halo-path" pathLength="100" d="M 150 88 C 325 88, 335 148, 510 148 C 685 148, 695 88, 860 88 C 1025 88, 1035 148, 1210 148 C 1385 148, 1395 88, 1570 88" fill="none" stroke="#E5DAC6" stroke-width="20" stroke-linecap="round"/>
         <use href="#explorer-trail-path" class="trail-dash-path" fill="none" stroke="#14332B" stroke-width="4" stroke-dasharray="12,8" stroke-linecap="round"/>
 
         <!-- Live Glowing Explorer Traveler Dot Moving Along Trail 01 -> 05 -->
@@ -2019,19 +2022,19 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
             <rect x="12" y="34" width="1004" height="40" rx="4" fill="#3D4245"/>
             <line x1="88" y1="54" x2="940" y2="54" stroke="#FAF7F2" stroke-width="2.5" stroke-dasharray="14,12"/>
             <text x="255" y="59" font-size="14.5" font-weight="800" fill="#FAF7F2" text-anchor="middle" style="paint-order:stroke;stroke:#3D4245;stroke-width:6px;stroke-linejoin:round;">ถนนด้านเหนือ (North Ave)</text>
-            <text x="780" y="59" font-size="14" font-weight="700" fill="#D9A76A" text-anchor="middle">รถส่งอาหาร/ขยะเข้าเฉพาะประตูเหนือ →</text>
+            <text x="780" y="59" font-size="14" font-weight="700" fill="#D9A76A" text-anchor="middle" style="paint-order:stroke;stroke:#3D4245;stroke-width:6px;stroke-linejoin:round;">รถส่งอาหาร/ขยะเข้าเฉพาะประตูเหนือ →</text>
 
             <rect x="12" y="628" width="1004" height="40" rx="4" fill="#3D4245"/>
             <line x1="88" y1="648" x2="940" y2="648" stroke="#FAF7F2" stroke-width="2.5" stroke-dasharray="14,12"/>
-            <text x="514" y="653" font-size="14.5" font-weight="800" fill="#FAF7F2" text-anchor="middle">ถนนด้านใต้ (South Ave) · เชื่อมต่อ รพ.ขอนแก่น / รพ.กรุงเทพฯ / รพ.ศรีนครินทร์ (10–25 นาที)</text>
+            <text x="514" y="653" font-size="14.5" font-weight="800" fill="#FAF7F2" text-anchor="middle" style="paint-order:stroke;stroke:#3D4245;stroke-width:6px;stroke-linejoin:round;">ถนนด้านใต้ (South Ave) · เชื่อมต่อ รพ.ขอนแก่น / รพ.กรุงเทพฯ / รพ.ศรีนครินทร์ (10–25 นาที)</text>
 
             <rect x="12" y="34" width="60" height="634" rx="4" fill="#3D4245"/>
             <line x1="42" y1="86" x2="42" y2="616" stroke="#FAF7F2" stroke-width="2.5" stroke-dasharray="14,12"/>
-            <text x="42" y="352" font-size="16" font-weight="800" fill="#FAF7F2" text-anchor="middle" transform="rotate(-90 42 352)">ถนนหลักฝั่งตะวันตก (West Ave)</text>
+            <text x="42" y="352" font-size="16" font-weight="800" fill="#FAF7F2" text-anchor="middle" transform="rotate(-90 42 352)" style="paint-order:stroke;stroke:#3D4245;stroke-width:6px;stroke-linejoin:round;">ถนนหลักฝั่งตะวันตก (West Ave)</text>
 
             <rect x="956" y="34" width="60" height="634" rx="4" fill="#3D4245"/>
             <line x1="986" y1="86" x2="986" y2="616" stroke="#FAF7F2" stroke-width="2.5" stroke-dasharray="14,12"/>
-            <text x="986" y="352" font-size="15.5" font-weight="800" fill="#FAF7F2" text-anchor="middle" transform="rotate(-90 986 352)">ถนนเลียบบึง (Lakeside Rd)</text>
+            <text x="986" y="352" font-size="15.5" font-weight="800" fill="#FAF7F2" text-anchor="middle" transform="rotate(-90 986 352)" style="paint-order:stroke;stroke:#3D4245;stroke-width:6px;stroke-linejoin:round;">ถนนเลียบบึง (Lakeside Rd)</text>
 
             <!-- Waterfront Promenade + Seawall + Bueng Kaen Nakhon Lake + Wooden Viewing Pier -->
             <g class="svg-jump-zone" data-jump-3d="pier_lake" data-zone-tip="ท่าน้ำไม้ &amp; บึงแก่นนคร (East Waterfront)">
@@ -2238,8 +2241,8 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
               <text x="451" y="180" font-size="13.5" font-weight="600" fill="#554E48" text-anchor="middle">เครื่องซัก-อบ + ถัง 3 สี</text>
               <text x="610" y="156" font-size="15" font-weight="800" fill="#14332B" text-anchor="middle">ครัวปรุงอาหาร</text>
               <text x="610" y="180" font-size="13.5" font-weight="600" fill="#554E48" text-anchor="middle">เตา+ฮูด+ตู้เย็น+ไอส์แลนด์</text>
-              <rect x="646" y="192" width="60" height="24" rx="4" fill="#C2593A"/>
-              <text x="676" y="209" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">ช่องเสิร์ฟ→</text>
+              <rect x="618" y="196" width="68" height="24" rx="4" fill="#C2593A"/>
+              <text x="652" y="212" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">ช่องเสิร์ฟ →</text>
             </g>
 
             <!-- G2 WELLNESS & DINING HALL (Full East Wing facing East Therapeutic Garden!) -->
@@ -2284,7 +2287,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
             <!-- EXACT CENTER CORE (1:1 WITH BLENDER): WC Behind Lift + Panoramic Lift + U-Turn Stairs -->
             <g class="svg-jump-zone" data-jump-3d="g8_wc" data-zone-tip="G8-WC ห้องน้ำส่วนกลาง UD 2 ห้อง (พื้นกันลื่น R10/R11 + ราวจับ)">
               <rect x="416" y="242" width="278" height="50" rx="5" fill="#DFEFEA" stroke="#3A6B57" stroke-width="2"/>
-              <text x="555" y="272" font-size="15.5" font-weight="800" fill="#14332B" text-anchor="middle">G8-WC ห้องน้ำส่วนกลาง UD 2 ห้อง (R10/R11)</text>
+              <text x="555" y="272" font-size="13.5" font-weight="800" fill="#14332B" text-anchor="middle">G8-WC ห้องน้ำกลาง UD 2 ห้อง (R10/R11)</text>
             </g>
 
             <g class="svg-jump-zone" data-jump-3d="lift_focus" data-zone-tip="G8/U5 ลิฟต์กระจก 2 ชั้น &amp; บันไดหนีไฟ U-Turn (ประตูเปิด-ปิด + รถเข็น)">
@@ -2319,70 +2322,70 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
                 <rect x="0" y="0" width="149" height="168" rx="6" fill="#E5EDE9" stroke="#14332B" stroke-width="2.2"/>
                 <rect x="6" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="37" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="26" y="88" width="96" height="54" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.8"/>
-                <rect x="26" y="88" width="22" height="54" rx="2" fill="#3A6B57"/>
-                <text x="74" y="74" font-size="16" font-weight="800" fill="#14332B" text-anchor="middle">G5-1 เดี่ยว</text>
-                <text x="74" y="158" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">1 เตียง · 20 ตร.ม.</text>
+                <rect x="26" y="82" width="96" height="48" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.8"/>
+                <rect x="26" y="82" width="22" height="48" rx="2" fill="#3A6B57"/>
+                <text x="74" y="70" font-size="15.5" font-weight="800" fill="#14332B" text-anchor="middle">G5-1 เดี่ยว</text>
+                <text x="74" y="156" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">1 เตียง · 20 ตร.ม.</text>
               </g>
               <!-- Bay 1: G5-2 Single (Featured Room Close-Up!) -->
               <g class="svg-jump-zone" data-jump-3d="room_closeup" data-zone-tip="G5-2 ห้องนอนตัวอย่าง (Close-Up: เตียงไม้สัก ทีวี แอร์ ตู้เย็น &amp; ห้องน้ำ UD)">
                 <rect x="157" y="0" width="149" height="168" rx="6" fill="#E5EDE9" stroke="#C2593A" stroke-width="2.8"/>
                 <rect x="163" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="194" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="183" y="88" width="96" height="54" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.8"/>
-                <rect x="183" y="88" width="22" height="54" rx="2" fill="#C2593A"/>
-                <text x="231" y="74" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">G5-2 ตัวอย่าง</text>
-                <text x="231" y="158" font-size="12.5" font-weight="800" fill="#C2593A" text-anchor="middle">คลิกดู Close-Up</text>
+                <rect x="183" y="82" width="96" height="48" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.8"/>
+                <rect x="183" y="82" width="22" height="48" rx="2" fill="#C2593A"/>
+                <text x="231" y="70" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">G5-2 ตัวอย่าง</text>
+                <text x="231" y="156" font-size="12.5" font-weight="800" fill="#C2593A" text-anchor="middle">คลิกดู Close-Up</text>
               </g>
               <!-- Bay 2: G5-3 Single -->
               <g class="svg-jump-zone" data-jump-3d="f1_rooms" data-zone-tip="ห้องพักชั้น 1 · 7 ห้องแถวใต้ (เดี่ยว 4 + คู่ 3 = 10 เตียง)">
                 <rect x="314" y="0" width="149" height="168" rx="6" fill="#E5EDE9" stroke="#14332B" stroke-width="2.2"/>
                 <rect x="320" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="351" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="340" y="88" width="96" height="54" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.8"/>
-                <rect x="340" y="88" width="22" height="54" rx="2" fill="#3A6B57"/>
-                <text x="388" y="74" font-size="16" font-weight="800" fill="#14332B" text-anchor="middle">G5-3 เดี่ยว</text>
-                <text x="388" y="158" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">1 เตียง · 20 ตร.ม.</text>
+                <rect x="340" y="82" width="96" height="48" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.8"/>
+                <rect x="340" y="82" width="22" height="48" rx="2" fill="#3A6B57"/>
+                <text x="388" y="70" font-size="15.5" font-weight="800" fill="#14332B" text-anchor="middle">G5-3 เดี่ยว</text>
+                <text x="388" y="156" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">1 เตียง · 20 ตร.ม.</text>
               </g>
               <!-- Bay 3: G5-4 Single -->
               <g class="svg-jump-zone" data-jump-3d="f1_rooms" data-zone-tip="ห้องพักชั้น 1 · 7 ห้องแถวใต้ (เดี่ยว 4 + คู่ 3 = 10 เตียง)">
                 <rect x="471" y="0" width="149" height="168" rx="6" fill="#E5EDE9" stroke="#14332B" stroke-width="2.2"/>
                 <rect x="477" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="508" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="497" y="88" width="96" height="54" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.8"/>
-                <rect x="497" y="88" width="22" height="54" rx="2" fill="#C2593A"/>
-                <text x="545" y="74" font-size="16" font-weight="800" fill="#14332B" text-anchor="middle">G5-4 เดี่ยว</text>
-                <text x="545" y="158" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">1 เตียง · 20 ตร.ม.</text>
+                <rect x="497" y="82" width="96" height="48" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.8"/>
+                <rect x="497" y="82" width="22" height="48" rx="2" fill="#C2593A"/>
+                <text x="545" y="70" font-size="15.5" font-weight="800" fill="#14332B" text-anchor="middle">G5-4 เดี่ยว</text>
+                <text x="545" y="156" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">1 เตียง · 20 ตร.ม.</text>
               </g>
               <!-- Bay 4: G6-1 Twin -->
               <g class="svg-jump-zone" data-jump-3d="f1_rooms" data-zone-tip="ห้องพักชั้น 1 · ห้องคู่ G6 (ห่าง 1.2 ม. · 26 ตร.ม. + ห้องน้ำ UD)">
                 <rect x="628" y="0" width="149" height="168" rx="6" fill="#F9EAE5" stroke="#C2593A" stroke-width="2.2"/>
                 <rect x="634" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="665" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="642" y="86" width="44" height="58" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.6"/>
-                <rect x="718" y="86" width="44" height="58" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.6"/>
-                <text x="702" y="74" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">G6-1 คู่ (2)</text>
-                <text x="702" y="158" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
+                <rect x="642" y="80" width="44" height="50" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.6"/>
+                <rect x="718" y="80" width="44" height="50" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.6"/>
+                <text x="702" y="70" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">G6-1 คู่ (2)</text>
+                <text x="702" y="156" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
               </g>
               <!-- Bay 5: G6-2 Twin -->
               <g class="svg-jump-zone" data-jump-3d="f1_rooms" data-zone-tip="ห้องพักชั้น 1 · ห้องคู่ G6 (ห่าง 1.2 ม. · 26 ตร.ม. + ห้องน้ำ UD)">
                 <rect x="785" y="0" width="149" height="168" rx="6" fill="#F9EAE5" stroke="#C2593A" stroke-width="2.2"/>
                 <rect x="791" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="822" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="799" y="86" width="44" height="58" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.6"/>
-                <rect x="875" y="86" width="44" height="58" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.6"/>
-                <text x="859" y="74" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">G6-2 คู่ (2)</text>
-                <text x="859" y="158" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
+                <rect x="799" y="80" width="44" height="50" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.6"/>
+                <rect x="875" y="80" width="44" height="50" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.6"/>
+                <text x="859" y="70" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">G6-2 คู่ (2)</text>
+                <text x="859" y="156" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
               </g>
               <!-- Bay 6: G6-3 Twin -->
               <g class="svg-jump-zone" data-jump-3d="f1_rooms" data-zone-tip="ห้องพักชั้น 1 · ห้องคู่ G6 (ห่าง 1.2 ม. · 26 ตร.ม. + ห้องน้ำ UD)">
                 <rect x="942" y="0" width="150" height="168" rx="6" fill="#F9EAE5" stroke="#C2593A" stroke-width="2.2"/>
                 <rect x="948" y="6" width="62" height="44" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.4"/>
                 <text x="979" y="33" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-                <rect x="956" y="86" width="44" height="58" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.6"/>
-                <rect x="1032" y="86" width="44" height="58" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.6"/>
-                <text x="1017" y="74" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">G6-3 คู่ (2)</text>
-                <text x="1017" y="158" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
+                <rect x="956" y="80" width="44" height="50" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.6"/>
+                <rect x="1032" y="80" width="44" height="50" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.6"/>
+                <text x="1017" y="70" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">G6-3 คู่ (2)</text>
+                <text x="1017" y="156" font-size="12.5" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
               </g>
             </g>
             <text x="580" y="656" font-size="15" font-weight="800" fill="#14332B" text-anchor="middle">รวมชั้น 1 = 7 ห้องนอนเรียงแถวทิศใต้ (เดี่ยว 4 + คู่ 3 = 10 เตียง) · ทุกห้องมีทีวี แอร์ ตู้เย็น ผ้าม่าน &amp; ห้องน้ำ UD ในตัว</text>
@@ -2515,24 +2518,24 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
 
               <rect x="628" y="0" width="149" height="162" rx="6" fill="#F9EAE5" stroke="#C2593A" stroke-width="2.1"/>
               <rect x="634" y="6" width="62" height="42" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.3"/><text x="665" y="32" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-              <rect x="642" y="84" width="44" height="52" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.5"/>
-              <rect x="718" y="84" width="44" height="52" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.5"/>
-              <text x="702" y="72" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">U2-4 คู่ (2)</text>
-              <text x="702" y="152" font-size="12" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
+              <rect x="642" y="78" width="44" height="48" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.5"/>
+              <rect x="718" y="78" width="44" height="48" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.5"/>
+              <text x="702" y="68" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">U2-4 คู่ (2)</text>
+              <text x="702" y="151" font-size="12" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
 
               <rect x="785" y="0" width="149" height="162" rx="6" fill="#F9EAE5" stroke="#C2593A" stroke-width="2.1"/>
               <rect x="791" y="6" width="62" height="42" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.3"/><text x="822" y="32" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-              <rect x="799" y="84" width="44" height="52" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.5"/>
-              <rect x="875" y="84" width="44" height="52" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.5"/>
-              <text x="859" y="72" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">U2-5 คู่ (2)</text>
-              <text x="859" y="152" font-size="12" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
+              <rect x="799" y="78" width="44" height="48" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.5"/>
+              <rect x="875" y="78" width="44" height="48" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.5"/>
+              <text x="859" y="68" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">U2-5 คู่ (2)</text>
+              <text x="859" y="151" font-size="12" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
 
               <rect x="942" y="0" width="150" height="162" rx="6" fill="#F9EAE5" stroke="#C2593A" stroke-width="2.1"/>
               <rect x="948" y="6" width="62" height="42" rx="3" fill="#CFE2DF" stroke="#3A6B57" stroke-width="1.3"/><text x="979" y="32" font-size="11.5" font-weight="800" fill="#14332B" text-anchor="middle">ห้องน้ำ UD</text>
-              <rect x="956" y="84" width="44" height="52" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.5"/>
-              <rect x="1032" y="84" width="44" height="52" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.5"/>
-              <text x="1017" y="72" font-size="16" font-weight="800" fill="#9A3F25" text-anchor="middle">U2-6 คู่ (2)</text>
-              <text x="1017" y="152" font-size="12" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
+              <rect x="956" y="78" width="44" height="48" rx="4" fill="#FAF7F2" stroke="#3A6B57" stroke-width="1.5"/>
+              <rect x="1032" y="78" width="44" height="48" rx="4" fill="#FAF7F2" stroke="#C2593A" stroke-width="1.5"/>
+              <text x="1017" y="68" font-size="15.5" font-weight="800" fill="#9A3F25" text-anchor="middle">U2-6 คู่ (2)</text>
+              <text x="1017" y="151" font-size="12" font-weight="700" fill="#554E48" text-anchor="middle">ห่าง 1.2ม. · 26 ตร.ม.</text>
             </g>
             <text x="580" y="655" font-size="15" font-weight="800" fill="#3A6B57" text-anchor="middle">รวมชั้น 2 = 14 ห้องนอน (เดี่ยว 8 + คู่ 6 = 20 เตียง) · รวมทั้งอาคาร 21 ห้อง (30 เตียง + 6 Day-Care) ตรงตามแบบ 3D 100%</text>
           </svg>
@@ -2901,7 +2904,7 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       <text x="246" y="15" font-size="15" font-weight="700" fill="#7C5225">Cash OPEX (6.12→7.16M)</text>
       <rect x="456" y="2" width="16" height="16" rx="3" fill="#C2593A"/>
       <text x="478" y="15" font-size="15" font-weight="700" fill="#C2593A">กำไรสุทธิ (0.40→1.58M)</text>
-    </g><line x1="62" y1="358.0" x2="760" y2="358.0" stroke="#1C1917" stroke-width="2"/><text x="52" y="363.0" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">0M</text><line x1="62" y1="303.4" x2="760" y2="303.4" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="308.4" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">2M</text><line x1="62" y1="248.8" x2="760" y2="248.8" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="253.8" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">4M</text><line x1="62" y1="194.2" x2="760" y2="194.2" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="199.2" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">6M</text><line x1="62" y1="139.6" x2="760" y2="139.6" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="144.6" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">8M</text><line x1="62" y1="85.0" x2="760" y2="85.0" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="90.0" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">10M</text><rect class="anim-bar" x="73.8" y="147.0" width="34" height="211.0" rx="4" fill="#14332B" style="transform-origin:90.8px 358.0px;animation-delay:0.00s;"/><text x="90.8" y="140.0" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle">7.73</text><rect class="anim-bar" x="114.8" y="190.9" width="34" height="167.1" rx="4" fill="#B8844C" style="transform-origin:131.8px 358.0px;animation-delay:0.06s;"/><text x="131.8" y="183.9" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle">6.12</text><rect class="anim-bar" x="155.8" y="347.1" width="34" height="10.9" rx="4" fill="#C2593A" style="transform-origin:172.8px 358.0px;animation-delay:0.12s;"/><text x="172.8" y="340.1" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle">0.40</text><text x="131.8" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 1</text><text x="131.8" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 68%</text><rect class="anim-bar" x="213.4" y="113.7" width="34" height="244.3" rx="4" fill="#14332B" style="transform-origin:230.4px 358.0px;animation-delay:0.08s;"/><text x="230.4" y="106.7" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle">8.95</text><rect class="anim-bar" x="254.4" y="181.6" width="34" height="176.4" rx="4" fill="#B8844C" style="transform-origin:271.4px 358.0px;animation-delay:0.14s;"/><text x="271.4" y="174.6" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle">6.46</text><rect class="anim-bar" x="295.4" y="326.7" width="34" height="31.3" rx="4" fill="#C2593A" style="transform-origin:312.4px 358.0px;animation-delay:0.20s;"/><text x="312.4" y="319.7" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle">1.15</text><text x="271.4" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 2</text><text x="271.4" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 78%</text><rect class="anim-bar" x="353.0" y="95.3" width="34" height="262.7" rx="4" fill="#14332B" style="transform-origin:370.0px 358.0px;animation-delay:0.16s;"/><text x="370.0" y="88.3" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle">9.62</text><rect class="anim-bar" x="394.0" y="174.6" width="34" height="183.4" rx="4" fill="#B8844C" style="transform-origin:411.0px 358.0px;animation-delay:0.22s;"/><text x="411.0" y="167.6" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle">6.72</text><rect class="anim-bar" x="435.0" y="317.0" width="34" height="41.0" rx="4" fill="#C2593A" style="transform-origin:452.0px 358.0px;animation-delay:0.28s;"/><text x="452.0" y="310.0" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle">1.50</text><text x="411.0" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 3</text><text x="411.0" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 83%</text><rect class="anim-bar" x="492.6" y="86.5" width="34" height="271.5" rx="4" fill="#14332B" style="transform-origin:509.6px 358.0px;animation-delay:0.24s;"/><text x="509.6" y="79.5" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle">9.94</text><rect class="anim-bar" x="533.6" y="167.7" width="34" height="190.3" rx="4" fill="#B8844C" style="transform-origin:550.6px 358.0px;animation-delay:0.30s;"/><text x="550.6" y="160.7" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle">6.97</text><rect class="anim-bar" x="574.6" y="315.4" width="34" height="42.6" rx="4" fill="#C2593A" style="transform-origin:591.6px 358.0px;animation-delay:0.36s;"/><text x="591.6" y="308.4" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle">1.56</text><text x="550.6" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 4</text><text x="550.6" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 86%</text><rect class="anim-bar" x="632.2" y="80.6" width="34" height="277.4" rx="4" fill="#14332B" style="transform-origin:649.2px 358.0px;animation-delay:0.32s;"/><text x="649.2" y="73.6" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle">10.16</text><rect class="anim-bar" x="673.2" y="162.6" width="34" height="195.4" rx="4" fill="#B8844C" style="transform-origin:690.2px 358.0px;animation-delay:0.38s;"/><text x="690.2" y="155.6" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle">7.16</text><rect class="anim-bar" x="714.2" y="314.7" width="34" height="43.3" rx="4" fill="#C2593A" style="transform-origin:731.2px 358.0px;animation-delay:0.44s;"/><text x="731.2" y="307.7" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle">1.58</text><text x="690.2" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 5</text><text x="690.2" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 88%</text></svg>
+    </g><line x1="62" y1="358.0" x2="760" y2="358.0" stroke="#1C1917" stroke-width="2"/><text x="52" y="363.0" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">0M</text><line x1="62" y1="303.4" x2="760" y2="303.4" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="308.4" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">2M</text><line x1="62" y1="248.8" x2="760" y2="248.8" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="253.8" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">4M</text><line x1="62" y1="194.2" x2="760" y2="194.2" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="199.2" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">6M</text><line x1="62" y1="139.6" x2="760" y2="139.6" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="144.6" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">8M</text><line x1="62" y1="85.0" x2="760" y2="85.0" stroke="#DFD7C8" stroke-width="1.1"/><text x="52" y="90.0" font-size="15" font-weight="600" fill="#5C554F" text-anchor="end">10M</text><rect class="anim-bar" x="73.8" y="147.0" width="34" height="211.0" rx="4" fill="#14332B" style="transform-origin:90.8px 358.0px;animation-delay:0.00s;"/><text class="anim-bar-lbl" x="90.8" y="140.0" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.18s;">7.73</text><rect class="anim-bar" x="114.8" y="190.9" width="34" height="167.1" rx="4" fill="#B8844C" style="transform-origin:131.8px 358.0px;animation-delay:0.06s;"/><text class="anim-bar-lbl" x="131.8" y="183.9" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.24s;">6.12</text><rect class="anim-bar" x="155.8" y="347.1" width="34" height="10.9" rx="4" fill="#C2593A" style="transform-origin:172.8px 358.0px;animation-delay:0.12s;"/><text class="anim-bar-lbl" x="172.8" y="340.1" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.30s;">0.40</text><text x="131.8" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 1</text><text x="131.8" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 68%</text><rect class="anim-bar" x="213.4" y="113.7" width="34" height="244.3" rx="4" fill="#14332B" style="transform-origin:230.4px 358.0px;animation-delay:0.08s;"/><text class="anim-bar-lbl" x="230.4" y="106.7" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.26s;">8.95</text><rect class="anim-bar" x="254.4" y="181.6" width="34" height="176.4" rx="4" fill="#B8844C" style="transform-origin:271.4px 358.0px;animation-delay:0.14s;"/><text class="anim-bar-lbl" x="271.4" y="174.6" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.32s;">6.46</text><rect class="anim-bar" x="295.4" y="326.7" width="34" height="31.3" rx="4" fill="#C2593A" style="transform-origin:312.4px 358.0px;animation-delay:0.20s;"/><text class="anim-bar-lbl" x="312.4" y="319.7" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.38s;">1.15</text><text x="271.4" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 2</text><text x="271.4" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 78%</text><rect class="anim-bar" x="353.0" y="95.3" width="34" height="262.7" rx="4" fill="#14332B" style="transform-origin:370.0px 358.0px;animation-delay:0.16s;"/><text class="anim-bar-lbl" x="370.0" y="88.3" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.34s;">9.62</text><rect class="anim-bar" x="394.0" y="174.6" width="34" height="183.4" rx="4" fill="#B8844C" style="transform-origin:411.0px 358.0px;animation-delay:0.22s;"/><text class="anim-bar-lbl" x="411.0" y="167.6" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.40s;">6.72</text><rect class="anim-bar" x="435.0" y="317.0" width="34" height="41.0" rx="4" fill="#C2593A" style="transform-origin:452.0px 358.0px;animation-delay:0.28s;"/><text class="anim-bar-lbl" x="452.0" y="310.0" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.46s;">1.50</text><text x="411.0" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 3</text><text x="411.0" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 83%</text><rect class="anim-bar" x="492.6" y="86.5" width="34" height="271.5" rx="4" fill="#14332B" style="transform-origin:509.6px 358.0px;animation-delay:0.24s;"/><text class="anim-bar-lbl" x="509.6" y="79.5" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.42s;">9.94</text><rect class="anim-bar" x="533.6" y="167.7" width="34" height="190.3" rx="4" fill="#B8844C" style="transform-origin:550.6px 358.0px;animation-delay:0.30s;"/><text class="anim-bar-lbl" x="550.6" y="160.7" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.48s;">6.97</text><rect class="anim-bar" x="574.6" y="315.4" width="34" height="42.6" rx="4" fill="#C2593A" style="transform-origin:591.6px 358.0px;animation-delay:0.36s;"/><text class="anim-bar-lbl" x="591.6" y="308.4" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.54s;">1.56</text><text x="550.6" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 4</text><text x="550.6" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 86%</text><rect class="anim-bar" x="632.2" y="80.6" width="34" height="277.4" rx="4" fill="#14332B" style="transform-origin:649.2px 358.0px;animation-delay:0.32s;"/><text class="anim-bar-lbl" x="649.2" y="73.6" font-size="13.5" font-weight="700" fill="#14332B" text-anchor="middle" style="animation-delay:0.50s;">10.16</text><rect class="anim-bar" x="673.2" y="162.6" width="34" height="195.4" rx="4" fill="#B8844C" style="transform-origin:690.2px 358.0px;animation-delay:0.38s;"/><text class="anim-bar-lbl" x="690.2" y="155.6" font-size="13.5" font-weight="700" fill="#7C5225" text-anchor="middle" style="animation-delay:0.56s;">7.16</text><rect class="anim-bar" x="714.2" y="314.7" width="34" height="43.3" rx="4" fill="#C2593A" style="transform-origin:731.2px 358.0px;animation-delay:0.44s;"/><text class="anim-bar-lbl" x="731.2" y="307.7" font-size="13.5" font-weight="700" fill="#C2593A" text-anchor="middle" style="animation-delay:0.62s;">1.58</text><text x="690.2" y="382.0" font-size="16" font-weight="800" fill="#1C1917" text-anchor="middle">ปี 5</text><text x="690.2" y="402.0" font-size="14" font-weight="700" fill="#3A6B57" text-anchor="middle">เข้าพัก 88%</text></svg>
         </div>
       </div>
 
@@ -3162,19 +3165,19 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
       <button type="button" class="wi-preset-btn" data-wi-preset="demo">สาธิตโจทย์ (80% · 25,000 บ. · ไม่มี DC)</button>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;background:var(--travertine);border:1.5px solid var(--hairline);border-radius:6px;padding:14px 18px;">
-      <div class="wi-slider-row" style="margin-bottom:0;">
-        <div class="wi-slider-head"><span>อัตราเข้าพักเฉลี่ย 5 ปี</span><span class="terra" id="wi-occ-val" style="font-family:var(--font-mono);">80.6%</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;background:var(--travertine);border:1.5px solid var(--hairline);border-radius:6px;padding:14px 18px;align-items:stretch;">
+      <div class="wi-slider-row">
+        <div class="wi-slider-head"><span>อัตราเข้าพักเฉลี่ย</span><span class="terra" id="wi-occ-val" style="font-family:var(--font-mono);">80.6%</span></div>
         <input type="range" class="wi-range" id="wi-occ" min="50" max="95" step="0.2" value="80.6"/>
         <div style="font-size:13px;color:var(--muted);">เทียบเท่า <b id="wi-beds-val">24.2</b> / 30 เตียง</div>
       </div>
-      <div class="wi-slider-row" style="margin-bottom:0;">
-        <div class="wi-slider-head"><span>ค่าบริการเฉลี่ย/เตียง</span><span class="forest-txt" id="wi-fee-val" style="font-family:var(--font-mono);">29,800 บ.</span></div>
+      <div class="wi-slider-row">
+        <div class="wi-slider-head"><span>ค่าบริการ/เตียง</span><span class="forest-txt" id="wi-fee-val" style="font-family:var(--font-mono);">29,800 บ.</span></div>
         <input type="range" class="wi-range" id="wi-fee" min="22000" max="38000" step="200" value="29800"/>
         <div style="font-size:13px;color:var(--muted);">เดี่ยว 34k / คู่ 27k เฉลี่ย 29,800 บ.</div>
       </div>
-      <div class="wi-slider-row" style="margin-bottom:0;">
-        <div class="wi-slider-head"><span>Day-Care เฉลี่ย (12k/ด.)</span><span class="forest-txt" id="wi-dc-val" style="font-family:var(--font-mono);">4.4 / 6 คน</span></div>
+      <div class="wi-slider-row">
+        <div class="wi-slider-head"><span>Day-Care (12k/ด.)</span><span class="forest-txt" id="wi-dc-val" style="font-family:var(--font-mono);">4.4 / 6 คน</span></div>
         <input type="range" class="wi-range" id="wi-dc" min="0" max="6" step="0.2" value="4.4"/>
         <div style="font-size:13px;color:var(--muted);">ต้นทุนผันแปร 2,200 บ./คน/ด.</div>
       </div>
@@ -3183,29 +3186,29 @@ table.mag-table .ctr { text-align: center; font-family: var(--font-mono); font-w
     <div class="wi-kpi-grid">
       <div class="wi-kpi-box accent">
         <div style="font-family:var(--font-mono);font-size:12.5px;color:var(--clay-gold);font-weight:700;">ROI เฉลี่ยต่อปี</div>
-        <div id="wi-out-roi" class="hero-num gold-txt" style="font-size:44px;margin-top:4px;">15.97%</div>
-        <div style="font-size:13.5px;color:#E5DFD3;margin-top:2px;">ฐานทุน 7.755 ลบ.</div>
+        <div id="wi-out-roi" class="hero-num gold-txt" style="font-size:40px;margin-top:4px;white-space:nowrap;">15.97%</div>
+        <div style="font-size:13px;color:#E5DFD3;margin-top:2px;">ฐานทุน 7.755 ลบ.</div>
       </div>
       <div class="wi-kpi-box">
         <div style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);font-weight:700;">ระยะคืนทุน (PAYBACK)</div>
-        <div id="wi-out-pb" class="hero-num forest-txt" style="font-size:42px;margin-top:4px;">3.41 ปี</div>
-        <div id="wi-out-pb-sub" style="font-size:13.5px;color:var(--muted);margin-top:2px;">คืนทุนครบใน 5 ปี</div>
+        <div id="wi-out-pb" class="hero-num forest-txt" style="font-size:38px;margin-top:4px;white-space:nowrap;">3.41 ปี</div>
+        <div id="wi-out-pb-sub" style="font-size:13px;color:var(--muted);margin-top:2px;">คืนทุนครบใน 5 ปี</div>
       </div>
       <div class="wi-kpi-box">
         <div style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);font-weight:700;">กำไรสุทธิเฉลี่ย/ปี</div>
-        <div id="wi-out-np" class="hero-num forest-txt" style="font-size:36px;margin-top:8px;">1,238,321</div>
-        <div id="wi-out-tax" style="font-size:13.5px;color:var(--muted);margin-top:4px;">ภาษี SME 5 ปี: 827,930 บ.</div>
+        <div id="wi-out-np" class="hero-num forest-txt" style="font-size:34px;margin-top:8px;white-space:nowrap;">1,238,321</div>
+        <div id="wi-out-tax" style="font-size:13px;color:var(--muted);margin-top:4px;">ภาษี SME 5 ปี: 827,930 บ.</div>
       </div>
       <div class="wi-kpi-box">
         <div style="font-family:var(--font-mono);font-size:12.5px;color:var(--muted);font-weight:700;">กระแสเงินสดสะสมปี 5</div>
-        <div id="wi-out-cf" class="hero-num forest-txt" style="font-size:36px;margin-top:8px;">+4,386,604</div>
-        <div id="wi-out-ebitda" style="font-size:13.5px;color:var(--muted);margin-top:4px;">EBITDA ปี 1: +1.61M</div>
+        <div id="wi-out-cf" class="hero-num forest-txt" style="font-size:34px;margin-top:8px;white-space:nowrap;">+4,386,604</div>
+        <div id="wi-out-ebitda" style="font-size:13px;color:var(--muted);margin-top:4px;">EBITDA ปี 1: +1.61M</div>
       </div>
     </div>
 
-    <div style="margin-top:14px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--hairline);padding-top:10px;">
-      <span>สมมติฐานคงเดิม 100%: CAPEX 7.755 ลบ. · ค่าเสื่อม 1.19 ลบ./ปี · ดอกเบี้ย 0 · เงินเฟ้อต้นทุน +2.5%/ปี · ค่าเช่า +5% ปี 4–5 · ภาษี SME 0/15/20%</span>
-      <span style="font-weight:800;color:var(--forest);">ไม่แก้ตัวเลขหลักบนสไลด์</span>
+    <div style="margin-top:12px;font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--hairline);padding-top:10px;">
+      <span style="min-width:0;line-height:1.4;">สมมติฐานคงเดิม 100%: CAPEX 7.755 ลบ. · ค่าเสื่อม 1.19 ลบ./ปี · ดอกเบี้ย 0 · เงินเฟ้อต้นทุน +2.5%/ปี · ค่าเช่า +5% ปี 4–5 · ภาษี SME 0/15/20%</span>
+      <span style="font-weight:800;color:var(--forest);white-space:nowrap;flex-shrink:0;background:var(--travertine);padding:4px 10px;border-radius:999px;border:1px solid var(--hairline);">ไม่แก้ตัวเลขหลักบนสไลด์</span>
     </div>
   </div>
 </div>
@@ -3677,6 +3680,7 @@ const hudEl = document.getElementById('presenter-hud');
 const progressFill = document.getElementById('deck-progress-fill');
 const hudSlideTitle = document.getElementById('hud-slide-title');
 let currentIdx = 0;
+let kkMap = null;
 
 const stageRoot = document.getElementById('stage-root');
 function getStageScale() {
@@ -3692,6 +3696,7 @@ function fitStage() {
   const scale = getStageScale();
   el.style.transform = `translate(-50%, -50%) scale(${scale})`;
   el.dataset.scale = `${scale.toFixed(4)}@${Math.round(rect.width)}x${Math.round(rect.height)}`;
+  if (typeof kkMap !== 'undefined' && kkMap && slides[currentIdx]?.dataset.slide === '07') kkMap.invalidateSize(true);
 }
 window.addEventListener('resize', fitStage);
 window.addEventListener('load', fitStage);
@@ -3736,17 +3741,17 @@ window.addEventListener('mousemove', (e) => {
 function animateCountElement(el, fromZero = false) {
   const target = parseFloat(el.dataset.count);
   const decimals = parseInt(el.dataset.decimals || '0', 10);
-  const startVal = fromZero ? 0 : target * 0.82;
-  const dur = fromZero ? 780 : 420;
+  const startVal = fromZero ? 0 : target * 0.68;
+  const dur = fromZero ? 680 : 480;
   const start = performance.now();
   if (el._rafId) cancelAnimationFrame(el._rafId);
+  const fmtVal = (v) => decimals === 0 ? Math.round(v).toLocaleString('en-US') : v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   function step(now) {
     const t = Math.min((now - start) / dur, 1);
     const eased = 1 - Math.pow(1 - t, 3);
-    const cur = startVal + (target - startVal) * eased;
-    el.textContent = decimals === 0 ? Math.round(cur).toLocaleString('en-US') : cur.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    el.textContent = fmtVal(startVal + (target - startVal) * eased);
     if (t < 1) el._rafId = requestAnimationFrame(step);
-    else el.textContent = decimals === 0 ? Math.round(target).toLocaleString('en-US') : target.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    else { el.textContent = fmtVal(target); el._rafId = 0; }
   }
   el._rafId = requestAnimationFrame(step);
 }
@@ -4239,7 +4244,6 @@ window.addEventListener('keydown', (e) => {
 -------------------------------------------------------------------------- */
 const MAP_INFO = {"kku_srinagarind": {"lat": 16.4675, "lon": 102.8286, "label": "รพ.ศรีนครินทร์ มข.", "sub": "โรงเรียนแพทย์ตติยภูมิ", "type": "hospital", "x": 622.0, "y": 75.8}, "zone1_kangsdan": {"lat": 16.4535, "lon": 102.8255, "label": "โซน 1: กังสดาล-มข.", "sub": "คะแนน 3.40 · แหล่งนักศึกษา/รถแน่น", "type": "zone1", "x": 590.5, "y": 224.5}, "bangkok_hosp": {"lat": 16.4472, "lon": 102.8115, "label": "รพ.กรุงเทพขอนแก่น", "sub": "ถ.มะลิวัลย์ (15-20 นาที)", "type": "hospital", "x": 447.8, "y": 291.5}, "khonkaen_hosp": {"lat": 16.4393, "lon": 102.8453, "label": "รพ.ขอนแก่น", "sub": "ถ.ศรีจันทร์ (10-15 นาที)", "type": "hospital", "x": 792.2, "y": 375.4}, "bueng_kaen_lake": {"lat": 16.4165, "lon": 102.8405, "label": "บึงแก่นนคร", "sub": "สวนสาธารณะ & ลู่วิ่ง 2.8 กม.", "type": "landmark", "x": 743.3, "y": 617.5}, "zone2_selected": {"lat": 16.4188, "lon": 102.8355, "label": "โซน 2: รอบบึงแก่นนคร (เลือกใช้)", "sub": "คะแนน 4.44 · อาคาร 2 ชั้น 820 ตร.ม.", "type": "zone2", "x": 692.3, "y": 593.1}};
 const KK_ROADS = {"z2_to_kkh": {"label": "ไป รพ.ขอนแก่น (ถ.ศรีจันทร์)", "color": "#D9A76A", "from": "zone2_selected", "to": "khonkaen_hosp", "distance_km": 3.5, "duration_min_osrm": 4.6, "latlngs": [[16.418838, 102.835522], [16.418763, 102.835662], [16.418729, 102.835731], [16.418668, 102.835804], [16.41846, 102.835622], [16.418396, 102.835559], [16.418564, 102.83533], [16.418644, 102.835174], [16.418786, 102.834861], [16.418923, 102.834696], [16.418991, 102.83467], [16.419035, 102.834617], [16.41905, 102.83443], [16.419282, 102.834445], [16.419393, 102.834452], [16.419691, 102.834482], [16.420174, 102.834537], [16.420385, 102.834561], [16.420466, 102.834521], [16.420532, 102.834525], [16.420728, 102.834541], [16.421214, 102.834581], [16.42172, 102.834623], [16.421998, 102.834648], [16.422098, 102.834664], [16.422561, 102.834712], [16.423087, 102.834767], [16.423497, 102.83481], [16.424272, 102.834893], [16.424341, 102.834895], [16.425544, 102.835014], [16.426, 102.835071], [16.426034, 102.835074], [16.426069, 102.835079], [16.426413, 102.835124], [16.426494, 102.835177], [16.426921, 102.835218], [16.427472, 102.835269], [16.427582, 102.83528], [16.427651, 102.835286], [16.42822, 102.835339], [16.428599, 102.835382], [16.428724, 102.835396], [16.428928, 102.835419], [16.429376, 102.835466], [16.429566, 102.835485], [16.429733, 102.835502], [16.430163, 102.835545], [16.430417, 102.83557], [16.431028, 102.835646], [16.431056, 102.835651], [16.431458, 102.835692], [16.43181, 102.835731], [16.432535, 102.835811], [16.432651, 102.835825], [16.433097, 102.835878], [16.433376, 102.835907], [16.433932, 102.835962], [16.434064, 102.835975], [16.434972, 102.836081], [16.43534, 102.836121], [16.435499, 102.836139], [16.435844, 102.836172], [16.436035, 102.83619], [16.436546, 102.836251], [16.437088, 102.836313], [16.437264, 102.836332], [16.43763, 102.836373], [16.438053, 102.836417], [16.438385, 102.836453], [16.438516, 102.836468], [16.438476, 102.8367], [16.438425, 102.836997], [16.438355, 102.837408], [16.438222, 102.838193], [16.438171, 102.838479], [16.438128, 102.838706], [16.438045, 102.839187], [16.437976, 102.839604], [16.437912, 102.839698], [16.437872, 102.839918], [16.437828, 102.839988], [16.437599, 102.841314], [16.437542, 102.841644], [16.437517, 102.841792], [16.437501, 102.841884], [16.437467, 102.842078], [16.437412, 102.842401], [16.437389, 102.842532], [16.437272, 102.843213], [16.437234, 102.843433], [16.437152, 102.843903], [16.438415, 102.844134], [16.438521, 102.844177], [16.438649, 102.844271], [16.439162, 102.844813], [16.439391, 102.84504], [16.439456, 102.845094]], "pixels": [[692.6, 592.7], [694.0, 593.5], [694.7, 593.8], [695.4, 594.5], [693.6, 596.7], [692.9, 597.4], [690.6, 595.6], [689.0, 594.7], [685.8, 593.2], [684.1, 591.8], [683.9, 591.0], [683.3, 590.6], [681.4, 590.4], [681.6, 588.0], [681.7, 586.8], [682.0, 583.6], [682.5, 578.5], [682.8, 576.2], [682.4, 575.4], [682.4, 574.7], [682.6, 572.6], [683.0, 567.4], [683.4, 562.1], [683.6, 559.1], [683.8, 558.0], [684.3, 553.1], [684.9, 547.5], [685.3, 543.2], [686.1, 535.0], [686.2, 534.2], [687.4, 521.4], [688.0, 516.6], [688.0, 516.2], [688.0, 515.9], [688.5, 512.2], [689.0, 511.4], [689.5, 506.8], [690.0, 501.0], [690.1, 499.8], [690.2, 499.1], [690.7, 493.0], [691.1, 489.0], [691.3, 487.7], [691.5, 485.5], [692.0, 480.8], [692.2, 478.7], [692.4, 477.0], [692.8, 472.4], [693.0, 469.7], [693.8, 463.2], [693.9, 462.9], [694.3, 458.6], [694.7, 454.9], [695.5, 447.2], [695.6, 446.0], [696.2, 441.2], [696.5, 438.3], [697.0, 432.4], [697.2, 431.0], [698.3, 421.3], [698.7, 417.4], [698.8, 415.7], [699.2, 412.1], [699.4, 410.0], [700.0, 404.6], [700.6, 398.8], [700.8, 397.0], [701.2, 393.1], [701.7, 388.6], [702.0, 385.1], [702.2, 383.7], [704.6, 384.1], [707.6, 384.6], [711.8, 385.4], [719.8, 386.8], [722.7, 387.3], [725.0, 387.8], [729.9, 388.7], [734.2, 389.4], [735.1, 390.1], [737.4, 390.5], [738.1, 391.0], [751.6, 393.4], [755.0, 394.0], [756.5, 394.3], [757.4, 394.5], [759.4, 394.8], [762.7, 395.4], [764.0, 395.6], [771.0, 396.9], [773.2, 397.3], [778.0, 398.2], [780.3, 384.7], [780.8, 383.6], [781.7, 382.3], [787.3, 376.8], [789.6, 374.4], [790.1, 373.7]]}, "z2_to_bkh": {"label": "ไป รพ.กรุงเทพขอนแก่น (ถ.มะลิวัลย์)", "color": "#E88B5A", "from": "zone2_selected", "to": "bangkok_hosp", "distance_km": 5.65, "duration_min_osrm": 9.0, "latlngs": [[16.418838, 102.835522], [16.418763, 102.835662], [16.418729, 102.835731], [16.418668, 102.835804], [16.41846, 102.835622], [16.418396, 102.835559], [16.418564, 102.83533], [16.418644, 102.835174], [16.418786, 102.834861], [16.418923, 102.834696], [16.418991, 102.83467], [16.419035, 102.834617], [16.41905, 102.83443], [16.419282, 102.834445], [16.419393, 102.834452], [16.419691, 102.834482], [16.420174, 102.834537], [16.420385, 102.834561], [16.420466, 102.834521], [16.420532, 102.834525], [16.420728, 102.834541], [16.421214, 102.834581], [16.42172, 102.834623], [16.421998, 102.834648], [16.422098, 102.834664], [16.422561, 102.834712], [16.423087, 102.834767], [16.423497, 102.83481], [16.424272, 102.834893], [16.424341, 102.834895], [16.425544, 102.835014], [16.426, 102.835071], [16.426034, 102.835074], [16.426069, 102.835079], [16.426413, 102.835124], [16.426494, 102.835177], [16.426921, 102.835218], [16.427472, 102.835269], [16.427582, 102.83528], [16.427651, 102.835286], [16.42822, 102.835339], [16.428599, 102.835382], [16.428724, 102.835396], [16.428928, 102.835419], [16.429376, 102.835466], [16.429566, 102.835485], [16.429733, 102.835502], [16.430163, 102.835545], [16.430417, 102.83557], [16.431028, 102.835646], [16.431056, 102.835651], [16.431458, 102.835692], [16.43181, 102.835731], [16.432535, 102.835811], [16.432651, 102.835825], [16.433097, 102.835878], [16.433376, 102.835907], [16.433932, 102.835962], [16.434064, 102.835975], [16.434972, 102.836081], [16.43534, 102.836121], [16.435499, 102.836139], [16.435844, 102.836172], [16.436035, 102.83619], [16.436546, 102.836251], [16.437088, 102.836313], [16.437264, 102.836332], [16.43763, 102.836373], [16.438053, 102.836417], [16.438385, 102.836453], [16.438487, 102.835853], [16.438722, 102.834789], [16.438943, 102.833475], [16.439051, 102.832552], [16.4391, 102.832191], [16.439252, 102.830929], [16.439257, 102.830885], [16.439269, 102.830783], [16.439287, 102.83065], [16.439439, 102.829475], [16.439454, 102.829365], [16.439482, 102.829154], [16.439515, 102.828946], [16.439525, 102.828881], [16.439528, 102.828859], [16.439546, 102.828746], [16.439587, 102.828427], [16.439608, 102.828269], [16.439614, 102.82822], [16.439807, 102.826766], [16.439897, 102.826152], [16.439984, 102.825545], [16.440077, 102.8249], [16.440102, 102.824723], [16.440139, 102.824482], [16.440198, 102.824074], [16.440234, 102.823822], [16.440286, 102.823452], [16.440423, 102.822617], [16.440791, 102.820096], [16.440825, 102.819829], [16.440909, 102.819181], [16.440925, 102.819071], [16.440946, 102.818976], [16.441255, 102.816885], [16.441601, 102.814589], [16.441621, 102.814473], [16.441776, 102.814498], [16.441871, 102.814506], [16.442173, 102.814535], [16.442332, 102.814557], [16.442656, 102.814587], [16.442909, 102.814606], [16.44305, 102.814623], [16.443545, 102.814689], [16.443694, 102.814727], [16.444391, 102.814821], [16.444413, 102.81478], [16.444444, 102.814724], [16.444472, 102.814673], [16.444761, 102.814019], [16.444779, 102.813978], [16.444805, 102.813923], [16.444928, 102.813592], [16.444966, 102.813472], [16.445023, 102.813278], [16.445136, 102.812806], [16.445236, 102.812304], [16.445298, 102.811833], [16.445316, 102.811364], [16.446321, 102.811441], [16.447195, 102.811547]], "pixels": [[692.6, 592.7], [694.0, 593.5], [694.7, 593.8], [695.4, 594.5], [693.6, 596.7], [692.9, 597.4], [690.6, 595.6], [689.0, 594.7], [685.8, 593.2], [684.1, 591.8], [683.9, 591.0], [683.3, 590.6], [681.4, 590.4], [681.6, 588.0], [681.7, 586.8], [682.0, 583.6], [682.5, 578.5], [682.8, 576.2], [682.4, 575.4], [682.4, 574.7], [682.6, 572.6], [683.0, 567.4], [683.4, 562.1], [683.6, 559.1], [683.8, 558.0], [684.3, 553.1], [684.9, 547.5], [685.3, 543.2], [686.1, 535.0], [686.2, 534.2], [687.4, 521.4], [688.0, 516.6], [688.0, 516.2], [688.0, 515.9], [688.5, 512.2], [689.0, 511.4], [689.5, 506.8], [690.0, 501.0], [690.1, 499.8], [690.2, 499.1], [690.7, 493.0], [691.1, 489.0], [691.3, 487.7], [691.5, 485.5], [692.0, 480.8], [692.2, 478.7], [692.4, 477.0], [692.8, 472.4], [693.0, 469.7], [693.8, 463.2], [693.9, 462.9], [694.3, 458.6], [694.7, 454.9], [695.5, 447.2], [695.6, 446.0], [696.2, 441.2], [696.5, 438.3], [697.0, 432.4], [697.2, 431.0], [698.3, 421.3], [698.7, 417.4], [698.8, 415.7], [699.2, 412.1], [699.4, 410.0], [700.0, 404.6], [700.6, 398.8], [700.8, 397.0], [701.2, 393.1], [701.7, 388.6], [702.0, 385.1], [695.9, 384.0], [685.1, 381.5], [671.7, 379.1], [662.3, 378.0], [658.6, 377.5], [645.7, 375.9], [645.3, 375.8], [644.3, 375.7], [642.9, 375.5], [630.9, 373.9], [629.8, 373.7], [627.6, 373.4], [625.5, 373.1], [624.9, 373.0], [624.6, 372.9], [623.5, 372.7], [620.2, 372.3], [618.6, 372.1], [618.1, 372.0], [603.3, 370.0], [597.0, 369.0], [590.9, 368.1], [584.3, 367.1], [582.5, 366.8], [580.0, 366.4], [575.9, 365.8], [573.3, 365.4], [569.5, 364.9], [561.0, 363.4], [535.3, 359.5], [532.6, 359.1], [526.0, 358.3], [524.9, 358.1], [523.9, 357.9], [502.6, 354.6], [479.2, 350.9], [478.0, 350.7], [478.3, 349.0], [478.3, 348.0], [478.6, 344.8], [478.9, 343.1], [479.2, 339.7], [479.4, 337.0], [479.5, 335.5], [480.2, 330.3], [480.6, 328.7], [481.5, 321.3], [481.1, 321.0], [480.6, 320.7], [480.0, 320.4], [473.4, 317.3], [473.0, 317.2], [472.4, 316.9], [469.0, 315.6], [467.8, 315.2], [465.8, 314.6], [461.0, 313.4], [455.9, 312.3], [451.1, 311.6], [446.3, 311.4], [447.1, 300.8], [448.2, 291.5]]}, "z2_to_sri": {"label": "ไป รพ.ศรีนครินทร์ มข. (ถ.มิตรภาพ)", "color": "#FAF7F2", "from": "zone2_selected", "to": "kku_srinagarind", "distance_km": 7.06, "duration_min_osrm": 9.3, "latlngs": [[16.418838, 102.835522], [16.418763, 102.835662], [16.418729, 102.835731], [16.418668, 102.835804], [16.41846, 102.835622], [16.418396, 102.835559], [16.418564, 102.83533], [16.418644, 102.835174], [16.418786, 102.834861], [16.418923, 102.834696], [16.418991, 102.83467], [16.419035, 102.834617], [16.41905, 102.83443], [16.419282, 102.834445], [16.419393, 102.834452], [16.419691, 102.834482], [16.420174, 102.834537], [16.420385, 102.834561], [16.420466, 102.834521], [16.420532, 102.834525], [16.420728, 102.834541], [16.421214, 102.834581], [16.42172, 102.834623], [16.421998, 102.834648], [16.422098, 102.834664], [16.422561, 102.834712], [16.423087, 102.834767], [16.423497, 102.83481], [16.424272, 102.834893], [16.424341, 102.834895], [16.425544, 102.835014], [16.426, 102.835071], [16.426034, 102.835074], [16.426069, 102.835079], [16.426413, 102.835124], [16.426494, 102.835177], [16.426921, 102.835218], [16.427472, 102.835269], [16.427582, 102.83528], [16.427651, 102.835286], [16.42822, 102.835339], [16.428599, 102.835382], [16.428724, 102.835396], [16.428928, 102.835419], [16.429376, 102.835466], [16.429566, 102.835485], [16.429733, 102.835502], [16.430163, 102.835545], [16.430417, 102.83557], [16.431028, 102.835646], [16.431056, 102.835651], [16.431458, 102.835692], [16.43181, 102.835731], [16.432535, 102.835811], [16.432651, 102.835825], [16.433097, 102.835878], [16.433376, 102.835907], [16.433932, 102.835962], [16.434064, 102.835975], [16.434972, 102.836081], [16.43534, 102.836121], [16.435499, 102.836139], [16.435844, 102.836172], [16.436035, 102.83619], [16.436546, 102.836251], [16.437088, 102.836313], [16.437264, 102.836332], [16.43763, 102.836373], [16.438053, 102.836417], [16.438385, 102.836453], [16.438487, 102.835853], [16.438722, 102.834789], [16.438943, 102.833475], [16.439051, 102.832552], [16.4391, 102.832191], [16.439252, 102.830929], [16.439257, 102.830885], [16.439269, 102.830783], [16.439287, 102.83065], [16.439439, 102.829475], [16.439454, 102.829365], [16.439482, 102.829154], [16.439515, 102.828946], [16.439525, 102.828881], [16.439528, 102.828859], [16.439546, 102.828746], [16.439587, 102.828427], [16.439699, 102.828469], [16.439863, 102.828527], [16.440452, 102.82869], [16.440511, 102.828725], [16.440724, 102.828784], [16.441017, 102.828873], [16.441311, 102.828959], [16.441665, 102.829062], [16.442961, 102.829422], [16.443209, 102.829495], [16.443546, 102.829592], [16.443706, 102.829636], [16.444423, 102.829843], [16.44475, 102.829936], [16.444802, 102.829921], [16.44484, 102.829929], [16.445754, 102.830171], [16.447539, 102.830705], [16.447981, 102.830809], [16.448057, 102.830828], [16.448108, 102.830912], [16.448221, 102.830935], [16.448305, 102.830952], [16.448408, 102.830974], [16.448456, 102.831039], [16.448692, 102.831075], [16.449456, 102.831088], [16.44953, 102.831049], [16.449538, 102.831049], [16.450122, 102.831079], [16.450514, 102.831111], [16.450746, 102.831126], [16.450824, 102.831168], [16.451339, 102.831205], [16.452803, 102.831302], [16.453513, 102.831332], [16.455278, 102.831429], [16.455353, 102.831381], [16.455735, 102.831394], [16.455799, 102.831451], [16.458138, 102.83158], [16.458982, 102.831619], [16.460508, 102.83169], [16.461075, 102.831711], [16.461135, 102.831652], [16.461888, 102.831717], [16.461911, 102.831719], [16.461958, 102.831658], [16.462363, 102.831687], [16.463042, 102.831734], [16.463062, 102.831735], [16.463726, 102.831757], [16.463874, 102.831706], [16.464009, 102.83163], [16.464119, 102.830788], [16.464153, 102.830762], [16.464176, 102.830568], [16.464186, 102.830484], [16.46424, 102.830026], [16.464335, 102.829216], [16.464398, 102.828686], [16.464423, 102.828472], [16.464429, 102.828428], [16.464429, 102.828211], [16.464429, 102.828154], [16.464459, 102.827868], [16.46447, 102.827771], [16.464476, 102.827713], [16.464539, 102.827711], [16.464769, 102.827737], [16.465269, 102.827794], [16.465922, 102.827891], [16.466614, 102.827977], [16.466851, 102.828002], [16.467144, 102.828011], [16.467465, 102.828017], [16.467771, 102.828], [16.468019, 102.827943], [16.46818, 102.827889], [16.468216, 102.827869], [16.468277, 102.827778], [16.468286, 102.827752], [16.4683, 102.827727], [16.468322, 102.827703], [16.468349, 102.827686], [16.468379, 102.827675], [16.46841, 102.827673], [16.468442, 102.827678], [16.468471, 102.827691], [16.468483, 102.827699], [16.468508, 102.827724], [16.468527, 102.827755], [16.468536, 102.827791], [16.468537, 102.827828], [16.468528, 102.827863], [16.46851, 102.827895], [16.468486, 102.82792], [16.468456, 102.827938], [16.468422, 102.827947], [16.468388, 102.827947], [16.468303, 102.82795], [16.468249, 102.827972], [16.468133, 102.828024], [16.468096, 102.82822], [16.468077, 102.828483], [16.468081, 102.82856], [16.468027, 102.828655], [16.467945, 102.828689], [16.467813, 102.828687], [16.467815, 102.828611]], "pixels": [[692.6, 592.7], [694.0, 593.5], [694.7, 593.8], [695.4, 594.5], [693.6, 596.7], [692.9, 597.4], [690.6, 595.6], [689.0, 594.7], [685.8, 593.2], [684.1, 591.8], [683.9, 591.0], [683.3, 590.6], [681.4, 590.4], [681.6, 588.0], [681.7, 586.8], [682.0, 583.6], [682.5, 578.5], [682.8, 576.2], [682.4, 575.4], [682.4, 574.7], [682.6, 572.6], [683.0, 567.4], [683.4, 562.1], [683.6, 559.1], [683.8, 558.0], [684.3, 553.1], [684.9, 547.5], [685.3, 543.2], [686.1, 535.0], [686.2, 534.2], [687.4, 521.4], [688.0, 516.6], [688.0, 516.2], [688.0, 515.9], [688.5, 512.2], [689.0, 511.4], [689.5, 506.8], [690.0, 501.0], [690.1, 499.8], [690.2, 499.1], [690.7, 493.0], [691.1, 489.0], [691.3, 487.7], [691.5, 485.5], [692.0, 480.8], [692.2, 478.7], [692.4, 477.0], [692.8, 472.4], [693.0, 469.7], [693.8, 463.2], [693.9, 462.9], [694.3, 458.6], [694.7, 454.9], [695.5, 447.2], [695.6, 446.0], [696.2, 441.2], [696.5, 438.3], [697.0, 432.4], [697.2, 431.0], [698.3, 421.3], [698.7, 417.4], [698.8, 415.7], [699.2, 412.1], [699.4, 410.0], [700.0, 404.6], [700.6, 398.8], [700.8, 397.0], [701.2, 393.1], [701.7, 388.6], [702.0, 385.1], [695.9, 384.0], [685.1, 381.5], [671.7, 379.1], [662.3, 378.0], [658.6, 377.5], [645.7, 375.9], [645.3, 375.8], [644.3, 375.7], [642.9, 375.5], [630.9, 373.9], [629.8, 373.7], [627.6, 373.4], [625.5, 373.1], [624.9, 373.0], [624.6, 372.9], [623.5, 372.7], [620.2, 372.3], [620.7, 371.1], [621.3, 369.4], [622.9, 363.1], [623.3, 362.5], [623.9, 360.2], [624.8, 357.1], [625.7, 354.0], [626.7, 350.2], [630.4, 336.5], [631.1, 333.8], [632.1, 330.2], [632.6, 328.5], [634.7, 320.9], [635.6, 317.5], [635.5, 316.9], [635.5, 316.5], [638.0, 306.8], [643.5, 287.8], [644.5, 283.1], [644.7, 282.3], [645.6, 281.8], [645.8, 280.6], [646.0, 279.7], [646.2, 278.6], [646.9, 278.1], [647.2, 275.6], [647.4, 267.5], [647.0, 266.7], [647.0, 266.6], [647.3, 260.4], [647.6, 256.2], [647.7, 253.8], [648.2, 252.9], [648.6, 247.5], [649.5, 231.9], [649.8, 224.4], [650.8, 205.6], [650.3, 204.8], [650.5, 200.8], [651.1, 200.1], [652.4, 175.2], [652.8, 166.3], [653.5, 150.1], [653.7, 144.1], [653.1, 143.4], [653.8, 135.4], [653.8, 135.2], [653.2, 134.7], [653.5, 130.4], [653.9, 123.2], [654.0, 122.9], [654.2, 115.9], [653.7, 114.3], [652.9, 112.9], [644.3, 111.7], [644.0, 111.4], [642.1, 111.1], [641.2, 111.0], [636.5, 110.4], [628.3, 109.4], [622.9, 108.8], [620.7, 108.5], [620.2, 108.4], [618.0, 108.4], [617.5, 108.4], [614.5, 108.1], [613.5, 108.0], [613.0, 107.9], [612.9, 107.3], [613.2, 104.8], [613.8, 99.5], [614.8, 92.6], [615.6, 85.2], [615.9, 82.7], [616.0, 79.6], [616.1, 76.2], [615.9, 72.9], [615.3, 70.3], [614.8, 68.6], [614.5, 68.2], [613.6, 67.5], [613.4, 67.5], [613.1, 67.3], [612.9, 67.1], [612.7, 66.8], [612.6, 66.5], [612.6, 66.1], [612.6, 65.8], [612.7, 65.5], [612.8, 65.4], [613.1, 65.1], [613.4, 64.9], [613.8, 64.8], [614.1, 64.8], [614.5, 64.9], [614.8, 65.1], [615.1, 65.3], [615.3, 65.6], [615.3, 66.0], [615.3, 66.4], [615.4, 67.3], [615.6, 67.8], [616.1, 69.1], [618.1, 69.5], [620.8, 69.7], [621.6, 69.6], [622.6, 70.2], [622.9, 71.1], [622.9, 72.5], [622.1, 72.5]]}, "z1_to_sri": {"label": "โซน 1 กังสดาล → รพ.ศรีนครินทร์", "color": "#C2593A", "from": "zone1_kangsdan", "to": "kku_srinagarind", "distance_km": 1.97, "duration_min_osrm": 4.3, "latlngs": [[16.453315, 102.826169], [16.453994, 102.826373], [16.454087, 102.826402], [16.454444, 102.82663], [16.45461, 102.826729], [16.454716, 102.826797], [16.454876, 102.826907], [16.455843, 102.827434], [16.456564, 102.827679], [16.456614, 102.827693], [16.456736, 102.827725], [16.456801, 102.82772], [16.456828, 102.82773], [16.456988, 102.828206], [16.457112, 102.828221], [16.457132, 102.828215], [16.457153, 102.828216], [16.457173, 102.828224], [16.45719, 102.828237], [16.457202, 102.828255], [16.457208, 102.828276], [16.457653, 102.828137], [16.457847, 102.828123], [16.45818, 102.828066], [16.458394, 102.828033], [16.459259, 102.828112], [16.459576, 102.828106], [16.460291, 102.828022], [16.461957, 102.827772], [16.462271, 102.827725], [16.462504, 102.827685], [16.462939, 102.82762], [16.463017, 102.827608], [16.463253, 102.827576], [16.463412, 102.827555], [16.464464, 102.827421], [16.464508, 102.827424], [16.464573, 102.827432], [16.464594, 102.827537], [16.464626, 102.827633], [16.464644, 102.827657], [16.46469, 102.827698], [16.464769, 102.827737], [16.465269, 102.827794], [16.465922, 102.827891], [16.466614, 102.827977], [16.466851, 102.828002], [16.467144, 102.828011], [16.467465, 102.828017], [16.467771, 102.828], [16.468019, 102.827943], [16.46818, 102.827889], [16.468216, 102.827869], [16.468277, 102.827778], [16.468286, 102.827752], [16.4683, 102.827727], [16.468322, 102.827703], [16.468349, 102.827686], [16.468379, 102.827675], [16.46841, 102.827673], [16.468442, 102.827678], [16.468471, 102.827691], [16.468483, 102.827699], [16.468508, 102.827724], [16.468527, 102.827755], [16.468536, 102.827791], [16.468537, 102.827828], [16.468528, 102.827863], [16.46851, 102.827895], [16.468486, 102.82792], [16.468456, 102.827938], [16.468422, 102.827947], [16.468388, 102.827947], [16.468303, 102.82795], [16.468249, 102.827972], [16.468133, 102.828024], [16.468096, 102.82822], [16.468077, 102.828483], [16.468081, 102.82856], [16.468027, 102.828655], [16.467945, 102.828689], [16.467813, 102.828687], [16.467815, 102.828611]], "pixels": [[597.2, 226.5], [599.3, 219.3], [599.6, 218.3], [601.9, 214.5], [602.9, 212.7], [603.6, 211.6], [604.7, 209.9], [610.1, 199.6], [612.6, 192.0], [612.8, 191.4], [613.1, 190.1], [613.0, 189.5], [613.1, 189.2], [618.0, 187.5], [618.1, 186.1], [618.1, 185.9], [618.1, 185.7], [618.2, 185.5], [618.3, 185.3], [618.5, 185.2], [618.7, 185.1], [617.3, 180.4], [617.1, 178.3], [616.6, 174.8], [616.2, 172.5], [617.0, 163.3], [617.0, 160.0], [616.1, 152.4], [613.6, 134.7], [613.1, 131.3], [612.7, 128.9], [612.0, 124.3], [611.9, 123.4], [611.6, 120.9], [611.3, 119.2], [610.0, 108.1], [610.0, 107.6], [610.1, 106.9], [611.2, 106.7], [612.1, 106.3], [612.4, 106.1], [612.8, 105.7], [613.2, 104.8], [613.8, 99.5], [614.8, 92.6], [615.6, 85.2], [615.9, 82.7], [616.0, 79.6], [616.1, 76.2], [615.9, 72.9], [615.3, 70.3], [614.8, 68.6], [614.5, 68.2], [613.6, 67.5], [613.4, 67.5], [613.1, 67.3], [612.9, 67.1], [612.7, 66.8], [612.6, 66.5], [612.6, 66.1], [612.6, 65.8], [612.7, 65.5], [612.8, 65.4], [613.1, 65.1], [613.4, 64.9], [613.8, 64.8], [614.1, 64.8], [614.5, 64.9], [614.8, 65.1], [615.1, 65.3], [615.3, 65.6], [615.3, 66.0], [615.3, 66.4], [615.4, 67.3], [615.6, 67.8], [616.1, 69.1], [618.1, 69.5], [620.8, 69.7], [621.6, 69.6], [622.6, 70.2], [622.9, 71.1], [622.9, 72.5], [622.1, 72.5]]}};
-let kkMap = null;
 let kkRouteLayers = {};
 let offlineZoom = 1.0;
 
@@ -4258,9 +4262,17 @@ document.querySelectorAll('.map-pin').forEach(pin => {
   pin.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPin(); } });
 });
 
+function refreshLeafletSize() {
+  if (!kkMap) return;
+  kkMap.invalidateSize(true);
+  setTimeout(() => { if (kkMap) kkMap.invalidateSize(true); }, 140);
+  setTimeout(() => { if (kkMap) kkMap.invalidateSize(true); }, 380);
+  setTimeout(() => { if (kkMap) kkMap.invalidateSize(true); }, 640);
+}
+
 window.__ensureLeafletMap = function() {
   if (kkMap) {
-    setTimeout(() => kkMap.invalidateSize(), 120);
+    refreshLeafletSize();
     return;
   }
   if (typeof L === 'undefined') {
@@ -4318,7 +4330,7 @@ window.__ensureLeafletMap = function() {
       });
     });
 
-    setTimeout(() => kkMap.invalidateSize(), 150);
+    refreshLeafletSize();
   } catch (e) {
     console.warn('Leaflet fallback to offline zoomable satellite:', e);
     document.getElementById('kk-leaflet-map').style.display = 'none';
@@ -4349,6 +4361,7 @@ document.querySelectorAll('[data-route-focus]').forEach(btn => {
     const key = btn.dataset.routeFocus;
     document.querySelectorAll('[data-route-focus]').forEach(b => b.classList.toggle('active', b === btn));
     if (!kkMap) return;
+    kkMap.invalidateSize(true);
     if (key === 'all') {
       kkMap.flyTo([16.4405, 102.8305], 13.4, { duration: 0.65 });
       Object.values(kkRouteLayers).forEach(o => { o.line.setStyle({ opacity: 0.96, weight: 4.5 }); o.outline.setStyle({ opacity: 0.85 }); });
@@ -4413,8 +4426,12 @@ document.querySelectorAll('.svg-jump-zone[data-jump-3d]').forEach(el => {
     if (!zKey) return;
     if (planHoverTip) planHoverTip.classList.remove('visible');
     window.__pending3DZone = zKey;
+    document.querySelectorAll('[data-zone-focus]').forEach(b => b.classList.toggle('active', b.getAttribute('data-zone-focus') === zKey));
     goToSlide(10);
-    if (window.__focusSculta3DZone) window.__focusSculta3DZone(zKey);
+    if (window.__focusSculta3DZone) {
+      window.__focusSculta3DZone(zKey);
+      window.__pending3DZone = null;
+    }
   });
 });
 
@@ -4483,7 +4500,7 @@ window.__playOdometer = function() {
 };
 document.getElementById('btn-play-odometer').addEventListener('click', window.__playOdometer);
 
-/* Restore saved slide from URL hash (#slide-XX) or localStorage, fallback to Slide 01 */
+/* Always start cleanly on Slide 01 (Cover) unless an explicit #slide-XX URL hash is provided */
 (function restoreInitialSlide() {
   const h = window.location.hash || '';
   const m = h.match(/slide-([0-9]+)/i);
@@ -4492,16 +4509,6 @@ document.getElementById('btn-play-odometer').addEventListener('click', window.__
     goToSlide(target, true);
     return;
   }
-  try {
-    const saved = localStorage.getItem('aunjai_last_slide');
-    if (saved !== null) {
-      const sIdx = parseInt(saved, 10);
-      if (!Number.isNaN(sIdx) && sIdx > 0 && sIdx < slides.length) {
-        goToSlide(sIdx, true);
-        return;
-      }
-    }
-  } catch (err) {}
   runSlideCounters(slides[0], false);
 })();
 </script>
@@ -5746,7 +5753,13 @@ window.__setSculta3DActive = function(active) {
 };
 
 window.__ensureSculta3D = async function() {
-  if (scultaInit) return;
+  if (scultaInit) {
+    if (window.__pending3DZone && window.__focusSculta3DZone) {
+      window.__focusSculta3DZone(window.__pending3DZone);
+      window.__pending3DZone = null;
+    }
+    return;
+  }
   scultaInit = true;
   const canvas = document.getElementById('sculta-3d-canvas');
   const wrap = document.getElementById('sculta-3d-wrap');
@@ -6126,19 +6139,21 @@ window.__ensureSculta3D = async function() {
         varying vec3 vWPos;
         void main() {
           vec2 p = vWPos.xz;
-          float w1 = sin(p.x * 0.55 + uTime * 1.45) * cos(p.y * 0.42 - uTime * 1.1);
-          float w2 = sin((p.x + p.y) * 0.85 - uTime * 1.9);
-          float dWave = cos(p.x * 0.55 + uTime * 1.45) * 0.07 + cos((p.x + p.y) * 0.85 - uTime * 1.9) * 0.05;
-          vec3 N = normalize(vec3(dWave, 1.0, (w1 + w2) * 0.06));
+          float ph1 = dot(p, vec2(0.46, 0.27)) + uTime * 1.15;
+          float ph2 = dot(p, vec2(-0.29, 0.58)) - uTime * 0.92;
+          float ph3 = dot(p, vec2(0.21, -0.44)) + uTime * 1.48;
+          float nx = cos(ph1) * 0.032 - cos(ph2) * 0.024 + cos(ph3) * 0.018;
+          float nz = sin(ph1) * 0.026 + cos(ph2) * 0.030 - cos(ph3) * 0.020;
+          vec3 N = normalize(vec3(nx, 1.0, nz));
           vec3 V = normalize(cameraPosition - vWPos);
-          float fresnel = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 3.0);
+          float fresnel = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 3.2);
           float shoreDist = clamp((vWPos.x - uShoreX) / 22.0, 0.0, 1.0);
           vec3 waterCol = mix(uShallowColor, uDeepColor, shoreDist);
-          waterCol = mix(waterCol, uSkyColor, clamp(fresnel * 0.65, 0.0, 0.72));
+          waterCol = mix(waterCol, uSkyColor, clamp(fresnel * 0.62, 0.0, 0.70));
           vec3 H = normalize(normalize(uSunDir) + V);
-          float spec = pow(max(dot(N, H), 0.0), 72.0);
-          waterCol += uSunColor * spec * 0.95;
-          float foamZone = 1.0 - smoothstep(0.0, 1.25, abs(vWPos.x - uShoreX - 0.35 + sin(p.y * 0.6 + uTime * 1.6) * 0.25));
+          float spec = pow(max(dot(N, H), 0.0), 48.0);
+          waterCol += uSunColor * spec * 0.55;
+          float foamZone = 1.0 - smoothstep(0.0, 1.25, abs(vWPos.x - uShoreX - 0.35 + sin(p.y * 0.55 + uTime * 1.4) * 0.25));
           waterCol = mix(waterCol, vec3(0.88, 0.96, 0.98), foamZone * 0.42);
           gl_FragColor = vec4(waterCol, 1.0);
         }`
@@ -7029,7 +7044,7 @@ window.__ensureSculta3D = async function() {
         const m = btn.getAttribute('data-3d-view');
         applyView(m);
         const vMap = {
-          exterior: ['ภาพรวมเมืองขอนแก่น & อาคาร 2 ชั้น (30 เตียง)', 'ซุ้มประตู ป้อม รปภ. รถสัญจร รอบบึงแก่นนคร และอาคารสไตล์โมเดิร์นทรอปิคอล'],
+          exterior: ['ภาพรวมเมืองขอนแก่น & อาคาร 2 ชั้น (30 เตียง)', 'โรงจอดรถ UD มีหลังคา · ไม้กั้นอัตโนมัติ · 34 NPCs ทำงานจริง & 6 กลุ่มสัตว์บำบัดริมบึงแก่นนคร'],
           f2: ['เปิดหลังคาชั้น 2 (14 ห้อง · 20 เตียง)', 'U3 Care Desk + ห้องผ้าสะอาด (ตะวันตก), ลิฟต์กลาง U5 และ U4 มุมหนังสือ-ชงชา (ตะวันออก)'],
           f1: ['ผ่าดูชั้น 1 (7 ห้อง · 10 เตียง + G7 + G4 + WC)', 'ผ่าตัดคลีนไร้กันสาดลอย เห็นครบทุกห้องนอน โถง Wellness 100 ตร.ม. ครัวหลังบ้าน และกายภาพ'],
           garden: ['สวนบำบัด 250 ตร.ม. ศาลาไทย น้ำพุบัว & บึงแก่นนคร', 'ทางเดินวนกันลื่น 1.80 ม. ศาลาไทย NE บ่อน้ำพุบัว 2 ชั้น SE ท่าน้ำไม้ และริมบึง']
